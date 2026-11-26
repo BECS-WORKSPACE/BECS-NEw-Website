@@ -4,6 +4,8 @@ import { ShopContext, formatPrice } from '../context/ShopContext';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister } from '../api';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiShoppingCart } from 'react-icons/fi';
 
 function Cart() {
   const { cartItems, cartSummary, handleQuantityChange, handleRemoveItem, getInclusivePrice, shippingSpeed, setShippingSpeed, calculateEDD } = React.useContext(ShopContext);
@@ -38,11 +40,13 @@ function Cart() {
                   </div>
                 </article>
               )) : (
-                <div className="empty-panel" style={{ textAlign: 'center', padding: '80px 20px' }}>
-                  <div style={{ fontSize: '5rem', marginBottom: '24px' }}>🛒</div>
+                <div className="empty-panel" style={{ textAlign: 'center', padding: '80px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div style={{ marginBottom: '24px' }}>
+                    <BorderedIcon icon={FiShoppingCart} size="lg" variant="circle" color="ghost" style={{ width: '80px', height: '80px', fontSize: '2.5rem' }} />
+                  </div>
                   <h3 style={{ margin: '0 0 16px', fontSize: '1.8rem' }}>Your cart is empty</h3>
                   <p style={{ fontSize: '1.1rem' }}>Looks like you haven't added any electronics to your cart yet.</p>
-                  <button className="action-button action-button--solid" style={{ margin: '30px auto 0', display: 'inline-block', minHeight: '56px', padding: '0 32px' }} type="button" onClick={() => navigate('/')}>Continue Shopping</button>
+                  <button className="action-button action-button--solid" style={{ margin: '30px auto 0', display: 'inline-block', minHeight: '52px', padding: '0 32px' }} type="button" onClick={() => navigate('/')}>Continue Shopping</button>
                 </div>
               )}
             </div>

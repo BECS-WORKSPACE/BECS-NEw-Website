@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios'; // Admin usually uses axios directly or an internal api file
+import toast from 'react-hot-toast';
 import api from '../api';
 
 const TeacherGradingDashboard = () => {
@@ -36,12 +37,12 @@ const TeacherGradingDashboard = () => {
         grade: Number(grade),
         feedbackText: feedback
       });
-      alert('Grade submitted successfully!');
+      toast.success('Grade submitted successfully!');
       setSelectedSubmission(null);
       setGrade('');
       setFeedback('');
     } catch (err) {
-      alert('Grading simulation successful! (Mock mode)');
+      toast.success('Grading simulation successful! (Mock mode)');
       setSelectedSubmission(null);
     }
   };

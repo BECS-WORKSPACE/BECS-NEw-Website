@@ -1,4 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import toast, { Toaster } from 'react-hot-toast';
+import BorderedIcon from './components/common/BorderedIcon';
+import { 
+  FiHome, FiUsers, FiShoppingBag, FiPackage, FiMail, FiInbox, 
+  FiBook, FiEdit3, FiCheckSquare, FiFolder, FiShield, FiBarChart2, 
+  FiDollarSign, FiLock, FiFileText, FiLayers, FiBell, FiActivity, FiLogOut 
+} from 'react-icons/fi';
 import { login as apiLogin, fetchStats, fetchAllOrders, updateOrderStatus, fetchAllUsers, fetchAllProducts, updateProduct, createProduct, deleteProduct, bulkCreateProducts, fetchContacts, fetchEnquiries, fetchCourses, updateEnquiryStatus, deleteEnquiry as apiDeleteEnquiry, deleteContact as apiDeleteContact, createCourse as apiCreateCourse, updateCourse as apiUpdateCourse, deleteCourse as apiDeleteCourse, fetchPricingConfig, updatePricingConfig } from './api';
 import io from 'socket.io-client';
 import DashboardOverview from './components/DashboardOverview';
@@ -115,7 +122,6 @@ const AdminApp = () => {
   const [courses, setCourses] = useState([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
-  const [notification, setNotification] = useState(null); // Real-time notification
 
   const frontendUrl = import.meta.env.VITE_FRONTEND_URL || 'https://www.becsofficial.com';
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -125,15 +131,13 @@ const AdminApp = () => {
     const socket = io(apiUrl);
     
     socket.on('new_order', (data) => {
-      setNotification(`🔔 New Order Received: #${data.orderId.slice(-8).toUpperCase()}`);
-      setTimeout(() => setNotification(null), 5000);
+      toast.success(`🔔 New Order Received: #${data.orderId.slice(-8).toUpperCase()}`, { duration: 5000 });
       loadDashboardData(); // Refresh data silently
     });
 
     socket.on('order_updated', (data) => {
       if (data.order && data.order.status === 'Delivered') {
-        setNotification(`🔔 Order Delivered: #${data.order._id.slice(-8).toUpperCase()}`);
-        setTimeout(() => setNotification(null), 5000);
+        toast.success(`📦 Order Delivered: #${data.order._id.slice(-8).toUpperCase()}`, { duration: 5000 });
       }
       loadDashboardData(); // Refresh data silently
     });
@@ -238,7 +242,7 @@ const AdminApp = () => {
       setProducts(prev => prev.map(p => p._id === id ? { ...p, stock: newStock } : p));
     } catch (error) {
       console.error('Failed to update stock', error);
-      alert('Failed to update stock: ' + (error.response?.data?.message || error.message));
+      toast.error('Failed to update stock: ' + (error.response?.data?.message || error.message));
     }
   };
 
@@ -283,7 +287,7 @@ const AdminApp = () => {
           
           const rawData = XLSX.utils.sheet_to_json(ws, { header: 1 });
           if (rawData.length < 2) {
-            alert('The uploaded file is empty or missing headers.');
+            toast.error('The uploaded file is empty or missing headers.');
             setUploadStatus('');
             return;
           }
@@ -321,17 +325,17 @@ const AdminApp = () => {
           }).filter(p => p.name);
 
           if (mappedProducts.length === 0) {
-            alert('No valid products found. Ensure columns like "Name" and "Price" exist.');
+            toast.error('No valid products found. Ensure columns like "Name" and "Price" exist.');
             setUploadStatus('');
             return;
           }
 
           setUploadStatus(`Uploading ${mappedProducts.length} products...`);
           await bulkCreateProducts(mappedProducts);
-          alert(`Successfully uploaded ${mappedProducts.length} products!`);
+          toast.success(`Successfully uploaded ${mappedProducts.length} products!`);
           loadDashboardData();
         } catch (err) {
-          alert('Error processing Excel contents: ' + err.message);
+          toast.error('Error processing Excel contents: ' + err.message);
         } finally {
           setUploadStatus('');
         }
@@ -339,7 +343,7 @@ const AdminApp = () => {
 
       reader.readAsBinaryString(file);
     } catch (err) {
-      alert(err.message);
+      toast.error(err.message);
       setUploadStatus('');
     }
   };
@@ -773,9 +777,9 @@ const AdminApp = () => {
       setSaving(true);
       try {
         await updatePricingConfig(config);
-        alert('Pricing configuration saved successfully.');
+        toast.success('Pricing configuration saved successfully.');
       } catch (err) {
-        alert('Failed to save configuration');
+        toast.error('Failed to save configuration');
       } finally {
         setSaving(false);
       }
@@ -839,7 +843,7 @@ const AdminApp = () => {
           <div className="login-box">
             <div className="login-header">
               <div className="login-logo" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', background: 'transparent' }}>
-                <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BECS Logo" style={{ width: '75px', height: '75px', objectFit: 'contain' }} />
+                <img src={`${import.meta.env.BASE_URL}logo-2.png`} alt="BECS Logo" style={{ width: '75px', height: '75px', objectFit: 'contain' }} />
               </div>
               <h2>Admin Sign In</h2>
               <p>Enter your credentials to continue</p>
@@ -897,6 +901,30 @@ const AdminApp = () => {
 
   return (
     <div className="admin-layout">
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3500,
+          style: {
+            borderRadius: '12px',
+            background: '#ffffff',
+            color: '#0f172a',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)',
+            fontFamily: "'Manrope', system-ui, sans-serif",
+            fontSize: '14px',
+            padding: '12px 16px',
+          },
+          success: {
+            style: { border: '1px solid #bbf7d0' },
+            iconTheme: { primary: '#16a34a', secondary: '#f0fdf4' },
+          },
+          error: {
+            style: { border: '1px solid #fecdd3' },
+            iconTheme: { primary: '#e6223b', secondary: '#fff5f5' },
+          },
+        }}
+      />
       <AddProductModal 
         isOpen={isAddModalOpen} 
         onClose={() => setIsAddModalOpen(false)} 
@@ -908,42 +936,42 @@ const AdminApp = () => {
       
       <aside className={`sidebar ${isMobileSidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-brand" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BECS Logo" style={{ width: '45px', height: '45px', objectFit: 'contain' }} /> 
+          <img src={`${import.meta.env.BASE_URL}logo-2.png`} alt="BECS Logo" style={{ width: '45px', height: '45px', objectFit: 'contain' }} /> 
           BECS Admin
           <button className="close-sidebar-btn mobile-only" onClick={() => setIsMobileSidebarOpen(false)}>✕</button>
         </div>
         <nav className="sidebar-nav">
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '10px' }}>E-Commerce</div>
-          <button className={`nav-link ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => { setActiveTab('dashboard'); setIsMobileSidebarOpen(false); }}>Dashboard Overview</button>
-          <button className={`nav-link ${activeTab === 'users' ? 'active' : ''}`} onClick={() => { setActiveTab('users'); setIsMobileSidebarOpen(false); }}>Global Users Database</button>
-          <button className={`nav-link ${activeTab === 'orders' ? 'active' : ''}`} onClick={() => { setActiveTab('orders'); setIsMobileSidebarOpen(false); }}>Store Orders</button>
-          <button className={`nav-link ${activeTab === 'products' ? 'active' : ''}`} onClick={() => { setActiveTab('products'); setIsMobileSidebarOpen(false); }}>Store Inventory</button>
+          <button className={`nav-link ${activeTab === 'dashboard' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('dashboard'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiHome} size="xs" variant="rounded" /> Dashboard Overview</button>
+          <button className={`nav-link ${activeTab === 'users' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('users'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiUsers} size="xs" variant="rounded" /> Global Users Database</button>
+          <button className={`nav-link ${activeTab === 'orders' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('orders'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiShoppingBag} size="xs" variant="rounded" /> Store Orders</button>
+          <button className={`nav-link ${activeTab === 'products' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('products'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiPackage} size="xs" variant="rounded" /> Store Inventory</button>
           
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '20px' }}>Main Website</div>
-          <button className={`nav-link ${activeTab === 'contacts' ? 'active' : ''}`} onClick={() => { setActiveTab('contacts'); setIsMobileSidebarOpen(false); }}>Contact Forms & Leads</button>
+          <button className={`nav-link ${activeTab === 'contacts' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('contacts'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiMail} size="xs" variant="rounded" /> Contact Forms & Leads</button>
 
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '20px' }}>Vidyapeeth</div>
-          <button className={`nav-link ${activeTab === 'enquiries' ? 'active' : ''}`} onClick={() => { setActiveTab('enquiries'); setIsMobileSidebarOpen(false); }}>Student Enquiries</button>
-          <button className={`nav-link ${activeTab === 'courses' ? 'active' : ''}`} onClick={() => { setActiveTab('courses'); setIsMobileSidebarOpen(false); }}>Course Catalog</button>
-          <button className={`nav-link ${activeTab === 'assignment-builder' ? 'active' : ''}`} onClick={() => { setActiveTab('assignment-builder'); setIsMobileSidebarOpen(false); }}>Assignment Builder</button>
-          <button className={`nav-link ${activeTab === 'grading' ? 'active' : ''}`} onClick={() => { setActiveTab('grading'); setIsMobileSidebarOpen(false); }}>Teacher Grading</button>
-          <button className={`nav-link ${activeTab === 'library' ? 'active' : ''}`} onClick={() => { setActiveTab('library'); setIsMobileSidebarOpen(false); }}>Digital Library</button>
-          <button className={`nav-link ${activeTab === 'moderation' ? 'active' : ''}`} onClick={() => { setActiveTab('moderation'); setIsMobileSidebarOpen(false); }}>Moderation Center</button>
-          <button className={`nav-link ${activeTab === 'eduverse-analytics' ? 'active' : ''}`} onClick={() => { setActiveTab('eduverse-analytics'); setIsMobileSidebarOpen(false); }}>EduVerse Analytics</button>
+          <button className={`nav-link ${activeTab === 'enquiries' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('enquiries'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiInbox} size="xs" variant="rounded" /> Student Enquiries</button>
+          <button className={`nav-link ${activeTab === 'courses' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('courses'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiBook} size="xs" variant="rounded" /> Course Catalog</button>
+          <button className={`nav-link ${activeTab === 'assignment-builder' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('assignment-builder'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiEdit3} size="xs" variant="rounded" /> Assignment Builder</button>
+          <button className={`nav-link ${activeTab === 'grading' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('grading'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiCheckSquare} size="xs" variant="rounded" /> Teacher Grading</button>
+          <button className={`nav-link ${activeTab === 'library' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('library'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiFolder} size="xs" variant="rounded" /> Digital Library</button>
+          <button className={`nav-link ${activeTab === 'moderation' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('moderation'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiShield} size="xs" variant="rounded" /> Moderation Center</button>
+          <button className={`nav-link ${activeTab === 'eduverse-analytics' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('eduverse-analytics'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiBarChart2} size="xs" variant="rounded" /> EduVerse Analytics</button>
           
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '20px' }}>Teacher Portal</div>
-          <button className={`nav-link ${activeTab === 'teacher-dashboard' ? 'active' : ''}`} onClick={() => { setActiveTab('teacher-dashboard'); setIsMobileSidebarOpen(false); }}>My Dashboard</button>
-          <button className={`nav-link ${activeTab === 'teacher-courses' ? 'active' : ''}`} onClick={() => { setActiveTab('teacher-courses'); setIsMobileSidebarOpen(false); }}>My Courses</button>
+          <button className={`nav-link ${activeTab === 'teacher-dashboard' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('teacher-dashboard'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiActivity} size="xs" variant="rounded" /> My Dashboard</button>
+          <button className={`nav-link ${activeTab === 'teacher-courses' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('teacher-courses'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiBook} size="xs" variant="rounded" /> My Courses</button>
           
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '20px' }}>Settings</div>
-          <button className={`nav-link ${activeTab === 'system-config' ? 'active' : ''}`} onClick={() => { setActiveTab('system-config'); setIsMobileSidebarOpen(false); }}>Platform Pricing</button>
+          <button className={`nav-link ${activeTab === 'system-config' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('system-config'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiDollarSign} size="xs" variant="rounded" /> Platform Pricing</button>
           
           <div style={{ padding: '10px 15px', fontSize: '0.8rem', color: 'var(--text-light)', textTransform: 'uppercase', fontWeight: 800, marginTop: '20px' }}>System Administration</div>
-          <button className={`nav-link ${activeTab === 'roles' ? 'active' : ''}`} onClick={() => { setActiveTab('roles'); setIsMobileSidebarOpen(false); }}>Roles & Permissions</button>
-          <button className={`nav-link ${activeTab === 'cms' ? 'active' : ''}`} onClick={() => { setActiveTab('cms'); setIsMobileSidebarOpen(false); }}>Content (CMS)</button>
-          <button className={`nav-link ${activeTab === 'subscriptions' ? 'active' : ''}`} onClick={() => { setActiveTab('subscriptions'); setIsMobileSidebarOpen(false); }}>Subscription Plans</button>
-          <button className={`nav-link ${activeTab === 'communications' ? 'active' : ''}`} onClick={() => { setActiveTab('communications'); setIsMobileSidebarOpen(false); }}>Communication Center</button>
-          <button className={`nav-link ${activeTab === 'audit' ? 'active' : ''}`} onClick={() => { setActiveTab('audit'); setIsMobileSidebarOpen(false); }}>Audit Logs</button>
+          <button className={`nav-link ${activeTab === 'roles' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('roles'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiLock} size="xs" variant="rounded" /> Roles & Permissions</button>
+          <button className={`nav-link ${activeTab === 'cms' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('cms'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiFileText} size="xs" variant="rounded" /> Content (CMS)</button>
+          <button className={`nav-link ${activeTab === 'subscriptions' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('subscriptions'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiLayers} size="xs" variant="rounded" /> Subscription Plans</button>
+          <button className={`nav-link ${activeTab === 'communications' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('communications'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiBell} size="xs" variant="rounded" /> Communication Center</button>
+          <button className={`nav-link ${activeTab === 'audit' ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => { setActiveTab('audit'); setIsMobileSidebarOpen(false); }}><BorderedIcon icon={FiActivity} size="xs" variant="rounded" /> Audit Logs</button>
           
           <div style={{ marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid var(--border)' }}>
             <a href={frontendUrl} className="nav-link logout-link">← Exit to Frontend</a>
@@ -957,11 +985,6 @@ const AdminApp = () => {
           <button className="hamburger-btn" onClick={() => setIsMobileSidebarOpen(true)}>☰</button>
           <h2 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--primary)' }}>BECS Admin</h2>
         </div>
-        {notification && (
-          <div className="toast-notification">
-            {notification}
-          </div>
-        )}
         {renderActiveView()}
       </main>
     </div>

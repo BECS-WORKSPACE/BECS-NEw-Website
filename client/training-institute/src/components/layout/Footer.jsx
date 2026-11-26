@@ -1,11 +1,27 @@
 import React from 'react';
+import BorderedIcon from '../common/BorderedIcon';
+import { FiMapPin, FiMail, FiPhone } from 'react-icons/fi';
 
 const Footer = () => {
   return (
     <footer className="footer" style={{ background: '#111827', color: 'white', padding: '60px 0 20px 0' }}>
       <div className="container footer-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '40px', marginBottom: '40px' }}>
         <div className="footer-brand">
-          <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '15px' }}>BECS <span style={{ color: 'var(--primary)' }}>Eduverse</span></h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
+            <img 
+              src={`${import.meta.env.BASE_URL}logo-2.png`} 
+              alt="BECS Logo" 
+              style={{ width: '56px', height: '56px', objectFit: 'contain', background: '#ffffff', borderRadius: '12px', padding: '4px', boxShadow: '0 0 16px rgba(255, 255, 255, 0.4)' }} 
+            />
+            <div>
+              <h2 style={{ margin: 0, color: 'var(--primary, #ea2b44)', fontSize: '1.8rem', fontWeight: 800, fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.5px', lineHeight: 1 }}>
+                BECS<span style={{ color: '#ffffff' }}>.</span>
+              </h2>
+              <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', display: 'block', marginTop: '4px' }}>
+                EDUVERSE
+              </span>
+            </div>
+          </div>
           <p style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>India's next-generation student success platform integrating learning, mentoring, and psychological support.</p>
         </div>
         <div className="footer-links">
@@ -24,9 +40,18 @@ const Footer = () => {
         </div>
         <div className="footer-contact">
           <h4 style={{ color: 'white', marginBottom: '20px' }}>Contact Info</h4>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '10px', display: 'flex', gap: '8px' }}><span>📍</span> <span>70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061</span></p>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '10px', display: 'flex', gap: '8px' }}><span>✉️</span> <a href="mailto:admin@becsofficial.com" style={{ textDecoration: 'none' }}>admin@becsofficial.com</a></p>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '10px', display: 'flex', gap: '8px' }}><span>📞</span> <a href="tel:+919830640683" style={{ textDecoration: 'none' }}>+91 9830640683</a></p>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '12px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <BorderedIcon icon={FiMapPin} size="xs" variant="rounded" color="ghost" />
+            <span>70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061</span>
+          </p>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <BorderedIcon icon={FiMail} size="xs" variant="rounded" color="ghost" />
+            <a href="mailto:admin@becsofficial.com" style={{ textDecoration: 'none', color: 'inherit' }}>admin@becsofficial.com</a>
+          </p>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <BorderedIcon icon={FiPhone} size="xs" variant="rounded" color="ghost" />
+            <a href="tel:+919830640683" style={{ textDecoration: 'none', color: 'inherit' }}>+91 9830640683</a>
+          </p>
           <div style={{ marginTop: '20px', display: 'flex', gap: '15px' }}>
             <a href="https://www.linkedin.com/company/becselectronics" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', background: 'white', borderRadius: '50%', transition: 'transform 0.2s', ':hover': { transform: 'scale(1.1)' } }} aria-label="LinkedIn">
               <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" style={{ width: '20px', height: '20px', display: 'block', borderRadius: '2px' }} />

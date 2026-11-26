@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { FaBell, FaCog, FaTimes } from 'react-icons/fa';
+import BorderedIcon from './BorderedIcon';
+import { FiBell, FiSettings, FiX } from 'react-icons/fi';
 import './NotificationCenter.css';
 
 const NotificationCenter = () => {
@@ -80,28 +81,23 @@ const NotificationCenter = () => {
   return (
     <div className="notification-center-container" ref={dropdownRef}>
       {/* Bell Icon */}
-      <button 
+      <BorderedIcon 
+        icon={FiBell}
+        size="md"
+        variant="rounded"
+        badge={unreadCount > 0 ? unreadCount : undefined}
         onClick={() => { setShowDropdown(!showDropdown); setShowSettings(false); }}
-        className="notification-bell-btn"
-      >
-        <FaBell />
-        {unreadCount > 0 && (
-          <span className="notification-badge">
-            {unreadCount > 99 ? '99+' : unreadCount}
-          </span>
-        )}
-      </button>
+        ariaLabel="Notifications"
+      />
 
       {/* Notifications Dropdown */}
       {showDropdown && (
         <div className="notification-dropdown">
           <div className="notification-header">
             <h3>Notifications</h3>
-            <div className="notification-actions">
+            <div className="notification-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <button onClick={markAllAsRead}>Mark all read</button>
-              <button onClick={fetchPreferences} className="settings-btn" title="Settings">
-                <FaCog />
-              </button>
+              <BorderedIcon icon={FiSettings} size="xs" variant="circle" onClick={fetchPreferences} title="Settings" />
             </div>
           </div>
           
@@ -148,9 +144,7 @@ const NotificationCenter = () => {
           <div className="notification-settings-modal">
             <div className="settings-header">
               <h2>Notification Preferences</h2>
-              <button onClick={() => setShowSettings(false)} className="close-settings-btn">
-                <FaTimes />
-              </button>
+              <BorderedIcon icon={FiX} size="xs" variant="circle" onClick={() => setShowSettings(false)} title="Close" />
             </div>
             
             <div className="settings-content">

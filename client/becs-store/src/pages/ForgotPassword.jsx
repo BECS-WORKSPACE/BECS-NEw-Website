@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiLock } from 'react-icons/fi';
 
 function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -45,7 +47,9 @@ function ForgotPassword() {
           <motion.div animate={{ y: [0, 15, 0] }} transition={{ repeat: Infinity, duration: 7, ease: "easeInOut" }} style={{ position: 'absolute', bottom: '20%', right: '10%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(56,189,248,0.2) 0%, rgba(0,0,0,0) 70%)', borderRadius: '50%', filter: 'blur(50px)' }}></motion.div>
           
           <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-            <div style={{ fontSize: '5rem', marginBottom: '24px' }}>🔐</div>
+            <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'center' }}>
+              <BorderedIcon icon={FiLock} size="lg" variant="circle" color="ghost" style={{ width: '80px', height: '80px', fontSize: '2.5rem', background: 'rgba(255, 255, 255, 0.1)', borderColor: 'rgba(255, 255, 255, 0.25)', color: '#fff' }} />
+            </div>
             <h1 style={{ fontSize: '3.5rem', fontWeight: 800, lineHeight: 1.15, letterSpacing: '-1px', marginBottom: '24px' }}>
               Secure your<br/>
               <span style={{ background: 'linear-gradient(to right, #60a5fa, #c084fc)', WebkitBackgroundClip: 'text', color: 'transparent' }}>Account.</span>
@@ -61,7 +65,7 @@ function ForgotPassword() {
           <div style={{ width: '100%', maxWidth: '480px' }}>
             
             <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-              <img src="/logo.png" alt="BECS" style={{ width: '64px', height: 'auto', marginBottom: '24px' }} />
+              <img src="/logo-2.png" alt="BECS" style={{ width: '64px', height: 'auto', marginBottom: '24px' }} />
               <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px', marginBottom: '12px' }}>Forgot Password</h2>
               <p style={{ color: '#64748b', fontSize: '1.05rem', fontWeight: 500 }}>Enter your email address and we'll send you a recovery code.</p>
             </div>

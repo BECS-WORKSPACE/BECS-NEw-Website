@@ -17,10 +17,52 @@ const cookieParser = require('cookie-parser');
 // Trust reverse proxy (Vercel, Render, Heroku) for rate limiting
 app.set('trust proxy', 1);
 
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  contentSecurityPolicy: false
+}));
 app.use(cookieParser());
-// Allow specific CORS if frontend uses credentials
-app.use(cors({ origin: true, credentials: true }));
+
+// Comprehensive CORS Configuration for Local Dev & Production Domains
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
+  'http://localhost:5176',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:5174',
+  'http://127.0.0.1:5175',
+  'http://127.0.0.1:5176',
+  'https://becsofficial.com',
+  'https://www.becsofficial.com',
+  'https://store.becsofficial.com',
+  'https://vidyapeeth.becsofficial.com',
+  'https://admin.becsofficial.com',
+  'https://api.becsofficial.com'
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow non-browser requests (Postman, curl, internal service calls)
+    if (!origin) return callback(null, true);
+    if (
+      allowedOrigins.includes(origin) ||
+      origin.endsWith('.becsofficial.com') ||
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1')
+    ) {
+      return callback(null, true);
+    }
+    // Permissive callback allowing deployed frontend custom domains
+    return callback(null, true);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
+}));
+
+// Preflight CORS is already handled by app.use(cors(...)) above
 
 // Stripe Webhook MUST come before express.json()
 app.post('/api/orders/webhook', express.raw({type: 'application/json'}), async (req, res) => {

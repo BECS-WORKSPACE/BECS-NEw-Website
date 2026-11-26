@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { submitAssignment } from '../../api';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiUploadCloud, FiCheckCircle } from 'react-icons/fi';
 
 // For simplicity in this iteration, we merge the details and submission view into one page
 const SubmissionPortal = () => {
@@ -85,10 +87,12 @@ const SubmissionPortal = () => {
           <div style={{ marginBottom: '32px' }}>
             <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>File Attachments</label>
             <div style={{ border: '2px dashed #cbd5e1', borderRadius: '8px', padding: '40px', textAlign: 'center', background: '#f8fafc' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '12px' }}>📁</div>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                <BorderedIcon icon={FiUploadCloud} size="md" variant="rounded" color="primary" />
+              </div>
               <div style={{ fontWeight: 600, color: '#475569', marginBottom: '8px' }}>Drag & Drop files here</div>
               <div style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '16px' }}>Supports PDF, ZIP, DOCX up to 50MB</div>
-              <button style={{ background: 'white', border: '1px solid #cbd5e1', padding: '8px 16px', borderRadius: '6px', fontWeight: 600, color: '#334155', cursor: 'pointer' }}>
+              <button type="button" className="btn-tech btn-tech--ghost" style={{ height: '36px', fontSize: '0.85rem' }}>
                 Browse Files
               </button>
             </div>
@@ -96,21 +100,28 @@ const SubmissionPortal = () => {
 
           {/* Action Buttons */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #e2e8f0', paddingTop: '24px' }}>
-            <div style={{ color: '#10b981', fontWeight: 600 }}>
-              {draftSaved && '✅ Draft saved successfully'}
+            <div style={{ color: '#10b981', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {draftSaved && (
+                <>
+                  <BorderedIcon icon={FiCheckCircle} size="xs" variant="circle" color="success" />
+                  <span>Draft saved successfully</span>
+                </>
+              )}
             </div>
             <div style={{ display: 'flex', gap: '16px' }}>
               <button 
+                type="button"
                 onClick={() => handleSave(false)}
                 disabled={isSubmitting}
-                style={{ background: 'white', color: '#475569', border: '1px solid #cbd5e1', padding: '12px 24px', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}
+                className="btn-tech btn-tech--ghost"
               >
                 Save Draft
               </button>
               <button 
+                type="button"
                 onClick={() => handleSave(true)}
                 disabled={isSubmitting}
-                style={{ background: '#3b82f6', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}
+                className="btn-tech btn-tech--solid"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit Assignment'}
               </button>

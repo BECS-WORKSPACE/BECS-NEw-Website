@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { FiArrowUpRight, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import { projects } from './Landing';
+import becsLogo from '../assets/logo-2.png';
 
 const ProjectDetails = () => {
   const { id } = useParams();
@@ -15,7 +17,10 @@ const ProjectDetails = () => {
     return (
       <div style={{ padding: '100px', textAlign: 'center' }}>
         <h2>Project not found</h2>
-        <button onClick={() => navigate('/')} className="pill-button">Back to Home</button>
+        <button onClick={() => navigate('/')} className="btn-tech btn-tech--ghost">
+          <FiArrowLeft className="btn-icon" />
+          <span>Back to Home</span>
+        </button>
       </div>
     );
   }
@@ -37,11 +42,22 @@ const ProjectDetails = () => {
       </style>
 
       <header className="topbar topbar--scrolled">
-        <div className="container topbar-inner">
+        <div className="container topbar-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Link to="/" className="brand" style={{ textDecoration: 'none' }}>
-            <img src="/logo.png" alt="BECS Logo" style={{ width: '60px', height: '50px', objectFit: 'contain' }} />
+            <img src={becsLogo} alt="BECS Logo" style={{ width: '56px', height: '56px', objectFit: 'contain', borderRadius: '50%' }} />
             <span className="brand-name">BECS</span>
           </Link>
+          <div className="topbar-actions">
+            <Link to="/login" className="btn-tech btn-tech--portal">
+              <span>Client Portal</span>
+              <FiArrowUpRight className="btn-icon" />
+            </Link>
+            <a href="https://vidyapeeth.becsofficial.com" className="btn-tech btn-tech--eduverse">
+              <span className="pulse-indicator" aria-hidden="true" />
+              <span>BECS Eduverse</span>
+              <FiArrowUpRight className="btn-icon" style={{ opacity: 0.8 }} />
+            </a>
+          </div>
         </div>
       </header>
 
@@ -51,10 +67,11 @@ const ProjectDetails = () => {
           {/* PERFECTLY POSITIONED BACK BUTTON */}
           <button 
             onClick={() => navigate(-1)} 
-            className="pill-button pill-button--ghost pd-back-btn" 
-            style={{ position: 'absolute', zIndex: 10, background: '#f8fafc', border: '1px solid var(--line)' }}
+            className="btn-tech btn-tech--ghost pd-back-btn" 
+            style={{ position: 'absolute', zIndex: 10 }}
           >
-            ← Back to Portfolio
+            <FiArrowLeft className="btn-icon" />
+            <span>Back to Portfolio</span>
           </button>
 
           <div className="pd-card" style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
@@ -126,16 +143,11 @@ const ProjectDetails = () => {
             <div style={{ textAlign: 'center', marginTop: '40px', padding: '50px 20px', background: 'var(--navy)', borderRadius: '24px', animation: 'fadeInUp 1s ease-out 0.6s both' }}>
               <h3 style={{ color: '#fff', fontSize: '2rem', marginBottom: '16px', fontFamily: 'Outfit' }}>Ready to build something similar?</h3>
               <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '32px', maxWidth: '500px', margin: '0 auto 32px' }}>Let our engineering team help you bring your vision to life.</p>
-              <a href="/contact" className="pill-button" style={{ 
-                display: 'inline-flex', alignItems: 'center', gap: '10px', textDecoration: 'none', 
-                padding: '16px 48px', fontSize: '1.15rem', background: 'linear-gradient(135deg, var(--accent), var(--teal))', 
-                color: '#fff', border: 'none', boxShadow: '0 10px 25px rgba(34, 211, 238, 0.3)', 
-                transition: 'transform 0.3s, box-shadow 0.3s', fontWeight: 700 
-              }} 
-              onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 15px 30px rgba(34, 211, 238, 0.4)'; }} 
-              onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(34, 211, 238, 0.3)'; }}
-              >
-                Enquire Now <span>→</span>
+              <a href="/contact" className="btn-tech btn-tech--solid btn-tech--lg" style={{ 
+                padding: '16px 44px', fontSize: '1.1rem' 
+              }}>
+                <span>Enquire Now</span>
+                <FiArrowRight className="btn-icon" />
               </a>
             </div>
 
@@ -150,7 +162,11 @@ const ProjectDetails = () => {
           {/* Brand Column */}
           <div className="footer-col">
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
-              <img src="/logo.png" alt="BECS Logo" style={{ width: '50px', height: '50px', objectFit: 'contain' }} />
+              <img 
+                src={becsLogo} 
+                alt="BECS Logo" 
+                style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#ffffff', borderRadius: '12px', padding: '4px', boxShadow: '0 0 16px rgba(255, 255, 255, 0.4)' }} 
+              />
               <h2 style={{ margin: 0, color: 'var(--accent)', fontSize: '1.8rem' }}>BECS.</h2>
             </div>
             <p style={{ color: '#475569', lineHeight: 1.6 }}>

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiLayers } from 'react-icons/fi';
 
 const AdminCMS = () => {
   const [activeTab, setActiveTab] = useState('banners');
@@ -44,7 +46,9 @@ const AdminCMS = () => {
           <h2 style={{ margin: '0 0 24px 0', color: '#0f172a', textTransform: 'capitalize' }}>Manage {activeTab}</h2>
           
           <div style={{ border: '2px dashed #cbd5e1', padding: '40px', borderRadius: '12px', textAlign: 'center', color: '#94a3b8' }}>
-            <span style={{ fontSize: '2rem', display: 'block', marginBottom: '12px' }}>🏗️</span>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+              <BorderedIcon icon={FiLayers} size="lg" variant="rounded" color="ghost" />
+            </div>
             CMS editor for {activeTab} will render here.
             <br />
             (Drag & drop support, WYSIWYG editor)

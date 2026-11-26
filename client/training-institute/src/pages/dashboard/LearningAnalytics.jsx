@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiBookOpen, FiAward, FiClock, FiGlobe } from 'react-icons/fi';
 
 const LearningAnalytics = () => {
   const { user } = useAuth();
@@ -56,15 +58,13 @@ const LearningAnalytics = () => {
       {/* Top Stats Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px', marginBottom: '32px' }}>
         {[
-          { label: 'Total Enrolled', value: stats.totalCourses, icon: '📚', color: '#3b82f6', bg: '#eff6ff' },
-          { label: 'Completed', value: stats.completedCourses, icon: '🏆', color: '#10b981', bg: '#ecfdf5' },
-          { label: 'Hours Studied', value: stats.hoursStudied, icon: '⏱️', color: '#8b5cf6', bg: '#f5f3ff' },
-          { label: 'Global Rank', value: `#${stats.rank}`, icon: '🌍', color: '#f59e0b', bg: '#fffbeb' }
+          { label: 'Total Enrolled', value: stats.totalCourses, icon: FiBookOpen, color: 'info' },
+          { label: 'Completed', value: stats.completedCourses, icon: FiAward, color: 'success' },
+          { label: 'Hours Studied', value: stats.hoursStudied, icon: FiClock, color: 'primary' },
+          { label: 'Global Rank', value: `#${stats.rank}`, icon: FiGlobe, color: 'warning' }
         ].map((stat, i) => (
           <div key={i} style={{ background: '#ffffff', borderRadius: '24px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)', display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <div style={{ width: '60px', height: '60px', borderRadius: '16px', background: stat.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem' }}>
-              {stat.icon}
-            </div>
+            <BorderedIcon icon={stat.icon} size="lg" variant="rounded" color={stat.color} />
             <div>
               <h3 style={{ fontSize: '2rem', color: 'var(--navy)', margin: '0 0 4px 0', fontWeight: 800 }}>{stat.value}</h3>
               <p style={{ color: '#64748b', margin: 0, fontWeight: 600, fontSize: '0.9rem' }}>{stat.label}</p>
@@ -110,7 +110,7 @@ const LearningAnalytics = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           
           <div style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', borderRadius: '24px', padding: '32px', color: 'white', position: 'relative', overflow: 'hidden', boxShadow: '0 10px 30px rgba(245,158,11,0.2)' }}>
-            <div style={{ position: 'absolute', right: '-20px', bottom: '-20px', fontSize: '10rem', opacity: 0.2 }}>🏆</div>
+            <FiAward style={{ position: 'absolute', right: '-20px', bottom: '-20px', fontSize: '10rem', opacity: 0.2 }} />
             <div style={{ position: 'relative', zIndex: 1 }}>
               <p style={{ margin: '0 0 8px 0', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', opacity: 0.9 }}>Total XP Earned</p>
               <h3 style={{ fontSize: '3rem', margin: '0 0 16px 0', fontWeight: 800 }}>{stats.xpEarned}</h3>

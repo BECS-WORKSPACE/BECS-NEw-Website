@@ -2,6 +2,42 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { sendContactMessage } from '../api';
 import toast from 'react-hot-toast';
+import { useTheme } from '../context/ThemeContext';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { LuLightbulb, LuHandshake } from 'react-icons/lu';
+import {
+  FiCpu,
+  FiPackage,
+  FiTool,
+  FiSettings,
+  FiBookOpen,
+  FiAward,
+  FiUsers,
+  FiCheckCircle,
+  FiShield,
+  FiTruck,
+  FiZap,
+  FiLayers,
+  FiActivity,
+  FiHardDrive,
+  FiChevronDown,
+  FiBriefcase,
+  FiMail,
+  FiArrowUpRight,
+  FiArrowRight,
+  FiShoppingCart,
+  FiCode,
+  FiMapPin,
+  FiPhone,
+  FiSun,
+  FiMoon,
+  FiWifi,
+  FiHome,
+  FiChevronLeft,
+  FiChevronRight,
+  FiSend
+} from 'react-icons/fi';
+import becsLogo from '../assets/logo-2.png';
 
 const rawEcommerceUrl = import.meta.env.VITE_ECOMMERCE_URL || 'https://store.becsofficial.com';
 const ecommerceUrl = rawEcommerceUrl.endsWith('/') ? rawEcommerceUrl.slice(0, -1) : rawEcommerceUrl;
@@ -128,16 +164,16 @@ const storeStats = [
 ];
 
 const tech = [
-  ['Embedded Systems', 'Firmware & RTOS'],
-  ['IoT Solutions', 'Connected Devices'],
-  ['PCB Design', 'Schematic & Layout'],
-  ['Smart Home', 'Home Automation'],
-  ['Security Systems', 'Surveillance & CCTV'],
-  ['Industrial Electronics', 'PLC & SCADA'],
-  ['Renewable Energy', 'Solar & Wind'],
-  ['AI & ML', 'Edge AI Systems'],
-  ['Robotics', 'Autonomous Systems'],
-  ['Power Electronics', 'Inverters & UPS'],
+  { title: 'Embedded Systems', subtitle: 'Firmware & RTOS', icon: FiCpu },
+  { title: 'IoT Solutions', subtitle: 'Connected Devices', icon: FiWifi },
+  { title: 'PCB Design', subtitle: 'Schematic & Layout', icon: FiLayers },
+  { title: 'Smart Home', subtitle: 'Home Automation', icon: FiHome },
+  { title: 'Security Systems', subtitle: 'Surveillance & CCTV', icon: FiShield },
+  { title: 'Industrial Electronics', subtitle: 'PLC & SCADA', icon: FiSettings },
+  { title: 'Renewable Energy', subtitle: 'Solar & Wind', icon: FiSun },
+  { title: 'AI & ML', subtitle: 'Edge AI Systems', icon: FiActivity },
+  { title: 'Robotics', subtitle: 'Autonomous Systems', icon: FiCode },
+  { title: 'Power Electronics', subtitle: 'Inverters & UPS', icon: FiZap },
 ];
 
 const team = [
@@ -341,7 +377,7 @@ export const projects = [
     gallery: []
   },
   {
-    id: 13,
+    id: 15,
     title: 'Enterprise Resource Planner (ERP)',
     category: 'Software Projects',
     status: 'Completed',
@@ -415,7 +451,29 @@ const testimonials = [
   },
 ];
 
-const Icon = ({ kind }) => <span className={`icon-mark icon-${kind}`} aria-hidden="true" />;
+const iconMap = {
+  idea: LuLightbulb,
+  auto: FiCpu,
+  supply: FiPackage,
+  install: FiTool,
+  maintain: FiSettings,
+  train: FiBookOpen,
+  yr: FiAward,
+  cl: FiUsers,
+  pj: FiCheckCircle,
+  ce: FiShield,
+  pd: FiTruck,
+  'tech-1': FiCpu,
+  'tech-2': FiZap,
+  'tech-3': FiLayers,
+  'tech-4': FiActivity,
+  'tech-5': FiHardDrive,
+};
+
+const Icon = ({ kind }) => {
+  const IconComponent = iconMap[kind] || FiZap;
+  return <BorderedIcon icon={IconComponent} size="md" color="primary" variant="rounded" />;
+};
 
 const repeatArray = (arr, times) => Array(times).fill(arr).flat();
 const carouselServices = repeatArray(services, 4);
@@ -500,6 +558,7 @@ const ManualCarousel = ({ children, headingTitle, headingPill, headingText, spee
 };
 
 const AutoCarousel = ({ children, speed = 1, alwaysScroll = false, showArrows = false }) => {
+  const { isDarkMode } = useTheme();
   const scrollRef = React.useRef(null);
   const isPausedRef = React.useRef(false);
   
@@ -555,13 +614,39 @@ const AutoCarousel = ({ children, speed = 1, alwaysScroll = false, showArrows = 
           <button 
             onClick={() => handleManualScroll('left')} 
             onMouseEnter={() => { isPausedRef.current = true; }}
-            style={{ position: 'absolute', left: '0px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, background: '#fff', border: '1px solid var(--border)', borderRadius: '50%', width: '45px', height: '45px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 4px 15px rgba(0,0,0,0.15)', color: 'var(--navy)', fontSize: '1.2rem', transition: 'all 0.3s' }}
-          >❮</button>
+            aria-label="Previous items"
+            className="autocarousel-nav-btn"
+            style={{ 
+              position: 'absolute', left: '0px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, 
+              background: isDarkMode ? '#131d31' : '#fff', 
+              border: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}`, 
+              borderRadius: '50%', width: '45px', height: '45px', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', 
+              boxShadow: isDarkMode ? '0 4px 15px rgba(0,0,0,0.5)' : '0 4px 15px rgba(0,0,0,0.15)', 
+              color: isDarkMode ? '#f1f5f9' : 'var(--navy)', 
+              fontSize: '1.2rem', transition: 'all 0.3s' 
+            }}
+          >
+            <FiChevronLeft />
+          </button>
           <button 
             onClick={() => handleManualScroll('right')} 
             onMouseEnter={() => { isPausedRef.current = true; }}
-            style={{ position: 'absolute', right: '0px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, background: '#fff', border: '1px solid var(--border)', borderRadius: '50%', width: '45px', height: '45px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 4px 15px rgba(0,0,0,0.15)', color: 'var(--navy)', fontSize: '1.2rem', transition: 'all 0.3s' }}
-          >❯</button>
+            aria-label="Next items"
+            className="autocarousel-nav-btn"
+            style={{ 
+              position: 'absolute', right: '0px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, 
+              background: isDarkMode ? '#131d31' : '#fff', 
+              border: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}`, 
+              borderRadius: '50%', width: '45px', height: '45px', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', 
+              boxShadow: isDarkMode ? '0 4px 15px rgba(0,0,0,0.5)' : '0 4px 15px rgba(0,0,0,0.15)', 
+              color: isDarkMode ? '#f1f5f9' : 'var(--navy)', 
+              fontSize: '1.2rem', transition: 'all 0.3s' 
+            }}
+          >
+            <FiChevronRight />
+          </button>
         </>
       )}
       <div 
@@ -571,8 +656,16 @@ const AutoCarousel = ({ children, speed = 1, alwaysScroll = false, showArrows = 
         onMouseLeave={() => { isPausedRef.current = false; }}
       >
         <div style={{ display: 'flex', gap: '20px', padding: '10px', margin: shouldScroll ? '0' : '0 auto' }}>
-          {children}
-          {shouldScroll && children}
+          {childrenArray.map((child, idx) => (
+            <React.Fragment key={`orig-${child.key || idx}`}>
+              {child}
+            </React.Fragment>
+          ))}
+          {shouldScroll && childrenArray.map((child, idx) => (
+            <React.Fragment key={`dup-${child.key || idx}`}>
+              {child}
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </div>
@@ -581,6 +674,7 @@ const AutoCarousel = ({ children, speed = 1, alwaysScroll = false, showArrows = 
 
 const Landing = () => {
   const navigate = useNavigate();
+  const { isDarkMode, toggleTheme } = useTheme();
   const [user, setUser] = useState(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -593,6 +687,28 @@ const Landing = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeProjectCategory, setActiveProjectCategory] = useState('All');
+  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
+  const aboutDropdownRef = React.useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(event.target)) {
+        setIsAboutDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsAboutDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -675,85 +791,128 @@ const Landing = () => {
       <header className={`topbar ${isScrolled ? 'topbar--scrolled' : ''}`}>
         <div className="container topbar-inner">
           <a className="brand" href="#home">
-            <img src="/logo.png" alt="BECS Logo" style={{ width: '56px', height: '56px', objectFit: 'contain', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+            <img src={becsLogo} alt="BECS Logo" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
             <span className="brand-name">BECS</span>
           </a>
 
           <nav className="main-nav">
             <a href="#home">Home</a>
-            <a href="#about">About</a>
             <a href="#services">Services</a>
-            <a href="#products">BECS Store</a>
-            <div className="nav-dropdown-wrapper" style={{ position: 'relative', display: 'inline-block' }}>
-              <a href="#partners" className="nav-item-dropdown" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>Partners</a>
-              <div className="mega-dropdown" style={{ 
-                position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', 
-                background: 'rgba(255, 255, 255, 0.95)', backdropFilter: 'blur(16px)', 
-                borderRadius: '18px', padding: '24px', width: '380px', 
-                boxShadow: '0 20px 40px rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.05)', 
-                opacity: 0, visibility: 'hidden', transition: 'all 0.3s ease', zIndex: 1000 
-              }}>
-                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                  <img src="/krit-logo.png" alt="Krit Consultancy Services LLP" style={{ width: '60px', height: '60px', objectFit: 'contain', background: '#f8fafc', padding: '8px', borderRadius: '12px' }} onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=KRIT&background=2563EB&color=fff&size=60'; }} />
-                  <div>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#10b981', background: '#d1fae5', padding: '4px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Official Technology Partner</span>
-                    <h4 style={{ margin: '8px 0 4px', fontSize: '1.2rem', color: 'var(--navy)' }}>Krit Consultancy Services LLP</h4>
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5 }}>AI, Cloud, Software Development, Data Analytics & Digital Transformation.</p>
-                    <a href="https://kritconsultancy.com/" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent)', textDecoration: 'none' }}>Visit Website ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <a href="#projects">Portfolio</a>
-            <a href="/contact">Contact</a>
-          </nav>
-
-          {user ? (
-            <div style={{ position: 'relative' }}>
-              <button 
-                onClick={() => setIsProfileOpen(!isProfileOpen)}
-                style={{ 
-                  background: 'none', border: 'none', cursor: 'pointer', 
-                  display: 'flex', alignItems: 'center', gap: '8px', 
-                  color: 'var(--navy)', fontWeight: 600 
-                }}
+            <a href={ecommerceUrl} onClick={(e) => { e.preventDefault(); window.location.href = ecommerceUrl; }}>BECS Store</a>
+            
+            <div 
+              className="nav-dropdown-wrapper" 
+              ref={aboutDropdownRef}
+              onMouseEnter={() => setIsAboutDropdownOpen(true)}
+              onMouseLeave={() => setIsAboutDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                className={`nav-dropdown-link ${isAboutDropdownOpen ? 'active' : ''}`}
+                onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
+                aria-expanded={isAboutDropdownOpen}
+                aria-haspopup="true"
               >
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent), var(--accent-deep))', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', border: '2px solid var(--surface)', boxShadow: '0 4px 15px rgba(255, 112, 72, 0.3)' }}>
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
+                <span>About BECS</span>
+                <FiChevronDown className={`nav-chevron ${isAboutDropdownOpen ? 'open' : ''}`} />
               </button>
 
-              {isProfileOpen && (
-                <div style={{ 
-                  position: 'absolute', top: '120%', right: '0', 
-                  background: 'white', borderRadius: '12px', padding: '16px', 
-                  boxShadow: 'var(--shadow)', border: '1px solid var(--line)', 
-                  minWidth: '220px', display: 'flex', flexDirection: 'column', gap: '12px', zIndex: 100 
-                }}>
-                  <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '12px', margin: '0 0 4px' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--text)' }}>{user.name}</div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>{user.email || 'user@becs.com'}</div>
-                  </div>
-                  
-                  {user.isAdmin && (
-                    <Link to="/admin" style={{ display: 'block', padding: '10px 12px', background: 'var(--surface-soft)', borderRadius: '8px', color: 'var(--navy)', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
-                      Admin Panel
-                    </Link>
-                  )}
-                  
-                  <button onClick={handleLogout} style={{ width: '100%', padding: '10px 12px', background: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', transition: '0.2s' }}>
-                    Logout
-                  </button>
+              {isAboutDropdownOpen && (
+                <div className="nav-dropdown-card">
+                  <a href="#about" className="dropdown-item" onClick={() => setIsAboutDropdownOpen(false)}>
+                    <FiUsers className="dropdown-item-icon" />
+                    <span>About Us</span>
+                  </a>
+                  <a href="#partners" className="dropdown-item" onClick={() => setIsAboutDropdownOpen(false)}>
+                    <LuHandshake className="dropdown-item-icon" />
+                    <span>Partners</span>
+                  </a>
+                  <a href="#projects" className="dropdown-item" onClick={() => setIsAboutDropdownOpen(false)}>
+                    <FiBriefcase className="dropdown-item-icon" />
+                    <span>Portfolio</span>
+                  </a>
+                  <a href="#contact" className="dropdown-item" onClick={() => setIsAboutDropdownOpen(false)}>
+                    <FiMail className="dropdown-item-icon" />
+                    <span>Contact Us</span>
+                  </a>
                 </div>
               )}
             </div>
+          </nav>
+
+          {user ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <BorderedIcon
+                icon={isDarkMode ? FiSun : FiMoon}
+                size="sm"
+                variant="rounded"
+                onClick={toggleTheme}
+                ariaLabel="Toggle Theme"
+              />
+              <div style={{ position: 'relative' }}>
+                <button 
+                  onClick={() => setIsProfileOpen(!isProfileOpen)}
+                  style={{ 
+                    background: 'none', border: 'none', cursor: 'pointer', 
+                    display: 'flex', alignItems: 'center', gap: '8px', 
+                    color: 'var(--navy)', fontWeight: 600 
+                  }}
+                >
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent), var(--accent-deep))', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', border: '2px solid var(--surface)', boxShadow: '0 4px 15px rgba(255, 112, 72, 0.3)' }}>
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                </button>
+
+                {isProfileOpen && (
+                  <div style={{ 
+                    position: 'absolute', top: '120%', right: '0', 
+                    background: 'var(--surface)', borderRadius: '12px', padding: '16px', 
+                    boxShadow: 'var(--shadow)', border: '1px solid var(--line)', 
+                    minWidth: '220px', display: 'flex', flexDirection: 'column', gap: '12px', zIndex: 100 
+                  }}>
+                    <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '12px', margin: '0 0 4px' }}>
+                      <div style={{ fontWeight: 700, color: 'var(--text)' }}>{user.name}</div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>{user.email || 'user@becs.com'}</div>
+                    </div>
+                    
+                    {user.isAdmin && (
+                      <Link to="/admin" style={{ display: 'block', padding: '10px 12px', background: 'var(--surface-soft)', borderRadius: '8px', color: 'var(--text)', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
+                        Admin Panel
+                      </Link>
+                    )}
+                    
+                    <button onClick={handleLogout} style={{ width: '100%', padding: '10px 12px', background: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', transition: '0.2s' }}>
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
           ) : (
-            <div className="topbar-login" style={{ display: 'flex', gap: '10px' }}>
-              <button className="pill-button pill-button--ghost" onClick={() => navigate('/login')}>
-                Client Portal
+            <div className="topbar-actions">
+              <BorderedIcon
+                icon={isDarkMode ? FiSun : FiMoon}
+                size="sm"
+                variant="rounded"
+                onClick={toggleTheme}
+                ariaLabel="Toggle Theme"
+              />
+              <button 
+                type="button" 
+                className="btn-tech btn-tech--portal" 
+                onClick={() => navigate('/login')}
+              >
+                <span>Client Portal</span>
+                <FiArrowUpRight className="btn-icon" />
               </button>
-              <a href={trainingUrl} className="pill-button pill-button--solid" style={{ textDecoration: 'none' }}>
-                BECS Eduverse
+              <a 
+                href={trainingUrl} 
+                className="btn-tech btn-tech--eduverse" 
+                onClick={(e) => { e.preventDefault(); window.location.href = trainingUrl; }}
+              >
+                <span className="pulse-indicator" aria-hidden="true" />
+                <span>BECS Eduverse</span>
+                <FiArrowUpRight className="btn-icon" style={{ opacity: 0.8 }} />
               </a>
             </div>
           )}
@@ -769,121 +928,187 @@ const Landing = () => {
       <div className={`mobile-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
         <div className="mobile-sidebar-header">
           <a className="brand" href="#home" onClick={() => setIsMobileMenuOpen(false)}>
-            <img src="/logo.png" alt="BECS Logo" style={{ width: '48px', height: '48px', objectFit: 'contain', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+            <img src={becsLogo} alt="BECS Logo" style={{ width: '48px', height: '48px', objectFit: 'contain' }} />
             <span className="brand-name">BECS</span>
           </a>
           <button className="close-btn" onClick={() => setIsMobileMenuOpen(false)}>✕</button>
         </div>
         <nav className="mobile-nav">
           <a href="#home" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
-          <a href="#about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
           <a href="#services" onClick={() => setIsMobileMenuOpen(false)}>Services</a>
           <a href={ecommerceUrl} onClick={(e) => { e.preventDefault(); window.location.href = ecommerceUrl; }}>BECS Store</a>
-          <a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>Portfolio</a>
-          <a href={trainingUrl} onClick={(e) => { e.preventDefault(); window.location.href = trainingUrl; }}>BECS Eduverse</a>
-          <a href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</a>
+          
+          <div className="mobile-nav-group">
+            <button
+              type="button"
+              className="mobile-nav-group-trigger"
+              onClick={() => setIsMobileAboutOpen(!isMobileAboutOpen)}
+            >
+              <span>About BECS</span>
+              <FiChevronDown className={`nav-chevron ${isMobileAboutOpen ? 'open' : ''}`} />
+            </button>
+            {isMobileAboutOpen && (
+              <div className="mobile-nav-subitems">
+                <a href="#about" onClick={() => setIsMobileMenuOpen(false)}>
+                  <FiUsers /> <span>About Us</span>
+                </a>
+                <a href="#partners" onClick={() => setIsMobileMenuOpen(false)}>
+                  <LuHandshake /> <span>Partners</span>
+                </a>
+                <a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>
+                  <FiBriefcase /> <span>Portfolio</span>
+                </a>
+                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
+                  <FiMail /> <span>Contact Us</span>
+                </a>
+              </div>
+            )}
+          </div>
+
+          <a href={trainingUrl} onClick={(e) => { e.preventDefault(); window.location.href = trainingUrl; }} className="btn-tech btn-tech--eduverse" style={{ marginTop: '16px', width: '100%', height: '44px' }}>
+            <span className="pulse-indicator" aria-hidden="true" />
+            <span>BECS Eduverse</span>
+            <FiArrowUpRight className="btn-icon" />
+          </a>
           {!user && (
-            <button className="pill-button pill-button--ghost" style={{ marginTop: '20px', width: '100%' }} onClick={() => { setIsMobileMenuOpen(false); navigate('/login'); }}>
-              Client Portal
+            <button className="btn-tech btn-tech--portal" style={{ marginTop: '10px', width: '100%', height: '44px' }} onClick={() => { setIsMobileMenuOpen(false); navigate('/login'); }}>
+              <span>Client Portal</span>
+              <FiArrowUpRight className="btn-icon" />
             </button>
           )}
+
+          <button 
+            type="button" 
+            className="btn-tech btn-tech--outline" 
+            style={{ marginTop: '12px', width: '100%', height: '44px', gap: '8px' }} 
+            onClick={() => { toggleTheme(); setIsMobileMenuOpen(false); }}
+          >
+            <BorderedIcon icon={isDarkMode ? FiSun : FiMoon} size="xs" variant="rounded" color="ghost" />
+            <span>Toggle {isDarkMode ? 'Light' : 'Dark'} Mode</span>
+          </button>
         </nav>
       </div>
 
-      <main>
+      <main style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
         <section className="hero-section" id="home">
-          <div className="container hero-grid">
-            <div className="hero-copy fade-in-up">
-              <span className="section-pill">Enterprise Technology Partner</span>
-              <h1>
-                Architecting Advanced Software, Digital Platforms & Smart IoT <span>for the Modern Enterprise.</span>
+          {/* Animated Ambient Cybernetic Glows & Scanline */}
+          <div className="hero-ambient-glow hero-ambient-glow--1" aria-hidden="true" />
+          <div className="hero-ambient-glow hero-ambient-glow--2" aria-hidden="true" />
+          <div className="hero-scanline" aria-hidden="true" />
+
+          <div className="container hero-centered-content" style={{ position: 'relative', zIndex: 2 }}>
+            <div className="hero-copy">
+              <div className="hero-anim-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '18px' }}>
+                <span className="section-pill hero-status-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '7px 18px' }}>
+                  <span className="hero-radar-dot" aria-hidden="true" />
+                  <span>Next-Gen Enterprise Solutions & IoT Ecosystems</span>
+                </span>
+              </div>
+
+              <h1 className="hero-anim-title" style={{ color: isDarkMode ? '#ffffff' : undefined }}>
+                Architecting Advanced Software, Digital Platforms{' '}
+                <span className="hero-gradient-text">& Smart IoT for the Modern Enterprise.</span>
               </h1>
-              <p>
-                BECS provides comprehensive technology solutions ranging from scalable web and mobile applications, enterprise software, and cloud infrastructure, to cutting-edge IoT systems, hardware automation, and digital education.
+
+              <p className="hero-anim-desc" style={{ color: isDarkMode ? '#94a3b8' : undefined }}>
+                BECS empowers global industries with mission-critical digital platforms, cutting-edge embedded IoT hardware, and intelligent automation systems engineered for uncompromising reliability.
               </p>
 
-              <div className="hero-actions">
-                <a className="pill-button pill-button--solid" href="#services">
-                  Explore Services
+              <div className="hero-actions hero-anim-actions">
+                <a className="btn-tech btn-tech--solid btn-tech--lg" href="#services">
+                  <span>Explore Services</span>
+                  <FiArrowRight className="btn-icon" />
                 </a>
-                <a className="pill-button pill-button--ghost" href={ecommerceUrl}>
-                  Visit BECS Store
+                <a className="btn-tech btn-tech--ghost btn-tech--lg" href={ecommerceUrl}>
+                  <span>Visit BECS Store</span>
+                  <FiArrowUpRight className="btn-icon" />
                 </a>
-                <a className="pill-button pill-button--ghost" href="/contact" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                  Contact Us
+                <a className="btn-tech btn-tech--outline btn-tech--lg" href="#contact">
+                  <span>Contact Us</span>
+                  <FiArrowRight className="btn-icon" />
                 </a>
               </div>
 
-              <div className="hero-trust-metrics">
-                <div className="trust-item"><span className="trust-check" style={{ color: '#10b981' }}>✓</span> Electronics Solutions</div>
-                <div className="trust-item"><span className="trust-check" style={{ color: '#10b981' }}>✓</span> Automation Projects</div>
-                <div className="trust-item"><span className="trust-check" style={{ color: '#10b981' }}>✓</span> Educational Programs</div>
-                <div className="trust-item"><span className="trust-check" style={{ color: '#10b981' }}>✓</span> E-Commerce Platform</div>
-                <div className="trust-item"><span className="trust-check" style={{ color: '#10b981' }}>✓</span> Software Solutions</div>
+              {/* MNC-Grade Capability Badges Strip */}
+              <div className="hero-capability-strip hero-anim-capabilities">
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiCpu} size="xs" variant="rounded" color="primary" />
+                  <span>Embedded Systems & PCB</span>
+                </div>
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiSettings} size="xs" variant="rounded" color="primary" />
+                  <span>Industrial Automation</span>
+                </div>
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiLayers} size="xs" variant="rounded" color="primary" />
+                  <span>Smart IoT Telemetry</span>
+                </div>
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiShoppingCart} size="xs" variant="rounded" color="primary" />
+                  <span>Enterprise Supply</span>
+                </div>
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiCode} size="xs" variant="rounded" color="primary" />
+                  <span>Scalable Cloud Platforms</span>
+                </div>
               </div>
-            </div>
 
-            <div className="hero-visual fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <div className="hero-collage">
-                <div className="collage-img collage-img-1">
-                  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="PCB Design" />
+              {/* Dynamic Live Quality & Reliability Telemetry */}
+              <div className="hero-telemetry-strip hero-anim-desc">
+                <div className="telemetry-item">
+                  <span className="telemetry-live-dot" aria-hidden="true" />
+                  <span className="telemetry-val">99.9%</span>
+                  <span className="telemetry-lbl">Uptime Standard</span>
                 </div>
-                <div className="collage-img collage-img-2">
-                  <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Industrial Automation" />
+                <div className="telemetry-divider" aria-hidden="true" />
+                <div className="telemetry-item">
+                  <span style={{ fontSize: '0.9rem' }}>⚡</span>
+                  <span className="telemetry-val">Mission-Critical</span>
+                  <span className="telemetry-lbl">Hardware & IoT</span>
                 </div>
-                <div className="collage-img collage-img-3">
-                  <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=600&q=80" alt="Electronics Component" />
+                <div className="telemetry-divider" aria-hidden="true" />
+                <div className="telemetry-item">
+                  <span style={{ fontSize: '0.9rem' }}>🛡️</span>
+                  <span className="telemetry-val">ISO-Grade</span>
+                  <span className="telemetry-lbl">Firmware Architecture</span>
                 </div>
-                <div className="collage-img collage-img-4">
-                  <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="IoT Device" />
+                <div className="telemetry-divider" aria-hidden="true" />
+                <div className="telemetry-item">
+                  <span style={{ fontSize: '0.9rem' }}>🌐</span>
+                  <span className="telemetry-val">Pan-India</span>
+                  <span className="telemetry-lbl">Deployment & Support</span>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="container fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <div className="hero-statistics">
-              <div className="stat-box">
-                <strong>7+</strong>
-                <span>Products</span>
-              </div>
-              <div className="stat-box">
-                <strong>20+</strong>
-                <span>Services</span>
-              </div>
-              <div className="stat-box">
-                <strong>24/7</strong>
-                <span>Support</span>
-              </div>
-              <div className="stat-box">
-                <strong>99%</strong>
-                <span>Customer Satisfaction</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ backgroundColor: 'var(--navy)', color: '#fff', padding: '100px 20px', textAlign: 'center' }} id="about">
-          <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <div style={{ color: 'var(--accent)', fontSize: '4rem', lineHeight: 0.5, marginBottom: '20px', fontFamily: 'serif' }}>"</div>
-            <h2 style={{ fontSize: '2rem', fontWeight: 600, marginBottom: '40px', lineHeight: 1.5, color: '#fff', fontStyle: 'italic', maxWidth: '900px', margin: '0 auto 40px auto' }}>
-              "Innovation becomes meaningful when knowledge meets purpose. Our endeavour is to unite engineering, technology, and human insight to create solutions that are efficient, dependable, and valuable to every client we serve."
-            </h2>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
-              <img 
-                src="/mr-banerjee-cartoon.png" 
-                alt="Mr. Banerjee" 
-                style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--accent)' }} 
-              />
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 700, fontSize: '1.1rem', color: '#fff' }}>Mr. Banerjee</div>
-                <div style={{ fontSize: '0.9rem', color: '#94a3b8', marginTop: '2px' }}>CEO, BECS</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section-white" id="services">
+        <section className="quote-ceo-section" style={{ padding: '110px 20px', textAlign: 'center' }} id="about">
+          <div className="quote-ambient-glow" aria-hidden="true" />
+          <div className="container" style={{ maxWidth: '920px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+            <div className="ceo-quote-card">
+              <div style={{ color: 'var(--accent)', fontSize: '5rem', lineHeight: 0.5, marginBottom: '24px', fontFamily: 'serif', opacity: 0.85 }}>"</div>
+              <h2 style={{ fontSize: 'clamp(1.3rem, 2.4vw, 1.85rem)', fontWeight: 600, marginBottom: '36px', lineHeight: 1.6, color: '#f8fafc', fontStyle: 'italic', margin: '0 auto 36px auto' }}>
+                "Innovation becomes meaningful when knowledge meets purpose. Our endeavour is to unite engineering, technology, and human insight to create solutions that are efficient, dependable, and valuable to every client we serve."
+              </h2>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '18px' }}>
+                <div className="ceo-avatar-ring">
+                  <img 
+                    src="/mr-banerjee-cartoon.png" 
+                    alt="Mr. Banerjee" 
+                    className="ceo-avatar-img" 
+                  />
+                </div>
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#ffffff', letterSpacing: '0.3px' }}>Mr. Banerjee</div>
+                  <div style={{ fontSize: '0.9rem', color: '#38bdf8', fontWeight: 600, marginTop: '2px', letterSpacing: '0.5px' }}>CEO, BECS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-white" id="services" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <ManualCarousel 
               headingPill="What We Offer"
@@ -919,24 +1144,24 @@ const Landing = () => {
           </div>
         </section>
 
-        <section className="section-cream store-showcase-section" id="products" style={{ padding: '60px 0' }}>
+        <section className="section-cream store-showcase-section" id="products" style={{ padding: '60px 0', background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <div className="store-showcase-grid">
               
               <div className="store-showcase-content">
                 <span className="section-pill">Online Store</span>
-                <h2 style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '3rem', fontWeight: 900, textTransform: 'uppercase' }}>
-                  <img src="/logo.png" alt="BECS Logo" style={{ width: '60px', height: '60px', objectFit: 'contain', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
-                  BECS Store
+                <h2 style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '3rem', fontWeight: 900, textTransform: 'uppercase', color: isDarkMode ? '#ffffff' : undefined }}>
+                  <img src={becsLogo} alt="BECS Logo" style={{ width: '60px', height: '60px', objectFit: 'contain' }} />
+                  <span>BECS Store</span>
                 </h2>
-                <h3 className="store-highlight-text">
+                <h3 className="store-highlight-text" style={{ color: isDarkMode ? '#f1f5f9' : undefined }}>
                   Premium Electronics,<br/>
                   IoT Devices,<br/>
                   Automation Components,<br/>
                   Smart Kits &<br/>
                   Professional Hardware.
                 </h3>
-                <p className="store-desc">
+                <p className="store-desc" style={{ color: isDarkMode ? '#94a3b8' : undefined }}>
                   Discover a curated collection of industry-grade electronic components and kits designed for professionals, educators, and hobbyists alike.
                 </p>
 
@@ -954,37 +1179,37 @@ const Landing = () => {
               <div style={{ width: '100%', overflow: 'hidden', display: 'flex', alignItems: 'center', height: '100%', padding: '20px 0' }}>
                 <AutoCarousel speed={1} alwaysScroll={true}>
                   {/* Product 1 */}
-                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px' }}>
+                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px', background: isDarkMode ? '#131d31' : '#fff', border: isDarkMode ? '1px solid #243556' : undefined }}>
                     <div className="featured-img-wrapper" style={{ height: '320px', flexShrink: 0 }}>
                       <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Industrial Automation Kit" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <div className="featured-info">
+                    <div className="featured-info" style={{ background: isDarkMode ? '#131d31' : undefined }}>
                       <span className="featured-badge">Best Seller</span>
-                      <h4>Industrial Automation Kit</h4>
+                      <h4 style={{ color: isDarkMode ? '#ffffff' : undefined }}>Industrial Automation Kit</h4>
                       <div className="featured-price">₹12,999</div>
                     </div>
                   </a>
 
                   {/* Product 2 */}
-                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px' }}>
+                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px', background: isDarkMode ? '#131d31' : '#fff', border: isDarkMode ? '1px solid #243556' : undefined }}>
                     <div className="featured-img-wrapper" style={{ height: '320px', flexShrink: 0 }}>
                       <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Smart IoT Controller" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <div className="featured-info">
+                    <div className="featured-info" style={{ background: isDarkMode ? '#131d31' : undefined }}>
                       <span className="featured-badge" style={{ background: 'rgba(249, 115, 22, 0.1)', color: '#f97316' }}>Trending</span>
-                      <h4>Smart IoT Controller</h4>
+                      <h4 style={{ color: isDarkMode ? '#ffffff' : undefined }}>Smart IoT Controller</h4>
                       <div className="featured-price">₹7,999</div>
                     </div>
                   </a>
 
                   {/* Product 3 */}
-                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px' }}>
+                  <a href={ecommerceUrl} className="store-featured-card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', minWidth: '340px', maxWidth: '400px', background: isDarkMode ? '#131d31' : '#fff', border: isDarkMode ? '1px solid #243556' : undefined }}>
                     <div className="featured-img-wrapper" style={{ height: '320px', flexShrink: 0 }}>
                       <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=600&q=80" alt="Embedded Development Board" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <div className="featured-info">
+                    <div className="featured-info" style={{ background: isDarkMode ? '#131d31' : undefined }}>
                       <span className="featured-badge" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>New Arrival</span>
-                      <h4>Embedded Development Board</h4>
+                      <h4 style={{ color: isDarkMode ? '#ffffff' : undefined }}>Embedded Development Board</h4>
                       <div className="featured-price">₹4,999</div>
                     </div>
                   </a>
@@ -994,7 +1219,7 @@ const Landing = () => {
           </div>
         </section>
 
-        <section className="section-white" id="partners">
+        <section className="section-white" id="partners" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '60px', alignItems: 'center' }}>
               
@@ -1002,8 +1227,8 @@ const Landing = () => {
               <div style={{ flex: '1 1 35%', minWidth: '300px' }}>
                 <div className="section-heading" style={{ textAlign: 'left', marginBottom: '32px' }}>
                   <span className="section-pill">Strategic Partners</span>
-                  <h2>Our Strategic Technology Partner</h2>
-                  <p>Collaborating with trusted technology leaders to deliver innovative digital solutions.</p>
+                  <h2 style={{ color: isDarkMode ? '#ffffff' : undefined }}>Our Strategic Technology Partner</h2>
+                  <p style={{ color: isDarkMode ? '#94a3b8' : undefined }}>Collaborating with trusted technology leaders to deliver innovative digital solutions.</p>
                 </div>
                 <a href="/contact" className="pill-button pill-button--solid">
                   Become a Partner
@@ -1012,20 +1237,20 @@ const Landing = () => {
 
               {/* Right Column (60%) */}
               <div style={{ flex: '1 1 55%', minWidth: '350px' }}>
-                <article className="service-card" style={{ padding: '40px', transition: 'all 0.4s ease', cursor: 'default' }} 
-                  onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)'; e.currentTarget.style.borderColor = 'var(--accent)'; }} 
-                  onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'var(--shadow-soft)'; e.currentTarget.style.borderColor = 'var(--line)'; }}>
+                <article className="service-card" style={{ padding: '40px', transition: 'all 0.4s ease', cursor: 'default', background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }} 
+                  onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = isDarkMode ? '0 20px 40px rgba(0,0,0,0.5)' : '0 20px 40px rgba(0,0,0,0.1)'; e.currentTarget.style.borderColor = 'var(--accent)'; }} 
+                  onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = isDarkMode ? '0 10px 30px rgba(0,0,0,0.3)' : 'var(--shadow-soft)'; e.currentTarget.style.borderColor = isDarkMode ? '#243556' : 'var(--line)'; }}>
                   
                   <img src="/krit-logo.png" alt="Krit Consultancy Services LLP Logo" style={{ width: '140px', height: '60px', objectFit: 'contain', marginBottom: '24px' }} />
                   
-                  <span style={{ display: 'inline-block', fontSize: '0.8rem', fontWeight: 800, color: '#10b981', background: '#d1fae5', padding: '6px 12px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px' }}>
+                  <span style={{ display: 'inline-block', fontSize: '0.8rem', fontWeight: 800, color: '#10b981', background: isDarkMode ? 'rgba(16, 185, 129, 0.15)' : '#d1fae5', padding: '6px 12px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px' }}>
                     Official Technology Partner
                   </span>
                   
-                  <h3 style={{ fontSize: '1.8rem', marginBottom: '16px' }}>Krit Consultancy Services LLP</h3>
-                  <p style={{ fontWeight: 600, color: 'var(--navy)', marginBottom: '8px' }}>Delivering expertise in:</p>
+                  <h3 style={{ fontSize: '1.8rem', marginBottom: '16px', color: isDarkMode ? '#ffffff' : undefined }}>Krit Consultancy Services LLP</h3>
+                  <p style={{ fontWeight: 600, color: isDarkMode ? '#cbd5e1' : 'var(--navy)', marginBottom: '8px' }}>Delivering expertise in:</p>
                   
-                  <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
+                  <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px', color: isDarkMode ? '#94a3b8' : undefined }}>
                     <li>Artificial Intelligence</li>
                     <li>Cloud Computing</li>
                     <li>Custom Software Development</li>
@@ -1044,12 +1269,12 @@ const Landing = () => {
           </div>
         </section>
 
-        <section className="section-cream">
+        <section className="section-cream" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <div className="section-heading">
               <span className="section-pill">Expertise</span>
-              <h2>Technology We Master</h2>
-              <p>
+              <h2 style={{ color: isDarkMode ? '#ffffff' : undefined }}>Technology We Master</h2>
+              <p style={{ color: isDarkMode ? '#94a3b8' : undefined }}>
                 Cutting-edge domains where our engineers deliver world-class results and
                 innovative solutions.
               </p>
@@ -1067,26 +1292,36 @@ const Landing = () => {
             </style>
 
             <div className="tech-grid desktop-tech-grid">
-              {tech.map(([title, subtitle], index) => (
-                <article className="tech-card" key={title}>
-                  <div className="soft-icon">
-                    <Icon kind={`tech-${(index % 5) + 1}`} />
-                  </div>
-                  <h3>{title}</h3>
-                  <span>{subtitle}</span>
+              {tech.map((item) => (
+                <article className="tech-card" key={item.title} style={{ background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }}>
+                  <BorderedIcon
+                    icon={item.icon}
+                    size="md"
+                    variant="rounded"
+                    color="primary"
+                    className="tech-card-icon"
+                    ariaLabel={item.title}
+                  />
+                  <h3 style={{ color: isDarkMode ? '#ffffff' : undefined }}>{item.title}</h3>
+                  <span className="tech-card-subtitle" style={{ color: isDarkMode ? '#94a3b8' : undefined }}>{item.subtitle}</span>
                 </article>
               ))}
             </div>
 
             <div className="mobile-tech-carousel">
               <AutoCarousel speed={1}>
-                {tech.map(([title, subtitle], index) => (
-                  <article className="tech-card tech-card-mobile" key={title}>
-                    <div className="soft-icon">
-                      <Icon kind={`tech-${(index % 5) + 1}`} />
-                    </div>
-                    <h3>{title}</h3>
-                    <span>{subtitle}</span>
+                {tech.map((item) => (
+                  <article className="tech-card tech-card-mobile" key={item.title} style={{ background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }}>
+                    <BorderedIcon
+                      icon={item.icon}
+                      size="md"
+                      variant="rounded"
+                      color="primary"
+                      className="tech-card-icon"
+                      ariaLabel={item.title}
+                    />
+                    <h3 style={{ color: isDarkMode ? '#ffffff' : undefined }}>{item.title}</h3>
+                    <span className="tech-card-subtitle" style={{ color: isDarkMode ? '#94a3b8' : undefined }}>{item.subtitle}</span>
                   </article>
                 ))}
               </AutoCarousel>
@@ -1094,12 +1329,12 @@ const Landing = () => {
           </div>
         </section>
 
-        <section className="section-white" id="projects">
+        <section className="section-white" id="projects" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <div className="section-heading">
               <span className="section-pill">Our Work</span>
-              <h2>BECS Project Portfolio</h2>
-              <p>Explore our recent and ongoing deployments across IoT, Automation, Hardware, and Software.</p>
+              <h2 style={{ color: isDarkMode ? '#ffffff' : undefined }}>BECS Project Portfolio</h2>
+              <p style={{ color: isDarkMode ? '#94a3b8' : undefined }}>Explore our recent and ongoing deployments across IoT, Automation, Hardware, and Software.</p>
             </div>
 
             <style>
@@ -1132,11 +1367,21 @@ const Landing = () => {
                 <button 
                   key={cat} 
                   onClick={() => setActiveProjectCategory(cat)}
+                  className={`portfolio-tab-btn ${activeProjectCategory === cat ? 'active' : ''}`}
                   style={{ 
-                    padding: '10px 20px', borderRadius: '30px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer', transition: 'all 0.3s',
-                    background: activeProjectCategory === cat ? 'var(--accent)' : '#f8fafc',
-                    color: activeProjectCategory === cat ? '#fff' : 'var(--navy)',
-                    border: `1px solid ${activeProjectCategory === cat ? 'var(--accent)' : 'var(--line)'}`,
+                    padding: '9px 18px', borderRadius: '10px', fontWeight: 700, fontSize: '0.92rem', cursor: 'pointer', transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                    background: activeProjectCategory === cat 
+                      ? 'linear-gradient(180deg, #ea2b44 0%, #c4182f 100%)' 
+                      : (isDarkMode ? '#131d31' : 'rgba(255, 255, 255, 0.95)'),
+                    color: activeProjectCategory === cat 
+                      ? '#fff' 
+                      : (isDarkMode ? '#e2e8f0' : '#334155'),
+                    border: `1px solid ${activeProjectCategory === cat 
+                      ? 'rgba(255, 255, 255, 0.25)' 
+                      : (isDarkMode ? '#243556' : '#cbd5e1')}`,
+                    boxShadow: activeProjectCategory === cat 
+                      ? 'inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(230, 34, 59, 0.25)' 
+                      : (isDarkMode ? 'none' : 'inset 0 1px 0 #ffffff, 0 1px 3px rgba(15, 23, 42, 0.04)'),
                     whiteSpace: 'nowrap',
                     flexShrink: 0
                   }}
@@ -1147,14 +1392,14 @@ const Landing = () => {
             </div>
 
             <div style={{ width: '100%', overflow: 'hidden', padding: '20px 0' }}>
-              <AutoCarousel speed={1} showArrows={true}>
+              <AutoCarousel key={activeProjectCategory} speed={1} showArrows={true}>
                 {projects.filter(p => activeProjectCategory === 'All' || p.category === activeProjectCategory).map((project) => (
-                  <article key={project.id} onClick={() => navigate(`/project/${project.id}`)} style={{ 
-                    background: '#fff', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--line)', 
-                    cursor: 'pointer', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)', boxShadow: '0 4px 6px rgba(0,0,0,0.05)',
+                  <article key={project.id} className="project-portfolio-card" onClick={() => navigate(`/project/${project.id}`)} style={{ 
+                    background: isDarkMode ? '#131d31' : '#fff', borderRadius: '16px', overflow: 'hidden', border: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}`, 
+                    cursor: 'pointer', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)', boxShadow: isDarkMode ? '0 10px 30px rgba(0,0,0,0.4)' : '0 4px 6px rgba(0,0,0,0.05)',
                     minWidth: '320px', maxWidth: '350px', height: '100%', display: 'flex', flexDirection: 'column'
-                  }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)'; e.currentTarget.style.boxShadow = '0 20px 30px rgba(0,0,0,0.1)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 4px 6px rgba(0,0,0,0.05)'; }}>
-                    <div style={{ position: 'relative', height: '200px', flexShrink: 0, background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)'; e.currentTarget.style.boxShadow = isDarkMode ? '0 20px 40px rgba(0,0,0,0.6)' : '0 20px 30px rgba(0,0,0,0.1)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = isDarkMode ? '0 10px 30px rgba(0,0,0,0.4)' : '0 4px 6px rgba(0,0,0,0.05)'; }}>
+                    <div style={{ position: 'relative', height: '200px', flexShrink: 0, background: isDarkMode ? '#0d1527' : '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <img src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '10px' }} />
                       <span style={{ 
                         position: 'absolute', top: '16px', right: '16px', padding: '6px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700,
@@ -1163,9 +1408,24 @@ const Landing = () => {
                     </div>
                     <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                       <span style={{ color: 'var(--accent)', fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>{project.category}</span>
-                      <h3 style={{ margin: '8px 0 16px', fontSize: '1.3rem', color: 'var(--navy)' }}>{project.title}</h3>
+                      <h3 style={{ margin: '8px 0 16px', fontSize: '1.3rem', color: isDarkMode ? '#ffffff' : 'var(--navy)' }}>{project.title}</h3>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto' }}>
-                        {project.tech.map(t => <span key={t} style={{ background: '#f1f5f9', color: '#475569', padding: '4px 10px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 600 }}>{t}</span>)}
+                        {project.tech.map(t => (
+                          <span 
+                            key={t} 
+                            className="project-tech-tag"
+                            style={{ 
+                              background: isDarkMode ? '#1e293b' : '#f1f5f9', 
+                              color: isDarkMode ? '#94a3b8' : '#475569', 
+                              padding: '4px 10px', 
+                              borderRadius: '6px', 
+                              fontSize: '0.8rem', 
+                              fontWeight: 600 
+                            }}
+                          >
+                            {t}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </article>
@@ -1178,7 +1438,7 @@ const Landing = () => {
 
 
 
-        <section className="section-cream" id="clients">
+        <section className="section-cream" id="clients" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <style>
             {`
               .mobile-only-carousel { display: none; margin-top: 40px; }
@@ -1191,8 +1451,8 @@ const Landing = () => {
           <div className="container">
             <div className="section-heading" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <span className="section-pill">Our Clients</span>
-              <h2 style={{ fontSize: '3rem', margin: '20px 0' }}>Trusted by Industry Leaders</h2>
-              <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem', color: '#64748b' }}>
+              <h2 style={{ fontSize: '3rem', margin: '20px 0', color: isDarkMode ? '#ffffff' : undefined }}>Trusted by Industry Leaders</h2>
+              <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>
                 We are proud to collaborate with forward-thinking organizations across the globe,
                 delivering premium electronic solutions that drive innovation.
               </p>
@@ -1203,10 +1463,10 @@ const Landing = () => {
             {/* DESKTOP GRID */}
             <div className="client-grid desktop-only-grid">
               {clientLogos.map(([name, category], index) => (
-                <article className="client-card" key={`desktop-${name}`} style={{ textAlign: 'center' }}>
+                <article className="client-card" key={`desktop-${name}`} style={{ textAlign: 'center', background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }}>
                   <div className={`client-logo client-logo--${(index % 8) + 1}`} style={{ margin: '0 auto 16px' }}>{name.slice(0, 1)}</div>
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '8px' }}>{name}</h3>
-                  <span style={{ fontSize: '0.9rem', color: '#64748b' }}>{category}</span>
+                  <h3 style={{ fontSize: '1.2rem', marginBottom: '8px', color: isDarkMode ? '#ffffff' : undefined }}>{name}</h3>
+                  <span style={{ fontSize: '0.9rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>{category}</span>
                 </article>
               ))}
             </div>
@@ -1216,10 +1476,10 @@ const Landing = () => {
               <div style={{ width: '100%', overflow: 'hidden' }}>
                 <AutoCarousel speed={1} alwaysScroll={true}>
                   {clientLogos.map(([name, category], index) => (
-                    <article className="client-card" key={`mobile-${name}`} style={{ minWidth: '220px', textAlign: 'center', margin: '0 10px' }}>
+                    <article className="client-card" key={`mobile-${name}`} style={{ minWidth: '220px', textAlign: 'center', margin: '0 10px', background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }}>
                       <div className={`client-logo client-logo--${(index % 8) + 1}`} style={{ margin: '0 auto 16px' }}>{name.slice(0, 1)}</div>
-                      <h3 style={{ fontSize: '1.2rem', marginBottom: '8px' }}>{name}</h3>
-                      <span style={{ fontSize: '0.9rem', color: '#64748b' }}>{category}</span>
+                      <h3 style={{ fontSize: '1.2rem', marginBottom: '8px', color: isDarkMode ? '#ffffff' : undefined }}>{name}</h3>
+                      <span style={{ fontSize: '0.9rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>{category}</span>
                     </article>
                   ))}
                 </AutoCarousel>
@@ -1234,10 +1494,22 @@ const Landing = () => {
                   gap: 40px;
                   margin-top: 80px; /* Add space between cards and metrics */
                   flex-wrap: wrap;
-                  background: #fff;
+                  background: var(--surface, #fff);
+                  border: 1px solid var(--line, #e2e8f0);
                   padding: 40px;
                   border-radius: 24px;
                   box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+                }
+                body.theme-dark .client-metrics-responsive {
+                  background: #131d31 !important;
+                  border: 1px solid #243556 !important;
+                  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+                }
+                body.theme-dark .client-metrics-responsive strong {
+                  color: #ffffff !important;
+                }
+                body.theme-dark .client-metrics-responsive span {
+                  color: var(--accent) !important;
                 }
                 .client-metrics-responsive > div {
                   text-align: center;
@@ -1272,32 +1544,39 @@ const Landing = () => {
                 }
               `}
             </style>
-            <div className="client-metrics-responsive">
+            <div 
+              className="client-metrics-responsive"
+              style={{
+                background: isDarkMode ? '#131d31' : undefined,
+                border: isDarkMode ? '1px solid #243556' : undefined,
+                boxShadow: isDarkMode ? '0 10px 40px rgba(0, 0, 0, 0.4)' : undefined
+              }}
+            >
               <div>
-                <strong>10+</strong>
-                <span>Global Clients</span>
+                <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>10+</strong>
+                <span style={{ color: 'var(--accent)' }}>Global Clients</span>
               </div>
               <div>
-                <strong>5+</strong>
-                <span>Countries Served</span>
+                <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>5+</strong>
+                <span style={{ color: 'var(--accent)' }}>Countries Served</span>
               </div>
               <div>
-                <strong>98%</strong>
-                <span>Client Satisfaction</span>
+                <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>98%</strong>
+                <span style={{ color: 'var(--accent)' }}>Client Satisfaction</span>
               </div>
               <div>
-                <strong>1</strong>
-                <span>Years of Trust</span>
+                <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>1</strong>
+                <span style={{ color: 'var(--accent)' }}>Years of Trust</span>
               </div>
               <div>
-                <strong>15+</strong>
-                <span>Projects Delivered</span>
+                <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>15+</strong>
+                <span style={{ color: 'var(--accent)' }}>Projects Delivered</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section-white testimonials-section">
+        <section className="section-white testimonials-section" style={{ background: isDarkMode ? '#0b0f19' : undefined }}>
           <div className="container">
             <ManualCarousel 
               headingTitle="What Our Clients Say"
@@ -1306,15 +1585,15 @@ const Landing = () => {
               isTestimonial={true}
             >
               {carouselTestimonials.map((item, index) => (
-                <article className="testimonial-card" key={`${item.name}-${index}`}>
+                <article className="testimonial-card" key={`${item.name}-${index}`} style={{ background: isDarkMode ? '#131d31' : undefined, border: isDarkMode ? '1px solid #243556' : undefined }}>
                   <span className="quote-glyph">"</span>
                   <div className="testimonial-stars">5/5</div>
-                  <p>{item.text}</p>
-                  <div className="testimonial-person">
+                  <p style={{ color: isDarkMode ? '#cbd5e1' : undefined }}>{item.text}</p>
+                  <div className="testimonial-person" style={{ borderTopColor: isDarkMode ? '#243556' : undefined }}>
                     <img src={item.image} alt={item.name} />
                     <div>
-                      <strong>{item.name}</strong>
-                      <span>{item.company}</span>
+                      <strong style={{ color: isDarkMode ? '#ffffff' : undefined }}>{item.name}</strong>
+                      <span style={{ color: isDarkMode ? '#94a3b8' : undefined }}>{item.company}</span>
                     </div>
                   </div>
                 </article>
@@ -1322,18 +1601,223 @@ const Landing = () => {
             </ManualCarousel>
           </div>
         </section>
+
+        {/* Contact Us Section */}
+        <section className="section-cream contact-section" id="contact" style={{ padding: '90px 0', background: isDarkMode ? '#080c16' : '#f8fafc', borderTop: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}` }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+                <span className="section-pill" style={{ padding: '6px 16px' }}>
+                  <span className="pulse-indicator" style={{ width: '7px', height: '7px', background: 'var(--accent)' }} />
+                  Get in Touch
+                </span>
+              </div>
+              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: isDarkMode ? '#ffffff' : 'var(--navy)', marginBottom: '16px' }}>
+                Contact <span style={{ color: 'var(--accent)' }}>Our Team</span>
+              </h2>
+              <p style={{ color: isDarkMode ? '#94a3b8' : '#475569', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', lineHeight: 1.6 }}>
+                Have an enterprise engineering inquiry, IoT telemetry requirement, or custom software project? Reach out to our engineers today.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'start', maxWidth: '1200px', margin: '0 auto' }}>
+              {/* Left Column: Direct Info Cards */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div className="contact-info-card" style={{
+                  background: isDarkMode ? '#131d31' : '#ffffff',
+                  border: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}`,
+                  borderRadius: '18px',
+                  padding: '28px',
+                  boxShadow: isDarkMode ? '0 10px 30px rgba(0,0,0,0.3)' : '0 10px 30px rgba(15,23,42,0.04)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
+                    <BorderedIcon icon={FiMapPin} size="md" variant="rounded" color="primary" />
+                    <div>
+                      <h4 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', color: isDarkMode ? '#ffffff' : 'var(--navy)' }}>Headquarters</h4>
+                      <p style={{ margin: 0, color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.95rem', lineHeight: 1.6 }}>
+                        70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-info-card" style={{
+                  background: isDarkMode ? '#131d31' : '#ffffff',
+                  border: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}`,
+                  borderRadius: '18px',
+                  padding: '28px',
+                  boxShadow: isDarkMode ? '0 10px 30px rgba(0,0,0,0.3)' : '0 10px 30px rgba(15,23,42,0.04)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <BorderedIcon icon={FiMail} size="md" variant="rounded" color="primary" />
+                    <div>
+                      <h4 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', color: isDarkMode ? '#ffffff' : 'var(--navy)' }}>Email Us</h4>
+                      <a href="mailto:admin@becsofficial.com" style={{ color: 'var(--accent)', textDecoration: 'none', fontSize: '1rem', fontWeight: 600 }}>
+                        admin@becsofficial.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-info-card" style={{
+                  background: isDarkMode ? '#131d31' : '#ffffff',
+                  border: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}`,
+                  borderRadius: '18px',
+                  padding: '28px',
+                  boxShadow: isDarkMode ? '0 10px 30px rgba(0,0,0,0.3)' : '0 10px 30px rgba(15,23,42,0.04)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <BorderedIcon icon={FiPhone} size="md" variant="rounded" color="primary" />
+                    <div>
+                      <h4 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', color: isDarkMode ? '#ffffff' : 'var(--navy)' }}>Direct Line</h4>
+                      <a href="tel:+919830640683" style={{ color: isDarkMode ? '#cbd5e1' : '#334155', textDecoration: 'none', fontSize: '1rem', fontWeight: 600 }}>
+                        +91 9830640683
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Contact Form */}
+              <div style={{
+                background: isDarkMode ? '#131d31' : '#ffffff',
+                border: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}`,
+                borderRadius: '24px',
+                padding: '36px',
+                boxShadow: isDarkMode ? '0 20px 40px rgba(0,0,0,0.4)' : '0 20px 40px rgba(15,23,42,0.06)'
+              }}>
+                <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '18px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <label style={{ fontWeight: 600, color: isDarkMode ? '#cbd5e1' : 'var(--navy)', fontSize: '0.92rem' }}>
+                        Full Name *
+                      </label>
+                      <input 
+                        type="text" 
+                        value={contactName} 
+                        onChange={e => setContactName(e.target.value)} 
+                        placeholder="John Doe"
+                        required 
+                        style={{
+                          padding: '14px 16px',
+                          borderRadius: '12px',
+                          border: `1px solid ${isDarkMode ? '#243556' : '#dbe2ef'}`,
+                          background: isDarkMode ? '#0b0f19' : '#f8fafc',
+                          color: isDarkMode ? '#ffffff' : '#0f172a',
+                          fontSize: '0.98rem',
+                          outline: 'none',
+                          transition: 'border-color 0.2s'
+                        }}
+                        onFocus={e => e.target.style.borderColor = 'var(--accent)'}
+                        onBlur={e => e.target.style.borderColor = isDarkMode ? '#243556' : '#dbe2ef'}
+                      />
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <label style={{ fontWeight: 600, color: isDarkMode ? '#cbd5e1' : 'var(--navy)', fontSize: '0.92rem' }}>
+                        Email Address *
+                      </label>
+                      <input 
+                        type="email" 
+                        value={contactEmail} 
+                        onChange={e => setContactEmail(e.target.value)} 
+                        placeholder="john@example.com"
+                        required 
+                        style={{
+                          padding: '14px 16px',
+                          borderRadius: '12px',
+                          border: `1px solid ${isDarkMode ? '#243556' : '#dbe2ef'}`,
+                          background: isDarkMode ? '#0b0f19' : '#f8fafc',
+                          color: isDarkMode ? '#ffffff' : '#0f172a',
+                          fontSize: '0.98rem',
+                          outline: 'none',
+                          transition: 'border-color 0.2s'
+                        }}
+                        onFocus={e => e.target.style.borderColor = 'var(--accent)'}
+                        onBlur={e => e.target.style.borderColor = isDarkMode ? '#243556' : '#dbe2ef'}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <label style={{ fontWeight: 600, color: isDarkMode ? '#cbd5e1' : 'var(--navy)', fontSize: '0.92rem' }}>
+                      Subject
+                    </label>
+                    <input 
+                      type="text" 
+                      value={contactSubject} 
+                      onChange={e => setContactSubject(e.target.value)} 
+                      placeholder="Project Consultation / Hardware Requirement"
+                      style={{
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        border: `1px solid ${isDarkMode ? '#243556' : '#dbe2ef'}`,
+                        background: isDarkMode ? '#0b0f19' : '#f8fafc',
+                        color: isDarkMode ? '#ffffff' : '#0f172a',
+                        fontSize: '0.98rem',
+                        outline: 'none',
+                        transition: 'border-color 0.2s'
+                      }}
+                      onFocus={e => e.target.style.borderColor = 'var(--accent)'}
+                      onBlur={e => e.target.style.borderColor = isDarkMode ? '#243556' : '#dbe2ef'}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <label style={{ fontWeight: 600, color: isDarkMode ? '#cbd5e1' : 'var(--navy)', fontSize: '0.92rem' }}>
+                      Message *
+                    </label>
+                    <textarea 
+                      rows="4" 
+                      value={contactMessage} 
+                      onChange={e => setContactMessage(e.target.value)} 
+                      placeholder="Tell us about your requirements, project scope, or timeline..."
+                      required 
+                      style={{
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        border: `1px solid ${isDarkMode ? '#243556' : '#dbe2ef'}`,
+                        background: isDarkMode ? '#0b0f19' : '#f8fafc',
+                        color: isDarkMode ? '#ffffff' : '#0f172a',
+                        fontSize: '0.98rem',
+                        outline: 'none',
+                        resize: 'vertical',
+                        transition: 'border-color 0.2s'
+                      }}
+                      onFocus={e => e.target.style.borderColor = 'var(--accent)'}
+                      onBlur={e => e.target.style.borderColor = isDarkMode ? '#243556' : '#dbe2ef'}
+                    />
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    disabled={contactLoading}
+                    className="btn-tech btn-tech--solid btn-tech--lg"
+                    style={{ marginTop: '6px', width: '100%', fontSize: '1rem', minHeight: '50px' }}
+                  >
+                    <span>{contactLoading ? 'Sending Message...' : 'Send Message'}</span>
+                    <FiSend className="btn-icon" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="footer" style={{ marginTop: 'auto', background: '#f8fafc', borderTop: '1px solid var(--line)', paddingTop: '60px' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px', paddingBottom: '40px', borderBottom: '1px solid var(--line)' }}>
+      <footer className="footer" style={{ marginTop: 'auto', borderTop: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}`, paddingTop: '60px', background: isDarkMode ? '#060911' : undefined }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px', paddingBottom: '40px', borderBottom: `1px solid ${isDarkMode ? '#243556' : 'var(--line)'}` }}>
           
           {/* Brand Column */}
           <div className="footer-col">
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
-              <img src="/logo.png" alt="BECS Logo" style={{ width: '56px', height: '56px', objectFit: 'contain', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+              <img 
+                src={becsLogo} 
+                alt="BECS Logo" 
+                style={{ width: '56px', height: '56px', objectFit: 'contain', background: '#ffffff', borderRadius: '12px', padding: '4px', boxShadow: '0 0 16px rgba(255, 255, 255, 0.4)' }} 
+              />
               <h2 style={{ margin: 0, color: 'var(--accent)', fontSize: '1.8rem' }}>BECS.</h2>
             </div>
-            <p style={{ color: '#475569', lineHeight: 1.6 }}>
+            <p style={{ color: isDarkMode ? '#94a3b8' : '#475569', lineHeight: 1.6 }}>
               Banerjee Electronics Consultancy Services. Your trusted partner for
               innovative electronic solutions, automation, and premium tech supply.
             </p>
@@ -1341,49 +1825,100 @@ const Landing = () => {
 
           {/* Quick Links Column */}
           <div className="footer-col">
-            <h3 style={{ fontSize: '1.2rem', color: 'var(--navy)', marginBottom: '20px' }}>Quick Links</h3>
+            <h3 style={{ fontSize: '1.2rem', color: isDarkMode ? '#ffffff' : 'var(--navy)', marginBottom: '20px' }}>Quick Links</h3>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <li><a href="#" style={{ color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Home</a></li>
-              <li><a href="#services" style={{ color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Services</a></li>
-              <li><a href="#projects" style={{ color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Portfolio</a></li>
-              <li><a href="/contact" style={{ color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Contact Us</a></li>
+              <li><a href="#" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Home</a></li>
+              <li><a href="#services" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Services</a></li>
+              <li><a href="#projects" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Portfolio</a></li>
+              <li><a href="#contact" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none', transition: 'color 0.2s' }}>Contact Us</a></li>
             </ul>
           </div>
 
           {/* Contact Info Column */}
           <div className="footer-col">
-            <h3 style={{ fontSize: '1.2rem', color: 'var(--navy)', marginBottom: '20px' }}>Contact Us</h3>
+            <h3 style={{ fontSize: '1.2rem', color: isDarkMode ? '#ffffff' : 'var(--navy)', marginBottom: '20px' }}>Contact Us</h3>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: '#475569', lineHeight: 1.5 }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px', color: 'var(--accent)' }}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', color: isDarkMode ? '#94a3b8' : '#475569', lineHeight: 1.5 }}>
+                <BorderedIcon icon={FiMapPin} size="xs" variant="rounded" color="primary" />
+                <span>70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061</span>
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#475569' }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--accent)' }}><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                <a href="mailto:admin@becsofficial.com" style={{ color: '#475569', textDecoration: 'none' }}>admin@becsofficial.com</a>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: isDarkMode ? '#94a3b8' : '#475569' }}>
+                <BorderedIcon icon={FiMail} size="xs" variant="rounded" color="primary" />
+                <a href="mailto:admin@becsofficial.com" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none' }}>admin@becsofficial.com</a>
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#475569' }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--accent)' }}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                <a href="tel:+919830640683" style={{ color: '#475569', textDecoration: 'none' }}>+91 9830640683</a>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: isDarkMode ? '#94a3b8' : '#475569' }}>
+                <BorderedIcon icon={FiPhone} size="xs" variant="rounded" color="primary" />
+                <a href="tel:+919830640683" style={{ color: isDarkMode ? '#94a3b8' : '#475569', textDecoration: 'none' }}>+91 9830640683</a>
               </li>
             </ul>
           </div>
 
         </div>
 
-        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', padding: '24px 0', color: '#64748b', fontSize: '0.9rem' }}>
+        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', padding: '24px 0', color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.9rem' }}>
           <div>
             <span style={{ display: 'block' }}>&copy; {new Date().getFullYear()} BECS. All rights reserved.</span>
             <span style={{ display: 'block', marginTop: '4px', fontSize: '0.85rem' }}>GSTIN: 19BKNPB0402R1ZZ</span>
           </div>
           <div className="socials" style={{ display: 'flex', gap: '16px' }}>
-            <a href="https://www.linkedin.com/company/becselectronics" target="_blank" rel="noreferrer" style={{ color: '#64748b', transition: 'color 0.2s', display: 'flex', alignItems: 'center' }} aria-label="LinkedIn">
+            <a 
+              href="https://www.linkedin.com/company/becselectronics" 
+              target="_blank" 
+              rel="noreferrer" 
+              style={{ 
+                color: isDarkMode ? '#94a3b8' : '#64748b', 
+                background: isDarkMode ? '#131d31' : '#edf2fb',
+                border: isDarkMode ? '1px solid #243556' : '1px solid transparent',
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                display: 'flex', 
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s ease'
+              }} 
+              aria-label="LinkedIn"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
             </a>
-            <a href="https://www.facebook.com/BanerjeeElectronicsConsultancyServices/" target="_blank" rel="noreferrer" style={{ color: '#64748b', transition: 'color 0.2s', display: 'flex', alignItems: 'center' }} aria-label="Facebook">
+            <a 
+              href="https://www.facebook.com/BanerjeeElectronicsConsultancyServices/" 
+              target="_blank" 
+              rel="noreferrer" 
+              style={{ 
+                color: isDarkMode ? '#94a3b8' : '#64748b', 
+                background: isDarkMode ? '#131d31' : '#edf2fb',
+                border: isDarkMode ? '1px solid #243556' : '1px solid transparent',
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                display: 'flex', 
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s ease'
+              }} 
+              aria-label="Facebook"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
             </a>
-            <a href="https://www.instagram.com/_b.e.c.s_/" target="_blank" rel="noreferrer" style={{ color: '#64748b', transition: 'color 0.2s', display: 'flex', alignItems: 'center' }} aria-label="Instagram">
+            <a 
+              href="https://www.instagram.com/_b.e.c.s_/" 
+              target="_blank" 
+              rel="noreferrer" 
+              style={{ 
+                color: isDarkMode ? '#94a3b8' : '#64748b', 
+                background: isDarkMode ? '#131d31' : '#edf2fb',
+                border: isDarkMode ? '1px solid #243556' : '1px solid transparent',
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                display: 'flex', 
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s ease'
+              }} 
+              aria-label="Instagram"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
             </a>
           </div>

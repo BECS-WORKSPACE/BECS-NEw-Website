@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import BorderedIcon from '../common/BorderedIcon';
+import { FiBell, FiVideo, FiCreditCard, FiFileText, FiInbox } from 'react-icons/fi';
 
 const NotificationDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,12 +37,12 @@ const NotificationDropdown = () => {
     setUnreadCount(prev => Math.max(0, prev - 1));
   };
 
-  const getIcon = (type) => {
+  const getNotificationIcon = (type) => {
     switch (type) {
-      case 'live': return { icon: '🔴', bg: '#fee2e2' };
-      case 'payment': return { icon: '💳', bg: '#dcfce7' };
-      case 'assignment': return { icon: '📝', bg: '#fef3c7' };
-      default: return { icon: '🔔', bg: '#e0e7ff' };
+      case 'live': return { icon: FiVideo, color: 'danger' };
+      case 'payment': return { icon: FiCreditCard, color: 'success' };
+      case 'assignment': return { icon: FiFileText, color: 'warning' };
+      default: return { icon: FiBell, color: 'primary' };
     }
   };
 
@@ -49,18 +51,17 @@ const NotificationDropdown = () => {
       <button 
         onClick={() => setIsOpen(!isOpen)}
         style={{ 
-          background: 'transparent', border: 'none', fontSize: '1.5rem', cursor: 'pointer', 
-          position: 'relative', width: '44px', height: '44px', borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background 0.2s',
-          backgroundColor: isOpen ? '#f1f5f9' : 'transparent'
+          background: 'transparent', border: 'none', cursor: 'pointer', 
+          position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center'
         }}
+        aria-label="Notifications"
       >
-        🔔
-        {unreadCount > 0 && (
-          <span style={{ position: 'absolute', top: '4px', right: '4px', background: '#ef4444', color: 'white', fontSize: '0.7rem', fontWeight: 800, width: '18px', height: '18px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #ffffff' }}>
-            {unreadCount}
-          </span>
-        )}
+        <BorderedIcon 
+          icon={FiBell} 
+          size="sm" 
+          variant="rounded" 
+          badge={unreadCount > 0 ? unreadCount : undefined} 
+        />
       </button>
 
       {isOpen && (
@@ -82,24 +83,24 @@ const NotificationDropdown = () => {
           <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
             {notifications.length === 0 ? (
               <div style={{ padding: '40px 20px', textAlign: 'center', color: '#64748b' }}>
-                <span style={{ fontSize: '2rem', display: 'block', marginBottom: '8px' }}>📭</span>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
+                  <BorderedIcon icon={FiInbox} size="md" variant="rounded" color="ghost" />
+                </div>
                 No new notifications
               </div>
             ) : (
               notifications.map((notif) => {
-                const { icon, bg } = getIcon(notif.type);
+                const { icon, color } = getNotificationIcon(notif.type);
                 return (
                   <div 
                     key={notif.id} 
                     onClick={() => markAsRead(notif.id)}
                     style={{ 
                       padding: '16px 20px', display: 'flex', gap: '16px', borderBottom: '1px solid #f1f5f9', cursor: 'pointer',
-                      background: notif.isRead ? '#ffffff' : '#f8fafc', transition: 'background 0.2s'
+                      background: notif.isRead ? '#ffffff' : '#f8fafc', transition: 'background 0.2s', alignItems: 'flex-start'
                     }}
                   >
-                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>
-                      {icon}
-                    </div>
+                    <BorderedIcon icon={icon} size="sm" variant="rounded" color={color} />
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
                         <h4 style={{ margin: 0, fontSize: '0.95rem', color: notif.isRead ? '#475569' : 'var(--navy)', fontWeight: notif.isRead ? 600 : 700 }}>{notif.title}</h4>
@@ -108,7 +109,7 @@ const NotificationDropdown = () => {
                       <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: 1.4 }}>{notif.message}</p>
                     </div>
                     {!notif.isRead && (
-                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6', marginTop: '6px' }}></div>
+                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--primary, #e6223b)', marginTop: '6px' }}></div>
                     )}
                   </div>
                 );

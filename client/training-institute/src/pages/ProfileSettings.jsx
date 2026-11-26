@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiUser, FiBookOpen, FiTarget, FiLock } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import api from '../api';
 
@@ -22,10 +25,10 @@ const ProfileSettings = () => {
         // Format arrays to strings for simple inputs
         const skillsStr = Array.isArray(data.skills) ? data.skills.join(', ') : data.skills || '';
         const goalsStr = Array.isArray(data.goals) ? data.goals.join(', ') : data.goals || '';
-        
-        setFormData({ 
-          ...formData, 
-          ...data, 
+
+        setFormData({
+          ...formData,
+          ...data,
           socialLinks: { ...formData.socialLinks, ...data.socialLinks },
           preferences: { ...formData.preferences, ...data.preferences },
           skills: skillsStr,
@@ -38,7 +41,7 @@ const ProfileSettings = () => {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    
+
     if (name.includes('.')) {
       const parts = name.split('.');
       if (parts.length === 2) {
@@ -63,7 +66,7 @@ const ProfileSettings = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Convert strings back to arrays
     const payload = {
       ...formData,
@@ -75,19 +78,19 @@ const ProfileSettings = () => {
       const res = await api.put('/users/profile', payload);
       setUser(res.data);
       localStorage.setItem('becs_user', JSON.stringify({ ...user, ...res.data }));
-      alert('Profile updated successfully');
+      toast.success('Profile updated successfully!');
     } catch (err) {
-      alert('Error updating profile');
+      toast.error('Error updating profile');
     } finally {
       setLoading(false);
     }
   };
 
   const tabs = [
-    { id: 'personal', label: 'Personal Info', icon: '👤' },
-    { id: 'education', label: 'Education & Bio', icon: '🎓' },
-    { id: 'goals', label: 'Goals & Preferences', icon: '🎯' },
-    { id: 'security', label: 'Security', icon: '🔒' }
+    { id: 'personal', label: 'Personal Info', icon: FiUser },
+    { id: 'education', label: 'Education & Bio', icon: FiBookOpen },
+    { id: 'goals', label: 'Goals & Preferences', icon: FiTarget },
+    { id: 'security', label: 'Security', icon: FiLock }
   ];
 
   return (
@@ -96,11 +99,11 @@ const ProfileSettings = () => {
       <p style={{ color: '#64748b', fontSize: '1.05rem', margin: '0 0 32px 0' }}>Manage your personal information, learning goals, and security preferences.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '32px', '@media (max-width: 768px)': { gridTemplateColumns: '1fr' } }}>
-        
+
         {/* Sidebar Tabs */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {tabs.map(tab => (
-            <button 
+            <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               style={{
@@ -110,7 +113,7 @@ const ProfileSettings = () => {
                 boxShadow: activeTab === tab.id ? '0 4px 12px rgba(37,99,235,0.2)' : 'none'
               }}
             >
-              <span>{tab.icon}</span> {tab.label}
+              <BorderedIcon icon={tab.icon} size="xs" variant="rounded" color={activeTab === tab.id ? 'primary' : 'default'} /> {tab.label}
             </button>
           ))}
         </div>
@@ -118,7 +121,7 @@ const ProfileSettings = () => {
         {/* Content Area */}
         <div style={{ background: '#ffffff', padding: '32px', borderRadius: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.03)', border: '1px solid #e2e8f0' }}>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            
+
             {activeTab === 'personal' && (
               <div className="animate-fade-in">
                 <h3 style={{ fontSize: '1.3rem', color: 'var(--navy)', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '24px' }}>Personal Information</h3>
@@ -180,7 +183,7 @@ const ProfileSettings = () => {
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, color: '#475569' }}>Current Skills (Comma separated)</label>
                     <input type="text" name="skills" value={formData.skills} onChange={handleChange} placeholder="e.g. JavaScript, Python, C++" style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', background: '#f8fafc', outline: 'none' }} />
                   </div>
-                  
+
                   <div style={{ padding: '20px', background: '#f8fafc', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
                     <h4 style={{ margin: '0 0 16px 0', color: 'var(--navy)' }}>Notification Preferences</h4>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px', cursor: 'pointer' }}>
@@ -201,7 +204,7 @@ const ProfileSettings = () => {
                 <h3 style={{ fontSize: '1.3rem', color: 'var(--navy)', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '24px' }}>Security Settings</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   <p style={{ color: '#64748b' }}>To change your password, click the button below. An email will be sent to your registered email address with instructions.</p>
-                  <button type="button" style={{ alignSelf: 'flex-start', padding: '12px 24px', background: '#ffffff', color: '#0f172a', border: '1px solid #cbd5e1', borderRadius: '12px', fontWeight: 600, cursor: 'pointer' }}>
+                  <button type="button" className="btn-tech btn-tech--ghost" style={{ alignSelf: 'flex-start' }}>
                     Request Password Reset
                   </button>
                 </div>
@@ -209,11 +212,11 @@ const ProfileSettings = () => {
             )}
 
             <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="submit" disabled={loading} style={{ background: 'var(--primary)', color: 'white', padding: '14px 40px', borderRadius: '12px', border: 'none', fontWeight: 600, fontSize: '1.1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(37,99,235,0.3)', transition: 'transform 0.2s' }}>
+              <button type="submit" disabled={loading} className="btn-tech btn-tech--solid btn-tech--lg" style={{ minWidth: '160px' }}>
                 {loading ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
-            
+
           </form>
         </div>
       </div>

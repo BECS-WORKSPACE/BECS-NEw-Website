@@ -112,7 +112,7 @@ function RegisterPage() {
           <div style={{ width: '100%', maxWidth: '480px' }}>
             
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-              <img src="/logo.png" alt="BECS" style={{ width: '56px', height: 'auto', marginBottom: '16px' }} />
+              <img src="/logo-2.png" alt="BECS" style={{ width: '56px', height: 'auto', marginBottom: '16px' }} />
               <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px', marginBottom: '8px' }}>Create Account</h2>
               <p style={{ color: '#64748b', fontSize: '1rem', fontWeight: 500 }}>Join BECS Store in just a few clicks.</p>
             </div>

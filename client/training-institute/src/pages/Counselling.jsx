@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiCheck, FiArrowRight } from 'react-icons/fi';
 import api from '../api';
 
 const Counselling = () => {
@@ -14,8 +17,9 @@ const Counselling = () => {
     try {
       await api.post('/users/counselling/book', formData);
       setSuccess(true);
+      toast.success('Counselling session booked successfully!');
     } catch (err) {
-      alert('Failed to book session');
+      toast.error('Failed to book session');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -25,8 +29,8 @@ const Counselling = () => {
   if (success) {
     return (
       <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', background: '#f8fafc' }}>
-        <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', maxWidth: '500px', textAlign: 'center' }}>
-          <div style={{ fontSize: '4rem', marginBottom: '16px' }}>✅</div>
+        <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', maxWidth: '500px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ marginBottom: '16px' }}><BorderedIcon icon={FiCheck} size="lg" color="success" variant="circle" /></div>
           <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '16px' }}>Booking Confirmed</h2>
           <p style={{ color: '#475569', marginBottom: '24px' }}>Your {formData.type} counselling session has been requested for {new Date(formData.date).toLocaleDateString()}. Our team will contact you shortly.</p>
           <button onClick={() => navigate('/dashboard')} style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontSize: '1rem' }}>
@@ -46,8 +50,8 @@ const Counselling = () => {
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 600, color: '#1e293b', marginBottom: '8px' }}>Session Type</label>
-            <select 
-              value={formData.type} 
+            <select
+              value={formData.type}
               onChange={e => setFormData({ ...formData, type: e.target.value })}
               style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid #cbd5e1', background: 'white', fontSize: '1rem' }}
             >
@@ -58,18 +62,19 @@ const Counselling = () => {
 
           <div>
             <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 600, color: '#1e293b', marginBottom: '8px' }}>Preferred Date</label>
-            <input 
-              type="date" 
+            <input
+              type="date"
               required
               min={new Date().toISOString().split('T')[0]}
-              value={formData.date} 
+              value={formData.date}
               onChange={e => setFormData({ ...formData, date: e.target.value })}
               style={{ width: '100%', padding: '14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem' }}
             />
           </div>
 
-          <button type="submit" disabled={isLoading} style={{ marginTop: '16px', background: 'var(--primary)', color: 'white', border: 'none', padding: '16px', borderRadius: '8px', cursor: 'pointer', fontSize: '1.1rem', fontWeight: 600 }}>
-            {isLoading ? 'Processing...' : 'Book Session'}
+          <button type="submit" disabled={isLoading} className="btn-tech btn-tech--solid btn-tech--lg" style={{ marginTop: '16px' }}>
+            <span>{isLoading ? 'Processing...' : 'Book Session'}</span>
+            {!isLoading && <FiArrowRight className="btn-icon" />}
           </button>
         </form>
       </div>

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { getCourseLiveClasses } from '../../../api';
+import BorderedIcon from '../../../components/common/BorderedIcon';
+import { FiLock, FiCalendar, FiInbox, FiUser, FiClock, FiVideo, FiPlay } from 'react-icons/fi';
 
 const StudentLiveClasses = () => {
   const { user } = useAuth();
@@ -38,10 +40,12 @@ const StudentLiveClasses = () => {
   if (!user?.isPremium) {
     return (
       <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60vh', background: 'white', borderRadius: '24px', border: '1px solid #e2e8f0', textAlign: 'center', padding: '40px' }}>
-        <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🔒</div>
+        <div style={{ marginBottom: '16px' }}>
+          <BorderedIcon icon={FiLock} size="lg" variant="rounded" color="primary" />
+        </div>
         <h2 style={{ fontSize: '2rem', color: 'var(--navy)', fontFamily: 'Outfit', fontWeight: 700, marginBottom: '12px' }}>Premium Feature Locked</h2>
         <p style={{ color: '#64748b', fontSize: '1.1rem', maxWidth: '400px', marginBottom: '24px' }}>Subscribe to EduVerse Premium to unlock exclusive live classes, mentorship sessions, and interactive Q&A.</p>
-        <button onClick={() => navigate('/dashboard/subscription')} style={{ padding: '14px 32px', background: 'linear-gradient(135deg, #2563eb, #1e40af)', color: 'white', border: 'none', borderRadius: '12px', fontSize: '1.1rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 14px rgba(37,99,235,0.3)' }}>
+        <button onClick={() => navigate('/dashboard/subscription')} className="btn-tech btn-tech--solid btn-tech--lg">
           Upgrade to Premium
         </button>
       </div>
@@ -58,8 +62,9 @@ const StudentLiveClasses = () => {
           <p style={{ color: '#64748b', fontSize: '1rem', margin: 0 }}>Join interactive live sessions with expert mentors.</p>
         </div>
         <div style={{ display: 'flex', gap: '12px' }}>
-          <button style={{ padding: '10px 20px', borderRadius: '12px', border: '1px solid #e2e8f0', background: 'white', fontWeight: 600, color: 'var(--navy)', cursor: 'pointer' }}>
-            📅 Calendar Sync
+          <button className="btn-tech btn-tech--ghost">
+            <BorderedIcon icon={FiCalendar} size="xs" variant="rounded" color="default" />
+            <span>Calendar Sync</span>
           </button>
         </div>
       </div>
@@ -67,7 +72,9 @@ const StudentLiveClasses = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '24px' }}>
         {classes.length === 0 ? (
           <div style={{ gridColumn: '1 / -1', background: 'white', padding: '60px', borderRadius: '24px', textAlign: 'center', border: '1px dashed #cbd5e1' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '16px' }}>📭</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+              <BorderedIcon icon={FiInbox} size="lg" variant="rounded" color="ghost" />
+            </div>
             <h3 style={{ color: 'var(--navy)', fontSize: '1.5rem', marginBottom: '8px' }}>No Upcoming Classes</h3>
             <p style={{ color: '#64748b' }}>Your instructors haven't scheduled any live classes for your enrolled courses yet.</p>
           </div>
@@ -91,10 +98,12 @@ const StudentLiveClasses = () => {
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', color: '#64748b', fontSize: '0.95rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>👨‍🏫</span> <span>{session.instructorId?.name || 'Instructor'}</span>
+                    <BorderedIcon icon={FiUser} size="xs" variant="circle" color="default" />
+                    <span>{session.instructorId?.name || 'Instructor'}</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>🕒</span> <span>{new Date(session.scheduledStartTime).toLocaleString()} • {session.durationMinutes} Min</span>
+                    <BorderedIcon icon={FiClock} size="xs" variant="circle" color="default" />
+                    <span>{new Date(session.scheduledStartTime).toLocaleString()} • {session.durationMinutes} Min</span>
                   </div>
                 </div>
               </div>
@@ -113,22 +122,22 @@ const StudentLiveClasses = () => {
                     }}
                     disabled={!session.recordingUrl}
                   >
-                    {session.recordingUrl ? '📼 Watch Recording' : 'Recording Processing...'}
+                    <BorderedIcon icon={FiVideo} size="xs" variant="rounded" color="ghost" />
+                    <span>{session.recordingUrl ? 'Watch Recording' : 'Recording Processing...'}</span>
                   </button>
                 ) : (
                   <button 
                     onClick={() => navigate(`/dashboard/live-class/${session._id}`)}
+                    className="btn-tech btn-tech--solid"
                     style={{ 
-                      width: '100%', padding: '14px', borderRadius: '12px', 
-                      background: session.status === 'live' ? '#ef4444' : 'var(--primary)', 
-                      color: 'white', border: 'none', fontWeight: 600, 
+                      width: '100%', height: '46px',
                       cursor: session.status === 'live' ? 'pointer' : 'not-allowed',
-                      display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px',
                       opacity: session.status === 'live' ? 1 : 0.6
                     }}
                     disabled={session.status !== 'live'}
                   >
-                    {session.status === 'live' ? '▶ Join Live Session' : 'Waiting for Instructor...'}
+                    <BorderedIcon icon={FiPlay} size="xs" variant="rounded" color="ghost" />
+                    <span>{session.status === 'live' ? 'Join Live Session' : 'Waiting for Instructor...'}</span>
                   </button>
                 )}
               </div>

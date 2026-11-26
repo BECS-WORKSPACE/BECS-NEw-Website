@@ -3,6 +3,9 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { ShopContext, formatPrice } from '../context/ShopContext';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
+import toast from 'react-hot-toast';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiPackage } from 'react-icons/fi';
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister } from '../api';
 
 function Orders() {
@@ -242,14 +245,14 @@ function Orders() {
                   <button className="action-button action-button--ghost" style={{ padding: '8px 20px', fontSize: '0.9rem' }} onClick={(e) => { e.stopPropagation(); generateInvoice(order); }}>Download Invoice</button>
                   <button className="action-button action-button--ghost" style={{ padding: '8px 20px', fontSize: '0.9rem' }} onClick={() => setSelectedOrder(order)}>Buy Again</button>
                   {(order.status === 'Delivered') && (
-                    <button className="action-button action-button--ghost" style={{ padding: '8px 20px', fontSize: '0.9rem', color: '#ef4444', borderColor: '#ef4444' }} onClick={() => alert('Return request submitted. Support will contact you.')}>Return Order</button>
+                    <button className="action-button action-button--ghost" style={{ padding: '8px 20px', fontSize: '0.9rem', color: '#ef4444', borderColor: '#ef4444' }} onClick={() => toast.success('Return request submitted. Support will contact you.')}>Return Order</button>
                   )}
                 </div>
               </article>
             );
           }) : (
-            <div className="panel empty-panel" style={{ textAlign: 'center', padding: '80px 20px' }}>
-              <div style={{ fontSize: '4rem', marginBottom: '20px' }}>📦</div>
+            <div className="panel empty-panel" style={{ textAlign: 'center', padding: '80px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ marginBottom: '20px' }}><BorderedIcon icon={FiPackage} size="lg" color="default" variant="circle" /></div>
               <h3>No orders found</h3>
               <p>Adjust your filters or start exploring our catalog.</p>
             </div>

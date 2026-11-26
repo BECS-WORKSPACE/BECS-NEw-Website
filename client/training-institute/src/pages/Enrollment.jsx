@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useParams, Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { createRazorpayOrder, verifyRazorpayPayment, createEnquiry } from '../api';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 
 const Enrollment = () => {
   const { user, setUser } = useAuth();
@@ -33,7 +35,7 @@ const Enrollment = () => {
     return (
       <div className="container" style={{ padding: '60px 20px', textAlign: 'center' }}>
         <h2>Course not found</h2>
-        <button className="btn-outline-sm" onClick={() => navigate('/')}>Return Home</button>
+        <button className="btn-tech btn-tech--ghost" onClick={() => navigate('/')}>Return Home</button>
       </div>
     );
   }
@@ -43,7 +45,10 @@ const Enrollment = () => {
       <div className="container" style={{ textAlign: 'center', padding: '100px 20px', minHeight: '60vh' }}>
         <h2 className="responsive-heading" style={{ fontFamily: 'Outfit', color: 'var(--primary)', marginBottom: '16px' }}>Authentication Required</h2>
         <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', marginBottom: '30px' }}>Please login or sign up to enroll in a course.</p>
-        <Link to="/login" className="btn-solid-lg" style={{ textDecoration: 'none' }}>Login / Sign Up</Link>
+        <Link to="/login" className="btn-tech btn-tech--solid btn-tech--lg" style={{ textDecoration: 'none' }}>
+          <span>Login / Sign Up</span>
+          <FiArrowRight className="btn-icon" />
+        </Link>
       </div>
     );
   }
@@ -61,13 +66,13 @@ const Enrollment = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!enrollFormData.acceptTerms) {
-      alert('Please accept the Terms & Conditions.');
+      toast.error('Please accept the Terms & Conditions.');
       return;
     }
     try {
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded) {
-        alert('Failed to load Razorpay SDK. Please check your internet connection.');
+        toast.error('Failed to load Razorpay SDK. Please check your internet connection.');
         return;
       }
 
@@ -117,13 +122,14 @@ const Enrollment = () => {
                 localStorage.setItem('becs_user', JSON.stringify(updatedUser));
               }
 
+              toast.success('Enrollment payment successful!');
               navigate('/dashboard');
             } else {
-              alert('Payment Verification Failed!');
+              toast.error('Payment Verification Failed!');
             }
           } catch (err) {
             console.error(err);
-            alert('Error verifying payment.');
+            toast.error('Error verifying payment.');
           }
         },
         prefill: {
@@ -138,7 +144,7 @@ const Enrollment = () => {
       paymentObject.open();
 
     } catch (err) {
-      alert(err.message || 'Failed to initialize payment. Please try again.');
+      toast.error(err.message || 'Failed to initialize payment. Please try again.');
     }
   };
 
@@ -146,8 +152,9 @@ const Enrollment = () => {
 
   return (
     <div className="container" style={{ padding: '60px 24px', minHeight: '80vh', maxWidth: '800px', margin: '0 auto' }}>
-      <button className="btn-outline-sm" onClick={() => navigate(-1)} style={{ marginBottom: '30px' }}>
-        ← Back to Course
+      <button className="btn-tech btn-tech--ghost" onClick={() => navigate(-1)} style={{ marginBottom: '30px' }}>
+        <FiArrowLeft className="btn-icon" />
+        <span>Back to Course</span>
       </button>
       <h1 className="responsive-heading" style={{ fontFamily: 'Outfit', color: 'var(--primary)', marginBottom: '10px' }}>Enrollment Form</h1>
       <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', marginBottom: '40px' }}>You are enrolling in <strong>{enrollFormData.preparingFor || selectedCourse.title}</strong> at <strong>{selectedCourse.center || 'All Centers'}</strong>. Fee: ₹{coursePrice}.</p>
@@ -212,8 +219,9 @@ const Enrollment = () => {
           <label htmlFor="acceptTerms" style={{ fontSize: '1rem', color: 'var(--text)' }}>I accept the Terms & Conditions</label>
         </div>
 
-        <button type="submit" className="btn-solid-lg" style={{ width: '100%', textAlign: 'center' }}>
-          Proceed to Razorpay (Pay ₹{coursePrice})
+        <button type="submit" className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%', textAlign: 'center' }}>
+          <span>Proceed to Razorpay (Pay ₹{coursePrice})</span>
+          <FiArrowRight className="btn-icon" />
         </button>
       </form>
     </div>

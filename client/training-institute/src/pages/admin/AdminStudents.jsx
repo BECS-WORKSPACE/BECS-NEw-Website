@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiStar } from 'react-icons/fi';
 
 const AdminStudents = () => {
   const [students, setStudents] = useState([]);
@@ -80,10 +82,17 @@ const AdminStudents = () => {
                       </span>
                     </td>
                     <td style={{ padding: '16px 24px', color: student.isPremium ? '#f59e0b' : '#94a3b8', fontWeight: 600 }}>
-                      {student.isPremium ? '★ Premium' : 'Free'}
+                      {student.isPremium ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <BorderedIcon icon={FiStar} size="xs" variant="rounded" color="warning" />
+                          <span>Premium</span>
+                        </span>
+                      ) : (
+                        'Free'
+                      )}
                     </td>
                     <td style={{ padding: '16px 24px' }}>
-                      <button style={{ background: 'none', border: 'none', color: '#3b82f6', cursor: 'pointer', fontWeight: 600 }}>View</button>
+                      <button className="btn-tech btn-tech--ghost btn-tech--sm">View</button>
                     </td>
                   </tr>
                 ))

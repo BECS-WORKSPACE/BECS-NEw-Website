@@ -1,4 +1,6 @@
 import React from 'react';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiFileText, FiAlertTriangle, FiSettings } from 'react-icons/fi';
 
 const AdminHome = () => {
   return (
@@ -62,35 +64,35 @@ const AdminHome = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ width: '40px', height: '40px', background: '#e0f2fe', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>📰</div>
+                <BorderedIcon icon={FiFileText} size="sm" variant="rounded" color="info" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#1e293b' }}>Manage Blogs & News</h4>
                   <span style={{ fontSize: '0.8rem', color: '#64748b' }}>12 Drafts waiting for approval</span>
                 </div>
               </div>
-              <button style={{ background: 'white', border: '1px solid #cbd5e1', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' }}>Review</button>
+              <button className="btn-tech btn-tech--ghost btn-tech--sm">Review</button>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ width: '40px', height: '40px', background: '#fffbeb', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>⚠️</div>
+                <BorderedIcon icon={FiAlertTriangle} size="sm" variant="rounded" color="warning" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#1e293b' }}>Doubt Forum Moderation</h4>
                   <span style={{ fontSize: '0.8rem', color: '#64748b' }}>5 reported posts</span>
                 </div>
               </div>
-              <button style={{ background: 'white', border: '1px solid #cbd5e1', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' }}>Moderate</button>
+              <button className="btn-tech btn-tech--ghost btn-tech--sm">Moderate</button>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ width: '40px', height: '40px', background: '#f3e8ff', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>⚙️</div>
+                <BorderedIcon icon={FiSettings} size="sm" variant="rounded" color="primary" />
                 <div>
                   <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#1e293b' }}>Site Configuration</h4>
                   <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Update banners and pricing</span>
                 </div>
               </div>
-              <button style={{ background: 'white', border: '1px solid #cbd5e1', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' }}>Edit</button>
+              <button className="btn-tech btn-tech--ghost btn-tech--sm">Edit</button>
             </div>
           </div>
         </div>

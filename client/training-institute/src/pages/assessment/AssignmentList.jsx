@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getCourseAssignments } from '../../api';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiBookOpen, FiAward, FiTarget, FiCalendar, FiArrowRight } from 'react-icons/fi';
 
 const AssignmentList = () => {
   const { courseId } = useParams();
@@ -33,7 +35,9 @@ const AssignmentList = () => {
 
       {assignments.length === 0 ? (
         <div style={{ background: '#f8fafc', padding: '40px', borderRadius: '16px', textAlign: 'center', border: '1px dashed #cbd5e1' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '16px' }}>📚</div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+            <BorderedIcon icon={FiBookOpen} size="lg" variant="rounded" color="ghost" />
+          </div>
           <h3 style={{ margin: '0 0 8px 0', color: '#334155' }}>No assignments yet</h3>
           <p style={{ color: '#64748b', margin: 0 }}>There are no active assignments for this course.</p>
         </div>
@@ -64,21 +68,29 @@ const AssignmentList = () => {
                     {assignment.type.replace('_', ' ')}
                   </span>
                   {assignment.isPremium && (
-                    <span style={{ background: '#fef3c7', color: '#d97706', padding: '4px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600 }}>
-                      👑 PREMIUM
+                    <span style={{ background: '#fef3c7', color: '#d97706', padding: '4px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <BorderedIcon icon={FiAward} size="xs" variant="rounded" color="warning" />
+                      <span>PREMIUM</span>
                     </span>
                   )}
                 </div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: '#1e293b', margin: '0 0 8px 0' }}>{assignment.title}</h3>
-                <div style={{ display: 'flex', gap: '24px', color: '#64748b', fontSize: '0.9rem' }}>
-                  <div>🎯 Max Marks: <span style={{ fontWeight: 600, color: '#334155' }}>{assignment.maxMarks}</span></div>
-                  <div>📅 Due: <span style={{ fontWeight: 600, color: '#334155' }}>{new Date(assignment.dueDate).toLocaleDateString()}</span></div>
+                <div style={{ display: 'flex', gap: '24px', color: '#64748b', fontSize: '0.9rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <BorderedIcon icon={FiTarget} size="xs" variant="rounded" color="primary" />
+                    <span>Max Marks: <strong style={{ color: '#334155' }}>{assignment.maxMarks}</strong></span>
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <BorderedIcon icon={FiCalendar} size="xs" variant="rounded" color="default" />
+                    <span>Due: <strong style={{ color: '#334155' }}>{new Date(assignment.dueDate).toLocaleDateString()}</strong></span>
+                  </div>
                 </div>
               </div>
               
               <div>
-                <button style={{ background: 'var(--navy)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}>
-                  View Details
+                <button className="btn-tech btn-tech--solid">
+                  <span>View Details</span>
+                  <FiArrowRight className="btn-icon" />
                 </button>
               </div>
             </div>

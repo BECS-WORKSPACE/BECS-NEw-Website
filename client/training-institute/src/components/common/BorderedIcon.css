@@ -1,0 +1,258 @@
+/* ===== BorderedIcon Styles ===== */
+
+/* Reset button styles when interactive */
+button.bordered-icon {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  outline: none;
+}
+
+.bordered-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  color: var(--text, #334155);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* ---- Variants ---- */
+.bordered-icon--square {
+  border-radius: 6px;
+}
+.bordered-icon--rounded {
+  border-radius: 12px;
+}
+.bordered-icon--circle {
+  border-radius: 50%;
+}
+
+/* ---- Sizes ---- */
+.bordered-icon--xs {
+  width: 28px;
+  height: 28px;
+}
+.bordered-icon--xs .bordered-icon__svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bordered-icon--sm {
+  width: 34px;
+  height: 34px;
+}
+.bordered-icon--sm .bordered-icon__svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bordered-icon--md {
+  width: 42px;
+  height: 42px;
+}
+.bordered-icon--md .bordered-icon__svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bordered-icon--lg {
+  width: 52px;
+  height: 52px;
+}
+.bordered-icon--lg .bordered-icon__svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---- Colors ---- */
+.bordered-icon--default {
+  border-color: var(--border, #e2e8f0);
+  color: var(--text, #334155);
+}
+
+.bordered-icon--primary {
+  border-color: #fecdd3;
+  color: #e6223b;
+  background: #fff5f5;
+}
+
+.bordered-icon--success {
+  border-color: #bbf7d0;
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.bordered-icon--warning {
+  border-color: #fed7aa;
+  color: #ea580c;
+  background: #fff7ed;
+}
+
+.bordered-icon--info {
+  border-color: #bfdbfe;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.bordered-icon--danger {
+  border-color: #fecdd3;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.bordered-icon--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-light, #64748b);
+}
+
+/* ---- Interactive (hover / focus) ---- */
+.bordered-icon--interactive:hover,
+.bordered-icon--interactive:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.bordered-icon--interactive.bordered-icon--default:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.bordered-icon--interactive.bordered-icon--primary:hover {
+  border-color: #e6223b;
+  background: #fce4e8;
+  color: #b91c1c;
+}
+
+.bordered-icon--interactive.bordered-icon--success:hover {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.bordered-icon--interactive.bordered-icon--warning:hover {
+  border-color: #ea580c;
+  background: #ffedd5;
+}
+
+.bordered-icon--interactive.bordered-icon--info:hover {
+  border-color: #2563eb;
+  background: #dbeafe;
+}
+
+.bordered-icon--interactive.bordered-icon--danger:hover {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+
+.bordered-icon--interactive.bordered-icon--ghost:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text, #334155);
+}
+
+/* ---- Active State ---- */
+.bordered-icon--active {
+  border-color: #e6223b;
+  color: #e6223b;
+  background: #fff5f5;
+  box-shadow: 0 0 0 3px rgba(230, 34, 59, 0.1);
+}
+
+/* ---- Badge ---- */
+.bordered-icon__badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e6223b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(230, 34, 59, 0.3);
+}
+
+/* ---- SVG icon ---- */
+.bordered-icon__svg {
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+/* ===== Dark Theme Overrides for BorderedIcon ===== */
+body.theme-dark .bordered-icon {
+  background: var(--surface, #1e293b);
+  border-color: var(--border, #334155);
+  color: var(--text, #f1f5f9);
+}
+
+body.theme-dark .bordered-icon--default {
+  border-color: var(--border, #334155);
+  color: var(--text, #f1f5f9);
+  background: var(--surface, #1e293b);
+}
+
+body.theme-dark .bordered-icon--primary {
+  border-color: rgba(230, 34, 59, 0.4);
+  color: #fb7185;
+  background: rgba(230, 34, 59, 0.12);
+}
+
+body.theme-dark .bordered-icon--success {
+  border-color: rgba(22, 163, 74, 0.4);
+  color: #4ade80;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+body.theme-dark .bordered-icon--warning {
+  border-color: rgba(234, 88, 12, 0.4);
+  color: #fb923c;
+  background: rgba(234, 88, 12, 0.12);
+}
+
+body.theme-dark .bordered-icon--info {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+body.theme-dark .bordered-icon--danger {
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #f87171;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+body.theme-dark .bordered-icon--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+}
+
+body.theme-dark .bordered-icon--interactive:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-dark .bordered-icon--interactive.bordered-icon--default:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #64748b;
+}
+
+body.theme-dark .bordered-icon--interactive.bordered-icon--primary:hover {
+  background: rgba(230, 34, 59, 0.22);
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+body.theme-dark .bordered-icon--interactive.bordered-icon--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}

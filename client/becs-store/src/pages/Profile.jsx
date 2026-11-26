@@ -3,6 +3,9 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
+import toast from 'react-hot-toast';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiMapPin } from 'react-icons/fi';
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister } from '../api';
 
 function Profile() {
@@ -46,7 +49,7 @@ function Profile() {
       <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: '40px', alignItems: 'start' }}>
 
         {/* Account Sidebar */}
-        <aside style={{ background: '#f8fafc', padding: '24px', borderRadius: '16px', border: '1px solid var(--line)' }}>
+        <aside style={{ background: 'var(--surface)', padding: '24px', borderRadius: '16px', border: '1px solid var(--line)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '30px', paddingBottom: '20px', borderBottom: '1px solid var(--line)' }}>
             {user.avatar ? (
               <img src={user.avatar} alt="User Avatar" style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--line)' }} />
@@ -82,10 +85,10 @@ function Profile() {
               </div>
 
               {showAvatarModal && (
-                <div style={{ padding: '20px', background: '#f8fafc', borderRadius: '12px', border: '1px solid var(--line)', marginBottom: '30px' }}>
+                <div style={{ padding: '20px', background: 'var(--surface-soft)', borderRadius: '12px', border: '1px solid var(--line)', marginBottom: '30px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '1.2rem' }}>Choose your Avatar</h3>
-                    <button onClick={() => setShowAvatarModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem' }}>✕</button>
+                    <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text)' }}>Choose your Avatar</h3>
+                    <button onClick={() => setShowAvatarModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem', color: 'var(--text)' }}>✕</button>
                   </div>
 
                   <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px', marginBottom: '16px' }}>
@@ -95,7 +98,7 @@ function Profile() {
                         src={url}
                         alt="Preset Avatar"
                         onClick={() => handleUpdateAvatar(url)}
-                        style={{ width: '60px', height: '60px', borderRadius: '50%', cursor: 'pointer', border: user.avatar === url ? '3px solid var(--accent)' : '1px solid var(--line)', background: '#fff', flexShrink: 0 }}
+                        style={{ width: '60px', height: '60px', borderRadius: '50%', cursor: 'pointer', border: user.avatar === url ? '3px solid var(--accent)' : '1px solid var(--line)', background: 'var(--surface)', flexShrink: 0 }}
                       />
                     ))}
                   </div>
@@ -106,7 +109,7 @@ function Profile() {
                       placeholder="Or paste an image URL..."
                       value={customAvatarUrl}
                       onChange={(e) => setCustomAvatarUrl(e.target.value)}
-                      style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', border: '1px solid var(--line)' }}
+                      style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--text)' }}
                     />
                     <button
                       onClick={() => { if (customAvatarUrl) handleUpdateAvatar(customAvatarUrl); }}
@@ -121,11 +124,11 @@ function Profile() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '8px' }}>Full Name</label>
-                  <input type="text" value={user.name} readOnly style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', background: '#f8fafc', fontSize: '1rem' }} />
+                  <input type="text" value={user.name} readOnly style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', background: 'var(--surface-soft)', color: 'var(--text)', fontSize: '1rem' }} />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '8px' }}>Email Address</label>
-                  <input type="email" value={user.email} readOnly style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', background: '#f8fafc', fontSize: '1rem' }} />
+                  <input type="email" value={user.email} readOnly style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', background: 'var(--surface-soft)', color: 'var(--text)', fontSize: '1rem' }} />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '8px' }}>Phone Number</label>
@@ -136,7 +139,7 @@ function Profile() {
                   <input type="date" style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '1rem' }} />
                 </div>
               </div>
-              <button className="action-button action-button--solid" style={{ marginTop: '40px', padding: '12px 30px' }} onClick={() => alert('Profile updated successfully!')}>Save Changes</button>
+              <button className="action-button action-button--solid" style={{ marginTop: '40px', padding: '12px 30px' }} onClick={() => toast.success('Profile updated successfully!')}>Save Changes</button>
             </div>
           )}
 
@@ -144,12 +147,12 @@ function Profile() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px', paddingBottom: '16px', borderBottom: '1px solid var(--line)' }}>
                 <h2 style={{ fontSize: '1.8rem', margin: 0 }}>Saved Addresses</h2>
-                <button className="action-button action-button--ghost" style={{ padding: '8px 16px', fontSize: '0.9rem' }} onClick={() => alert('Address dialog would open here.')}>+ Add New Address</button>
+                <button className="action-button action-button--ghost" style={{ padding: '8px 16px', fontSize: '0.9rem' }} onClick={() => toast('Address modal coming soon!', { icon: 'ℹ️' })}>+ Add New Address</button>
               </div>
 
               {addresses.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-                  <div style={{ fontSize: '3rem', marginBottom: '16px' }}>📍</div>
+                <div style={{ textAlign: 'center', padding: '60px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div style={{ marginBottom: '16px' }}><BorderedIcon icon={FiMapPin} size="lg" color="primary" variant="circle" /></div>
                   <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem' }}>No Addresses Saved</h3>
                   <p style={{ color: 'var(--muted)' }}>You haven't saved any addresses yet.</p>
                 </div>
@@ -165,7 +168,7 @@ function Profile() {
                         {addr.phone}
                       </p>
                       <div style={{ display: 'flex', gap: '16px', borderTop: '1px solid var(--line)', paddingTop: '16px' }}>
-                        <button style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: 600, cursor: 'pointer', padding: 0 }} onClick={() => alert('Edit address modal would open here.')}>Edit</button>
+                        <button style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: 600, cursor: 'pointer', padding: 0 }} onClick={() => toast('Edit address modal coming soon!', { icon: 'ℹ️' })}>Edit</button>
                         <button style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: 600, cursor: 'pointer', padding: 0 }} onClick={() => setAddresses(prev => prev.filter(a => a.id !== addr.id))}>Delete</button>
                       </div>
                     </div>
@@ -179,7 +182,7 @@ function Profile() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px', paddingBottom: '16px', borderBottom: '1px solid var(--line)' }}>
                 <h2 style={{ fontSize: '1.8rem', margin: 0 }}>Saved Cards & Wallets</h2>
-                <button className="action-button action-button--ghost" style={{ padding: '8px 16px', fontSize: '0.9rem' }} onClick={() => alert('Add payment method dialog would open here.')}>+ Add New Card</button>
+                <button className="action-button action-button--ghost" style={{ padding: '8px 16px', fontSize: '0.9rem' }} onClick={() => toast('Add payment method coming soon!', { icon: 'ℹ️' })}>+ Add New Card</button>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
@@ -206,7 +209,7 @@ function Profile() {
                       <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>{user.email.split('@')[0]}@oksbi</p>
                     </div>
                   </div>
-                  <button style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: 600, cursor: 'pointer', textAlign: 'left', padding: 0 }} onClick={() => alert('Payment method removed.')}>Remove</button>
+                  <button style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: 600, cursor: 'pointer', textAlign: 'left', padding: 0 }} onClick={() => toast.success('Payment method removed.')}>Remove</button>
                 </div>
               </div>
             </div>

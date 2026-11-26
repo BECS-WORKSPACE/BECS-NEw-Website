@@ -19,9 +19,13 @@ const comparePassword = async (enteredPassword, hashedPassword) => {
 };
 
 const isPasswordStrong = (password) => {
-  // At least 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special character
-  const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-  return regex.test(password);
+  // At least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special character
+  if (!password || typeof password !== 'string' || password.length < 8) return false;
+  const hasUpper = /[A-Z]/.test(password);
+  const hasLower = /[a-z]/.test(password);
+  const hasNumber = /\d/.test(password);
+  const hasSpecial = /[^A-Za-z0-9]/.test(password);
+  return hasUpper && hasLower && hasNumber && hasSpecial;
 };
 
 module.exports = {

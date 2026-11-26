@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiVideo, FiFileText, FiEdit3, FiCheck } from 'react-icons/fi';
 
 const CourseViewer = () => {
   const { id } = useParams();
@@ -79,23 +81,31 @@ const CourseViewer = () => {
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <span style={{ fontSize: '1.2rem' }}>
-                            {lesson.type === 'video' ? '📺' : lesson.type === 'pdf' ? '📄' : '📝'}
-                          </span>
+                          <BorderedIcon 
+                            icon={lesson.type === 'video' ? FiVideo : lesson.type === 'pdf' ? FiFileText : FiEdit3} 
+                            size="xs" 
+                            variant="rounded" 
+                            color={lesson.type === 'video' ? 'primary' : 'info'} 
+                          />
                           <span style={{ color: '#1e293b', fontWeight: 500, textDecoration: lesson.isCompleted ? 'line-through' : 'none' }}>
                             {lesson.title}
                           </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                          {lesson.isCompleted && <span style={{ color: '#10b981', fontSize: '0.85rem', fontWeight: 600 }}>✓ Completed</span>}
+                          {lesson.isCompleted && (
+                            <span style={{ color: '#10b981', fontSize: '0.85rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                              <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
+                              <span>Completed</span>
+                            </span>
+                          )}
                           
                           <button 
                             disabled={lesson.isLocked}
                             onClick={() => navigate(`/dashboard/lesson/${lesson._id}`)}
+                            className={lesson.isLocked ? "btn-tech btn-tech--ghost btn-tech--sm" : "btn-tech btn-tech--solid btn-tech--sm"}
                             style={{ 
-                              background: lesson.isLocked ? '#cbd5e1' : '#3b82f6', 
-                              color: 'white', border: 'none', padding: '8px 16px', borderRadius: '6px', 
-                              fontWeight: 600, cursor: lesson.isLocked ? 'not-allowed' : 'pointer' 
+                              cursor: lesson.isLocked ? 'not-allowed' : 'pointer',
+                              opacity: lesson.isLocked ? 0.6 : 1
                             }}
                           >
                             {lesson.isLocked ? 'Locked' : lesson.isCompleted ? 'Review' : 'Start'}

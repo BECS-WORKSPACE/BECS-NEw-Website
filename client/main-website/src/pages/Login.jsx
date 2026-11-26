@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { login, register } from '../api';
+import becsLogo from '../assets/logo-2.png';
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -34,7 +35,7 @@ const Login = () => {
       <div className="auth-container">
         <div className="auth-visual">
           <div className="auth-brand" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-            <img src="/logo.png" alt="BECS Logo" style={{ width: '75px', height: '75px', objectFit: 'contain' }} />
+            <img src={becsLogo} alt="BECS Logo" style={{ width: '75px', height: '75px', objectFit: 'contain' }} />
             <span className="brand-name" style={{ fontSize: '2.5rem', color: 'var(--navy)' }}>BECS</span>
           </div>
           <h2>{isLogin ? 'Welcome Back!' : 'Join Us Today!'}</h2>
@@ -85,7 +86,7 @@ const Login = () => {
               </div>
             )}
 
-            <button type="submit" className="pill-button pill-button--solid auth-submit">
+            <button type="submit" className="btn-tech btn-tech--solid btn-tech--lg auth-submit">
               {isLogin ? 'Sign In' : 'Sign Up'}
             </button>
           </form>

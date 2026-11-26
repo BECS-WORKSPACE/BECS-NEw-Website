@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { fetchSubscriptionPlans, createSubscriptionPlan, updateSubscriptionPlan } from '../api';
 
 const SubscriptionPlans = () => {
@@ -59,9 +60,10 @@ const SubscriptionPlans = () => {
         await createSubscriptionPlan(payload);
       }
       setIsModalOpen(false);
+      toast.success(editingPlan ? 'Plan updated successfully!' : 'Plan created successfully!');
       loadPlans();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to save plan');
+      toast.error(err.response?.data?.message || 'Failed to save plan');
     }
   };
 

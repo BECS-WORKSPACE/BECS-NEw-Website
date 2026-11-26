@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { fetchCourseById } from '../api';
 import { DEFAULT_COURSES } from '../data/courses';
+import BorderedIcon from '../components/common/BorderedIcon';
+import { FiArrowLeft, FiArrowRight, FiCheck, FiStar, FiMapPin, FiBookOpen } from 'react-icons/fi';
 
 const CourseDetails = () => {
   const navigate = useNavigate();
@@ -45,21 +48,33 @@ const CourseDetails = () => {
     return (
       <div className="container" style={{ padding: '60px 20px', textAlign: 'center' }}>
         <h2>Course not found</h2>
-        <button className="btn-outline-sm" onClick={() => navigate('/')}>Return Home</button>
+        <button className="btn-tech btn-tech--ghost" onClick={() => navigate('/')}>Return Home</button>
       </div>
     );
   }
 
   return (
     <div className="details-view container">
-      <button className="btn-outline-sm back-btn" onClick={() => navigate('/')}>
-        ← Back to All Courses
+      <button className="btn-tech btn-tech--ghost back-btn" style={{ marginBottom: '24px' }} onClick={() => navigate('/')}>
+        <FiArrowLeft className="btn-icon" />
+        <span>Back to All Courses</span>
       </button>
       <div className="details-header" style={{ marginBottom: '40px' }}>
-        <div className="course-tags" style={{ display: 'flex', gap: '12px', marginBottom: '16px' }}>
-          <span className="tag mode-tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px' }}>🏫 {course.mode}</span>
-          <span className="tag center-tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px' }}>📍 {course.center}</span>
-          {course.badge && <span className="tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px', background: 'var(--primary)', color: 'white' }}>⭐ {course.badge}</span>}
+        <div className="course-tags" style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
+          <span className="tag mode-tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <BorderedIcon icon={FiBookOpen} size="xs" variant="rounded" color="primary" />
+            <span>{course.mode}</span>
+          </span>
+          <span className="tag center-tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <BorderedIcon icon={FiMapPin} size="xs" variant="rounded" color="default" />
+            <span>{course.center}</span>
+          </span>
+          {course.badge && (
+            <span className="tag" style={{ fontSize: '0.9rem', padding: '8px 16px', borderRadius: '8px', background: 'var(--primary)', color: 'white', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <BorderedIcon icon={FiStar} size="xs" variant="rounded" color="warning" />
+              <span>{course.badge}</span>
+            </span>
+          )}
         </div>
         <h1 className="responsive-heading details-title" style={{ fontSize: '3rem', marginBottom: '16px' }}>{course.title}</h1>
         <p className="details-target" style={{ fontSize: '1.3rem', maxWidth: '800px', lineHeight: 1.6 }}>{course.target}</p>
@@ -126,16 +141,42 @@ const CourseDetails = () => {
             </div>
 
             <ul className="features-list" style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '30px', color: 'var(--text-muted)', fontWeight: 600 }}>
-              <li style={{ display: 'flex', gap: '10px' }}><span style={{ color: '#10B981' }}>✅</span> Full Classroom Access</li>
-              <li style={{ display: 'flex', gap: '10px' }}><span style={{ color: '#10B981' }}>✅</span> Printed Hardcopy Material</li>
-              <li style={{ display: 'flex', gap: '10px' }}><span style={{ color: '#10B981' }}>✅</span> 24/7 Doubt Forum Access</li>
-              <li style={{ display: 'flex', gap: '10px' }}><span style={{ color: '#10B981' }}>✅</span> Free Lab Components Usage</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
+                <span>Full Classroom Access</span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
+                <span>Printed Hardcopy Material</span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
+                <span>24/7 Doubt Forum Access</span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
+                <span>Free Lab Components Usage</span>
+              </li>
             </ul>
 
-            <button className="btn-solid-lg w-full" style={{ width: '100%', padding: '18px', fontSize: '1.1rem', borderRadius: '12px', background: 'var(--primary)', border: 'none', boxShadow: '0 10px 20px rgba(230, 34, 59, 0.2)' }} onClick={() => navigate(`/enroll/${course.id || course._id}`, { state: { course } })}>
-              Proceed to Enroll
-            </button>
-            <p className="seats-text" style={{ marginTop: '20px', color: 'var(--text-muted)', fontWeight: 600 }}>Seats are limited per batch.</p>
+            {course.status === 'coming_soon' ? (
+              <button 
+                className="btn-tech btn-tech--ghost btn-tech--lg w-full" 
+                style={{ width: '100%', color: 'var(--primary)', borderColor: 'var(--primary)' }} 
+                onClick={() => toast.success(`You are added to the waitlist for ${course.title}!`)}
+              >
+                <span>Notify Me When Open</span>
+                <FiStar className="btn-icon" />
+              </button>
+            ) : (
+              <button className="btn-tech btn-tech--solid btn-tech--lg w-full" style={{ width: '100%' }} onClick={() => navigate(`/enroll/${course.id || course._id}`, { state: { course } })}>
+                <span>Proceed to Enroll</span>
+                <FiArrowRight className="btn-icon" />
+              </button>
+            )}
+            <p className="seats-text" style={{ marginTop: '20px', color: 'var(--text-muted)', fontWeight: 600 }}>
+              {course.status === 'coming_soon' ? 'Batch opening soon. Pre-register for priority access.' : 'Seats are limited per batch.'}
+            </p>
           </div>
         </div>
       </div>

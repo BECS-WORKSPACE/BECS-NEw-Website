@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../../api';
+import BorderedIcon from '../../components/common/BorderedIcon';
+import { FiTarget, FiTrendingUp, FiCheckCircle, FiXCircle } from 'react-icons/fi';
 
 const ResultDashboard = () => {
   const { resultId } = useParams(); // Using resultId (which contains attemptId reference)
@@ -10,17 +12,6 @@ const ResultDashboard = () => {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    // In our simplified flow, resultId is passed in the URL but the API uses attemptId.
-    // For demo purposes, we assume we fetch the result via an endpoint that accepts resultId directly,
-    // OR we use the fact that the API in Phase 4 is actually GET /attempts/:attemptId/result.
-    // Let's assume resultId is the attemptId for this route, or the backend accepts result._id.
-    // Actually, earlier we redirected to /dashboard/test/results/${res.data.resultId}.
-    // Wait, the API we just wrote is /attempts/:attemptId/result.
-    // Let's fetch using a modified endpoint or assume backend handles resultId.
-    // To be perfectly safe, I'll update the API call to fetch by Result ID directly, but since we didn't write a GET /results/:id,
-    // I will call it assuming resultId = attemptId for simplicity in the URL, OR I'll add a new endpoint if needed.
-    // For this simulation, let's fetch the result directly via our custom API call we will implement.
-    
     const fetchResult = async () => {
       try {
         const res = await api.get(`/tests/${resultId}/result`);
@@ -52,11 +43,11 @@ const ResultDashboard = () => {
       </div>
 
       {/* Primary Metrics */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', marginBottom: '40px' }}>
-        <MetricCard title="Accuracy" value={`${result.accuracyPercentage.toFixed(1)}%`} color="#3b82f6" icon="🎯" />
-        <MetricCard title="Percentile" value={`${result.percentile || 99.9}%`} color="#a855f7" icon="📈" />
-        <MetricCard title="Correct" value={result.totalCorrect} color="#10b981" icon="✅" />
-        <MetricCard title="Incorrect" value={result.totalIncorrect} color="#ef4444" icon="❌" />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+        <MetricCard title="Accuracy" value={`${result.accuracyPercentage.toFixed(1)}%`} color="primary" icon={FiTarget} />
+        <MetricCard title="Percentile" value={`${result.percentile || 99.9}%`} color="info" icon={FiTrendingUp} />
+        <MetricCard title="Correct" value={result.totalCorrect} color="success" icon={FiCheckCircle} />
+        <MetricCard title="Incorrect" value={result.totalIncorrect} color="danger" icon={FiXCircle} />
       </div>
 
       {/* Topic Analysis */}
@@ -100,9 +91,7 @@ const ResultDashboard = () => {
 
 const MetricCard = ({ title, value, color, icon }) => (
   <div style={{ background: 'white', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px 0 rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '16px' }}>
-    <div style={{ fontSize: '2.5rem', background: `${color}15`, width: '64px', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '16px' }}>
-      {icon}
-    </div>
+    <BorderedIcon icon={icon} size="lg" variant="rounded" color={color} />
     <div>
       <div style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{title}</div>
       <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1e293b' }}>{value}</div>

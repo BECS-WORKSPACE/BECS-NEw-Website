@@ -39,6 +39,7 @@ h1, h2, h3, h4, h5, h6 {
 img[alt="BECS Logo"], 
 img[alt="BECS"], 
 img[src*="logo.png"], 
+img[src*="logo-2.png"], 
 img[src*="org_logo.png"], 
 img.brand-logo {
   border-radius: 8px !important;
