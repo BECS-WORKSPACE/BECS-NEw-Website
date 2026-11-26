@@ -8,7 +8,8 @@ export const ThemeProvider = ({ children }) => {
     if (saved !== null) {
       return saved === 'dark';
     }
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Default to white/light mode
+    return false;
   });
 
   useEffect(() => {
