@@ -35,7 +35,11 @@ import {
   FiHome,
   FiChevronLeft,
   FiChevronRight,
-  FiSend
+  FiSend,
+  FiCloud,
+  FiServer,
+  FiGlobe,
+  FiDatabase
 } from 'react-icons/fi';
 import becsLogo from '../assets/logo-2.png';
 
@@ -53,40 +57,40 @@ const stats = [
 
 const services = [
   {
-    icon: 'idea',
-    title: 'Consultancy',
-    text: 'Expert guidance on electronic architecture, component selection, and system design for maximum performance and reliability.',
-    points: ['System Architecture Review', 'Component Sourcing Strategy', 'Technical Documentation'],
+    icon: 'code',
+    title: 'Custom Software Development',
+    text: 'Enterprise-grade full-stack web and mobile platforms, microservices architecture, and tailored business operating systems.',
+    points: ['Enterprise ERP & HRMS', 'Real-Time Portals & APIs', 'Cross-Platform Mobile Apps'],
+  },
+  {
+    icon: 'cloud',
+    title: 'Cloud & Telemetry Platforms',
+    text: 'High-availability cloud infrastructure, IoT edge streaming pipelines, and actionable executive dashboards for data-driven scale.',
+    points: ['DevOps & Cloud Architecture', 'IoT Ingestion & Real-Time Sync', 'Big Data & Telemetry Analytics'],
   },
   {
     icon: 'auto',
-    title: 'Automation',
-    text: 'Custom industrial and smart home automation systems built for efficiency, safety, and seamless digital integration.',
-    points: ['PLC & SCADA Integration', 'Smart Building Systems', 'Process Optimization'],
+    title: 'Automation & Robotics',
+    text: 'Custom industrial control and smart building automation systems built for operational safety, throughput, and zero downtime.',
+    points: ['PLC & SCADA Integration', 'Computer Vision Surveillance', 'Smart Workflow Automation'],
+  },
+  {
+    icon: 'idea',
+    title: 'Technology & System Consultancy',
+    text: 'Strategic advisory spanning hardware prototyping, software architecture design, component sourcing, and cloud governance.',
+    points: ['Software Architecture Audit', 'Hardware & Firmware Advisory', 'Full-Lifecycle Tech Roadmap'],
   },
   {
     icon: 'supply',
-    title: 'Product Supply',
-    text: 'Sourcing and supplying premium-grade electronic components, kits, and turnkey solutions for any scale project.',
-    points: ['Certified Components', 'Bulk & Custom Orders', 'Pan-India Delivery'],
-  },
-  {
-    icon: 'install',
-    title: 'Installation',
-    text: 'On-site professional installation services ensuring systems run flawlessly from day one with full commissioning support.',
-    points: ['Site Assessment', 'Certified Engineers', 'Post-Install Testing'],
-  },
-  {
-    icon: 'maintain',
-    title: 'Maintenance',
-    text: 'Proactive and reactive maintenance programs keeping your electronic systems performing at peak efficiency year-round.',
-    points: ['AMC Contracts', '24/7 Support', 'Preventive Audits'],
+    title: 'Turnkey Hardware & Supply',
+    text: 'Precision embedded systems, custom PCB design, sensor modules, and enterprise electronics supply with pan-India fulfillment.',
+    points: ['Custom PCB & Rapid Prototyping', 'Certified Components & Kits', 'Enterprise Turnkey Supply'],
   },
   {
     icon: 'train',
-    title: 'Training',
-    text: 'Industry-recognized training programs on IoT, embedded systems, PCB design, and industrial automation for professionals.',
-    points: ['Hands-On Workshops', 'Certified Courses', 'Corporate Programs'],
+    title: 'Training & Skill Development',
+    text: 'Industry-accredited programs covering full-stack software, cloud engineering, IoT, PCB design, and industrial automation.',
+    points: ['Corporate Technical Training', 'Certified Hands-On Bootcamps', 'Capstone Project Guidance'],
   },
 ];
 
@@ -164,16 +168,16 @@ const storeStats = [
 ];
 
 const tech = [
+  { title: 'Enterprise Software', subtitle: 'ERP, HRMS & Portals', icon: FiGlobe },
+  { title: 'Cloud & DevOps', subtitle: 'AWS, GCP & Microservices', icon: FiCloud },
+  { title: 'AI & Machine Learning', subtitle: 'Computer Vision & LLMs', icon: FiActivity },
   { title: 'Embedded Systems', subtitle: 'Firmware & RTOS', icon: FiCpu },
-  { title: 'IoT Solutions', subtitle: 'Connected Devices', icon: FiWifi },
-  { title: 'PCB Design', subtitle: 'Schematic & Layout', icon: FiLayers },
-  { title: 'Smart Home', subtitle: 'Home Automation', icon: FiHome },
-  { title: 'Security Systems', subtitle: 'Surveillance & CCTV', icon: FiShield },
-  { title: 'Industrial Electronics', subtitle: 'PLC & SCADA', icon: FiSettings },
-  { title: 'Renewable Energy', subtitle: 'Solar & Wind', icon: FiSun },
-  { title: 'AI & ML', subtitle: 'Edge AI Systems', icon: FiActivity },
-  { title: 'Robotics', subtitle: 'Autonomous Systems', icon: FiCode },
-  { title: 'Power Electronics', subtitle: 'Inverters & UPS', icon: FiZap },
+  { title: 'IoT & Telemetry', subtitle: 'Connected Fleet & Devices', icon: FiWifi },
+  { title: 'Industrial Automation', subtitle: 'PLC, SCADA & Robotics', icon: FiSettings },
+  { title: 'PCB Engineering', subtitle: 'Multi-Layer Design', icon: FiLayers },
+  { title: 'Database & Big Data', subtitle: 'Distributed Systems', icon: FiDatabase },
+  { title: 'Smart Home & Security', subtitle: 'Surveillance & CCTV', icon: FiShield },
+  { title: 'Full-Stack APIs', subtitle: 'High-Concurrency Nodes', icon: FiCode },
 ];
 
 const team = [
@@ -422,36 +426,38 @@ const clientLogos = [
 
 const testimonials = [
   {
-    text: 'BECS transformed our manufacturing unit with their robust industrial automation solutions. The team is incredibly knowledgeable and delivered the project well ahead of schedule.',
-    name: 'Rajesh Sharma',
-    company: 'InnovateTech India',
+    text: 'BECS transformed our workforce operations with the MonitorFlow HRMS & Payroll platform. The custom reporting and tax automation save our finance and HR team hundreds of hours every quarter.',
+    name: 'Vikram Sengupta',
+    company: 'Apex Cloud Solutions',
     image:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
   },
   {
-    text: 'We have partnered with BECS for sourcing IoT components for our smart home projects. Their product quality and dedicated support are truly exceptional and unmatched.',
+    text: 'BECS delivered a comprehensive real-time fleet telemetry and tracking portal tailored to our logistics network. The platform uptime, speed, and cloud stability are exceptional.',
     name: 'Priya Desai',
-    company: 'SmartHomes Bangalore',
+    company: 'LogixOne Global Logistics',
     image:
       'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
   },
   {
-    text: 'The custom PCB design services provided by BECS helped us launch our latest medical device smoothly. Their attention to detail and strict adherence to compliance is phenomenal.',
-    name: 'Amit Patel',
-    company: 'Vidyut Controls',
+    text: 'BECS transformed our manufacturing unit with their robust industrial automation and embedded IoT solutions. The team is incredibly knowledgeable and delivered well ahead of schedule.',
+    name: 'Rajesh Sharma',
+    company: 'InnovateTech India',
     image:
       'https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=200&q=80',
   },
   {
-    text: 'BECS’s smart agriculture sensors gave us real-time data accuracy that completely optimized our farming operations. I highly recommend their expertise in IoT solutions.',
+    text: 'The AI surveillance architecture and custom PCB design provided by BECS helped us launch our security command center seamlessly. Their software-hardware synergy is second to none.',
     name: 'Sneha Reddy',
-    company: 'AgriTech Solutions',
+    company: 'VisionGuard Systems',
     image:
       'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
   },
 ];
 
 const iconMap = {
+  code: FiCode,
+  cloud: FiCloud,
   idea: LuLightbulb,
   auto: FiCpu,
   supply: FiPackage,
@@ -1032,6 +1038,14 @@ const Landing = () => {
               {/* MNC-Grade Capability Badges Strip */}
               <div className="hero-capability-strip hero-anim-capabilities">
                 <div className="capability-tag">
+                  <BorderedIcon icon={FiCode} size="xs" variant="rounded" color="primary" />
+                  <span>Enterprise Software & ERP</span>
+                </div>
+                <div className="capability-tag">
+                  <BorderedIcon icon={FiCloud} size="xs" variant="rounded" color="primary" />
+                  <span>Cloud & Distributed Systems</span>
+                </div>
+                <div className="capability-tag">
                   <BorderedIcon icon={FiCpu} size="xs" variant="rounded" color="primary" />
                   <span>Embedded Systems & PCB</span>
                 </div>
@@ -1042,14 +1056,6 @@ const Landing = () => {
                 <div className="capability-tag">
                   <BorderedIcon icon={FiLayers} size="xs" variant="rounded" color="primary" />
                   <span>Smart IoT Telemetry</span>
-                </div>
-                <div className="capability-tag">
-                  <BorderedIcon icon={FiShoppingCart} size="xs" variant="rounded" color="primary" />
-                  <span>Enterprise Supply</span>
-                </div>
-                <div className="capability-tag">
-                  <BorderedIcon icon={FiCode} size="xs" variant="rounded" color="primary" />
-                  <span>Scalable Cloud Platforms</span>
                 </div>
               </div>
 
@@ -1064,18 +1070,18 @@ const Landing = () => {
                 <div className="telemetry-item">
                   <span style={{ fontSize: '0.9rem' }}>⚡</span>
                   <span className="telemetry-val">Mission-Critical</span>
-                  <span className="telemetry-lbl">Hardware & IoT</span>
+                  <span className="telemetry-lbl">Software & IoT Systems</span>
                 </div>
                 <div className="telemetry-divider" aria-hidden="true" />
                 <div className="telemetry-item">
                   <span style={{ fontSize: '0.9rem' }}>🛡️</span>
-                  <span className="telemetry-val">ISO-Grade</span>
-                  <span className="telemetry-lbl">Firmware Architecture</span>
+                  <span className="telemetry-val">Enterprise-Grade</span>
+                  <span className="telemetry-lbl">Software & Firmware</span>
                 </div>
                 <div className="telemetry-divider" aria-hidden="true" />
                 <div className="telemetry-item">
                   <span style={{ fontSize: '0.9rem' }}>🌐</span>
-                  <span className="telemetry-val">Pan-India</span>
+                  <span className="telemetry-val">Pan-India & Global</span>
                   <span className="telemetry-lbl">Deployment & Support</span>
                 </div>
               </div>
@@ -1112,12 +1118,12 @@ const Landing = () => {
           <div className="container">
             <ManualCarousel 
               headingPill="What We Offer"
-              headingTitle="Our Services"
-              headingText="End-to-end electronic solutions tailored to your industry needs from initial concept to full deployment."
+              headingTitle="Our Services & Solutions"
+              headingText="Integrated enterprise software platforms, smart IoT ecosystems, and precision hardware solutions tailored from concept to global deployment."
               speed={1.2}
             >
               {carouselServices.map((service, index) => {
-                const isTraining = service.title === 'Training';
+                const isTraining = service.title.includes('Training');
                 return (
                   <article className="service-card" key={`${service.title}-${index}`}>
                     <div className="service-icon">
@@ -1452,9 +1458,9 @@ const Landing = () => {
             <div className="section-heading" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <span className="section-pill">Our Clients</span>
               <h2 style={{ fontSize: '3rem', margin: '20px 0', color: isDarkMode ? '#ffffff' : undefined }}>Trusted by Industry Leaders</h2>
-              <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>
+              <p style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1.1rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>
                 We are proud to collaborate with forward-thinking organizations across the globe,
-                delivering premium electronic solutions that drive innovation.
+                delivering mission-critical digital platforms, bespoke software, and intelligent hardware solutions that drive innovation.
               </p>
             </div>
 
@@ -1818,8 +1824,8 @@ const Landing = () => {
               <h2 style={{ margin: 0, color: 'var(--accent)', fontSize: '1.8rem' }}>BECS.</h2>
             </div>
             <p style={{ color: isDarkMode ? '#94a3b8' : '#475569', lineHeight: 1.6 }}>
-              Banerjee Electronics Consultancy Services. Your trusted partner for
-              innovative electronic solutions, automation, and premium tech supply.
+              Banerjee Electronics Consultancy Services. Your trusted technology partner for
+              enterprise software, scalable cloud platforms, intelligent automation, and advanced IoT ecosystems.
             </p>
           </div>
 
