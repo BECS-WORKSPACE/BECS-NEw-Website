@@ -273,7 +273,8 @@ function Navbar() {
               href={frontendUrl}
               className="btn-tech btn-tech--portal"
               style={{ height: '38px', padding: '0 14px', fontSize: '0.84rem' }}
-              onClick={(e) => { e.preventDefault(); window.location.href = frontendUrl; }}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <span>Main Site</span>
               <FiArrowUpRight className="btn-icon" />
@@ -283,7 +284,8 @@ function Navbar() {
               href={trainingUrl}
               className="btn-tech btn-tech--eduverse"
               style={{ height: '38px', padding: '0 14px', fontSize: '0.84rem' }}
-              onClick={(e) => { e.preventDefault(); window.location.href = trainingUrl; }}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <span className="pulse-indicator" aria-hidden="true" />
               <span>BECS Eduverse</span>
@@ -539,7 +541,8 @@ function Navbar() {
               <nav style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', flex: 1, overflowY: 'auto' }}>
                 <a
                   href={frontendUrl}
-                  onClick={(e) => { e.preventDefault(); window.location.href = frontendUrl; }}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-tech btn-tech--portal"
                   style={{ width: '100%', height: '42px', justifyContent: 'space-between' }}
                 >
@@ -549,7 +552,8 @@ function Navbar() {
 
                 <a
                   href={trainingUrl}
-                  onClick={(e) => { e.preventDefault(); window.location.href = trainingUrl; }}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-tech btn-tech--eduverse"
                   style={{ width: '100%', height: '42px', justifyContent: 'space-between' }}
                 >
