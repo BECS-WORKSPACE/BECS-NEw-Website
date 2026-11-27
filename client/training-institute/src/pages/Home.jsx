@@ -600,39 +600,39 @@ const Home = () => {
             <p style={{ color: 'var(--text-muted)', fontSize: '1.15rem' }}>Get expert guidance for your career and mental wellness. Schedule a 1-on-1 session today.</p>
           </div>
           <form
-            style={{ background: 'var(--surface)', padding: '50px', borderRadius: '32px', border: '1px solid var(--border)', boxShadow: '0 20px 60px rgba(0,0,0,0.04)' }}
+            className="counselling-form"
             onSubmit={async (e) => {
               e.preventDefault();
               toast.success('Your counselling request has been received! Our team will contact you shortly.');
               e.target.reset();
             }}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', marginBottom: '30px' }}>
+            <div className="form-row-2col" style={{ marginBottom: '24px' }}>
               <div>
-                <label style={{ display: 'block', marginBottom: '10px', fontWeight: 700, color: 'var(--text)' }}>Full Name</label>
-                <input type="text" required placeholder="John Doe" style={{ width: '100%', padding: '16px 20px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'} />
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--text)' }}>Full Name</label>
+                <input type="text" required placeholder="John Doe" style={{ width: '100%', padding: '14px 18px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '0.98rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'} />
               </div>
               <div>
-                <label style={{ display: 'block', marginBottom: '10px', fontWeight: 700, color: 'var(--text)' }}>Phone Number</label>
-                <input type="tel" required placeholder="+91" style={{ width: '100%', padding: '16px 20px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'} />
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--text)' }}>Phone Number</label>
+                <input type="tel" required placeholder="+91" style={{ width: '100%', padding: '14px 18px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '0.98rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'} />
               </div>
             </div>
-            <div style={{ marginBottom: '30px' }}>
-              <label style={{ display: 'block', marginBottom: '10px', fontWeight: 700, color: 'var(--text)' }}>Type of Counselling</label>
-              <select required style={{ width: '100%', padding: '16px 20px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', transition: '0.3s', outline: 'none', appearance: 'none', cursor: 'pointer' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'}>
+            <div style={{ marginBottom: '24px' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--text)' }}>Type of Counselling</label>
+              <select required style={{ width: '100%', padding: '14px 18px', borderRadius: '12px', border: '2px solid var(--bg)', background: 'var(--bg)', color: 'var(--text)', fontSize: '0.98rem', transition: '0.3s', outline: 'none', appearance: 'none', cursor: 'pointer' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'}>
                 <option value="">Select an option...</option>
                 <option value="career">Career & Placement Guidance</option>
                 <option value="psychological">Psychological & Exam Stress</option>
                 <option value="academic">Academic / Course Selection</option>
               </select>
             </div>
-            <div style={{ marginBottom: '40px' }}>
-              <label style={{ display: 'block', marginBottom: '10px', fontWeight: 700, color: 'var(--text)' }}>Tell us a bit about your situation</label>
-              <textarea rows="4" placeholder="How can we help you?" style={{ width: '100%', padding: '16px 20px', borderRadius: '12px', border: '2px solid var(--bg)', resize: 'vertical', background: 'var(--bg)', color: 'var(--text)', fontSize: '1rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'}></textarea>
+            <div style={{ marginBottom: '32px' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--text)' }}>Tell us a bit about your situation</label>
+              <textarea rows="4" placeholder="How can we help you?" style={{ width: '100%', padding: '14px 18px', borderRadius: '12px', border: '2px solid var(--bg)', resize: 'vertical', background: 'var(--bg)', color: 'var(--text)', fontSize: '0.98rem', transition: '0.3s', outline: 'none' }} onFocus={(e) => e.target.style.borderColor = 'var(--primary)'} onBlur={(e) => e.target.style.borderColor = 'var(--bg)'}></textarea>
             </div>
-            <button type="submit" className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%' }}>
-              <span>Book Session (₹99 Enrollment)</span>
-              <FiArrowRight className="btn-icon" />
+            <button type="submit" className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%', padding: '0 16px' }}>
+              <span style={{ whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.25 }}>Book Session (₹99 Enrollment)</span>
+              <FiArrowRight className="btn-icon" style={{ flexShrink: 0 }} />
             </button>
           </form>
         </div>
