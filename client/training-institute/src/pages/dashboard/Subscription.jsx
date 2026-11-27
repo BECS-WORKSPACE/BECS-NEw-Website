@@ -73,7 +73,7 @@ const Subscription = () => {
         currency,
         name: 'EduVerse Premium',
         description: 'Monthly Subscription',
-        image: '/logo-2.png', // Or any URL
+        image: '/logo.png', // Or any URL
         order_id: id,
         handler: async function (response) {
           // 3. Verify Payment Signature

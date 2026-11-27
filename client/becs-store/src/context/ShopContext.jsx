@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation,
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister, googleLogin as apiGoogleLogin } from '../api';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
-import toast from 'react-hot-toast';
 
 
 const STORAGE_KEYS = {
@@ -202,7 +201,7 @@ function ShopProvider({ children }) {
       }
       return [...current, { _id: product._id, name: product.name, price: product.price, image: product.image, quantity: 1, delivery: product.delivery }];
     });
-    toast.success(`${product.name} added to cart!`);
+    setMessage(`${product.name} added to cart.`);
   };
 
   const handleQuantityChange = (productId, delta) => {
@@ -217,10 +216,10 @@ function ShopProvider({ children }) {
     setWishlistItems((current) => {
       const exists = current.find((item) => item._id === product._id);
       if (exists) {
-        toast(`${product.name} removed from wishlist.`, { icon: '💔' });
+        setMessage(`${product.name} removed from wishlist.`);
         return current.filter((item) => item._id !== product._id);
       } else {
-        toast.success(`${product.name} added to wishlist!`);
+        setMessage(`${product.name} added to wishlist.`);
         return [...current, { _id: product._id, name: product.name, price: product.price, image: product.image, rating: product.rating }];
       }
     });

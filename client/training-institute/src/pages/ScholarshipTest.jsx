@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import api from '../api'; // Use the default exported axios instance
-import { FiArrowRight, FiCheck } from 'react-icons/fi';
 
 const ScholarshipTest = () => {
   const { user, setUser } = useAuth();
@@ -54,9 +52,8 @@ const ScholarshipTest = () => {
         setUser(updatedUser);
         localStorage.setItem('becs_user', JSON.stringify(updatedUser));
       }
-      toast.success('Scholarship test submitted successfully!');
     } catch (err) {
-      toast.error('Failed to submit test');
+      alert('Failed to submit test');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -80,9 +77,8 @@ const ScholarshipTest = () => {
             <p style={{ margin: 0, color: '#1e293b', fontWeight: 600 }}>{result.message}</p>
           </div>
 
-          <button onClick={() => navigate('/dashboard')} className="btn-tech btn-tech--solid btn-tech--lg">
-            <span>Return to Dashboard</span>
-            <FiArrowRight className="btn-icon" />
+          <button onClick={() => navigate('/dashboard')} className="btn-solid-lg" style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontSize: '1.1rem' }}>
+            Return to Dashboard
           </button>
         </div>
       </div>
@@ -123,9 +119,8 @@ const ScholarshipTest = () => {
         </div>
 
         <div style={{ marginTop: '40px', textAlign: 'right' }}>
-          <button onClick={handleSubmit} className="btn-tech btn-tech--solid btn-tech--lg">
-            <span>Submit Test</span>
-            <FiCheck className="btn-icon" />
+          <button onClick={handleSubmit} className="btn-solid-lg" style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '14px 32px', borderRadius: '8px', cursor: 'pointer', fontSize: '1.1rem', fontWeight: 600 }}>
+            Submit Test
           </button>
         </div>
       </div>

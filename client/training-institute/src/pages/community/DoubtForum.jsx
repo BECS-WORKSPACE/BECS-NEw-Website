@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getDiscussions } from '../../api';
-import BorderedIcon from '../../components/common/BorderedIcon';
-import { FiCheck, FiHelpCircle } from 'react-icons/fi';
 
 const DoubtForum = () => {
   const navigate = useNavigate();
@@ -79,15 +77,9 @@ const DoubtForum = () => {
 
                   <div>
                     {discussion.status === 'resolved' ? (
-                      <span style={{ background: '#dcfce7', color: '#166534', padding: '6px 12px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
-                        <span>Solved</span>
-                      </span>
+                      <span style={{ background: '#dcfce7', color: '#166534', padding: '6px 12px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600 }}>✅ Solved</span>
                     ) : (
-                      <span style={{ background: '#fee2e2', color: '#b91c1c', padding: '6px 12px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <BorderedIcon icon={FiHelpCircle} size="xs" variant="circle" color="danger" />
-                        <span>Needs Help</span>
-                      </span>
+                      <span style={{ background: '#fee2e2', color: '#b91c1c', padding: '6px 12px', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 600 }}>🔥 Needs Help</span>
                     )}
                   </div>
                 </div>

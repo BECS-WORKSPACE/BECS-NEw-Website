@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import toast from 'react-hot-toast';
 import api from '../api'; // Assuming standard api wrapper
 
 const AssignmentBuilder = () => {
@@ -49,10 +48,10 @@ const AssignmentBuilder = () => {
     e.preventDefault();
     try {
       await api.post('/assignments', formData);
-      toast.success('Assignment Published Successfully!');
+      alert('Assignment Published Successfully!');
       setFormData({ ...formData, title: '', description: '', instructions: '' }); // reset some fields
     } catch (err) {
-      toast.error('Failed to publish assignment. Check backend logs.');
+      alert('Failed to publish assignment. Check backend logs.');
       console.error(err);
     }
   };

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import toast from 'react-hot-toast';
 import api from '../api';
 
 const ModerationDashboard = () => {
@@ -23,7 +22,7 @@ const ModerationDashboard = () => {
     // if action === 'mute_user', api.put(`/users/${author}/mute`)
     
     setReports(reports.filter(r => r._id !== reportId));
-    toast.success(`Action executed: ${action.replace('_', ' ').toUpperCase()}`);
+    alert(`Action executed: ${action.replace('_', ' ').toUpperCase()}`);
   };
 
   if (loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Loading Moderation Queue...</div>;

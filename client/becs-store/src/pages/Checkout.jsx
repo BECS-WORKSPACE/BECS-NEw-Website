@@ -3,9 +3,6 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { ShopContext, formatPrice } from '../context/ShopContext';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
-import toast from 'react-hot-toast';
-import BorderedIcon from '../components/common/BorderedIcon';
-import { FiCheckCircle } from 'react-icons/fi';
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister, createRazorpayOrder, verifyRazorpayPayment } from '../api';
 
 function Checkout() {
@@ -132,7 +129,7 @@ function Checkout() {
 
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded) {
-        toast.error('Failed to load Razorpay SDK. Please check your internet connection.');
+        alert('Failed to load Razorpay SDK. Please check your internet connection.');
         return;
       }
 
@@ -147,7 +144,7 @@ function Checkout() {
         currency: razorpayOrder.currency,
         name: 'BECS Store',
         description: 'Order Payment',
-        image: '/logo-2.png',
+        image: '/logo.png',
         order_id: razorpayOrder.id,
         handler: async function (response) {
           try {
@@ -161,11 +158,11 @@ function Checkout() {
             if (verifyRes.data.success) {
               handlePaymentSuccess(orderIdToPay, 'Razorpay');
             } else {
-              toast.error('Payment Verification Failed!');
+              alert('Payment Verification Failed!');
             }
           } catch (err) {
             console.error(err);
-            toast.error('Error verifying payment.');
+            alert('Error verifying payment.');
           }
         },
         prefill: {
@@ -235,7 +232,7 @@ function Checkout() {
                     <div
                       key={addr.id}
                       onClick={() => { setSelectedAddressId(addr.id); setCheckout((prev) => ({ ...prev, ...addr })); }}
-                      style={{ padding: '20px', border: selectedAddressId === addr.id ? '2px solid var(--accent)' : '1px solid var(--line)', borderRadius: '12px', cursor: 'pointer', position: 'relative', background: selectedAddressId === addr.id ? 'rgba(99, 102, 241, 0.08)' : 'var(--surface)' }}
+                      style={{ padding: '20px', border: selectedAddressId === addr.id ? '2px solid var(--accent)' : '1px solid var(--line)', borderRadius: '12px', cursor: 'pointer', position: 'relative', background: selectedAddressId === addr.id ? 'rgba(0, 86, 210, 0.02)' : '#fff' }}
                     >
                       {selectedAddressId === addr.id && <div style={{ position: 'absolute', top: '16px', right: '16px', color: 'var(--accent)', fontWeight: 'bold' }}>✓ Selected</div>}
                       <h4 style={{ margin: '0 0 8px 0', fontSize: '1.1rem' }}>{addr.name}</h4>
@@ -283,10 +280,7 @@ function Checkout() {
 
           {checkoutStep === 3 && (
             <section className="panel panel--success success-panel">
-              <div className="success-badge" style={{ transform: 'scale(1.3)', marginBottom: '30px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                <BorderedIcon icon={FiCheckCircle} size="xs" variant="rounded" color="success" />
-                <span>Order Confirmed</span>
-              </div>
+              <div className="success-badge" style={{ transform: 'scale(1.5)', marginBottom: '30px' }}>🎉 Order Confirmed</div>
               <h2 style={{ fontSize: '2.5rem', marginBottom: '20px' }}>Thank you for your purchase!</h2>
               <p style={{ fontSize: '1.2rem', marginBottom: '40px' }}>Your order has been successfully placed and is being processed.</p>
               {latestOrder && (

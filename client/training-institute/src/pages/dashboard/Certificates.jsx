@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
-import BorderedIcon from '../../components/common/BorderedIcon';
-import { FiAward, FiLink } from 'react-icons/fi';
 
 const Certificates = () => {
   const [certificates, setCertificates] = useState([]);
@@ -56,9 +54,7 @@ const Certificates = () => {
 
       {certificates.length === 0 ? (
         <div style={{ background: 'white', padding: '60px 20px', borderRadius: '16px', textAlign: 'center', border: '1px dashed #cbd5e1' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-            <BorderedIcon icon={FiAward} size="lg" variant="rounded" color="ghost" />
-          </div>
+          <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🎓</div>
           <h3 style={{ fontSize: '1.2rem', color: '#334155', marginBottom: '8px' }}>No Certificates Yet</h3>
           <p style={{ color: '#94a3b8' }}>Complete a course or pass an exam to earn your first credential.</p>
         </div>
@@ -98,18 +94,16 @@ const Certificates = () => {
                   <button 
                     onClick={() => downloadCertificate(cert.pdfUrl)}
                     disabled={!cert.pdfUrl || cert.status !== 'valid'}
-                    className="btn-tech btn-tech--solid"
-                    style={{ flex: 1, height: '40px', cursor: (cert.pdfUrl && cert.status === 'valid') ? 'pointer' : 'not-allowed', opacity: (cert.pdfUrl && cert.status === 'valid') ? 1 : 0.5 }}
+                    style={{ flex: 1, background: '#2563eb', color: 'white', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 600, cursor: (cert.pdfUrl && cert.status === 'valid') ? 'pointer' : 'not-allowed', opacity: (cert.pdfUrl && cert.status === 'valid') ? 1 : 0.5 }}
                   >
                     Download PDF
                   </button>
                   <button 
                     onClick={() => copyVerificationLink(cert.verificationId)}
-                    className="btn-tech btn-tech--ghost"
-                    style={{ height: '40px', padding: '0 12px' }}
+                    style={{ background: '#f8fafc', color: '#475569', border: '1px solid #e2e8f0', padding: '10px', borderRadius: '8px', cursor: 'pointer' }}
                     title="Copy Verification Link"
                   >
-                    <BorderedIcon icon={FiLink} size="xs" variant="rounded" color="ghost" />
+                    🔗
                   </button>
                 </div>
               </div>

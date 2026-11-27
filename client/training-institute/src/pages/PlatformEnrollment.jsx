@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { FiArrowRight } from 'react-icons/fi';
 
 
 const PlatformEnrollment = () => {
@@ -29,7 +27,7 @@ const PlatformEnrollment = () => {
     try {
       const res = await loadRazorpayScript();
       if (!res) {
-        toast.error('Razorpay SDK failed to load. Are you online?');
+        alert('Razorpay SDK failed to load. Are you online?');
         setIsLoading(false);
         return;
       }
@@ -80,14 +78,13 @@ const PlatformEnrollment = () => {
               const updatedUser = { ...user, enrollmentStatus: 'ENROLLED' };
               setUser(updatedUser);
               localStorage.setItem('becs_user', JSON.stringify(updatedUser));
-              toast.success('Enrollment payment successful!');
               navigate('/dashboard');
             } else {
-              toast.error('Payment verification failed.');
+              alert('Payment verification failed.');
             }
           } catch (err) {
             console.error(err);
-            toast.error('Payment verification error.');
+            alert('Payment verification error.');
           }
         },
         prefill: {
@@ -104,7 +101,7 @@ const PlatformEnrollment = () => {
       paymentObject.open();
     } catch (err) {
       console.error(err);
-      toast.error(err.message || 'Payment initiation failed.');
+      alert(err.message || 'Payment initiation failed.');
     } finally {
       setIsLoading(false);
     }
@@ -114,10 +111,7 @@ const PlatformEnrollment = () => {
     return (
       <div style={{ textAlign: 'center', padding: '100px 20px' }}>
         <h2>Authentication Required</h2>
-        <button onClick={() => navigate('/login')} className="btn-tech btn-tech--solid btn-tech--lg" style={{ marginTop: '16px' }}>
-          <span>Login</span>
-          <FiArrowRight className="btn-icon" />
-        </button>
+        <button onClick={() => navigate('/login')} className="btn-solid-lg">Login</button>
       </div>
     );
   }
@@ -167,11 +161,10 @@ const PlatformEnrollment = () => {
         <button 
           onClick={handleEnrollmentPayment} 
           disabled={isLoading || user.enrollmentStatus === 'ENROLLED'} 
-          className="btn-tech btn-tech--solid btn-tech--lg" 
-          style={{ width: '100%', height: '54px', fontSize: '1.1rem' }}
+          className="btn-solid-lg" 
+          style={{ padding: '18px', fontSize: '1.2rem', borderRadius: '12px', background: 'var(--primary)', color: 'white', border: 'none', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
         >
-          <span>{isLoading ? 'Processing...' : user.enrollmentStatus === 'ENROLLED' ? 'Already Enrolled' : 'Pay ₹999 Now'}</span>
-          {!isLoading && user.enrollmentStatus !== 'ENROLLED' && <FiArrowRight className="btn-icon" />}
+          {isLoading ? 'Processing...' : user.enrollmentStatus === 'ENROLLED' ? 'Already Enrolled' : 'Pay ₹999 Now'}
         </button>
 
       </div>

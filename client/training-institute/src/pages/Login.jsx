@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { login, register } from '../api';
-import { FiEye, FiEyeOff, FiArrowRight } from 'react-icons/fi';
 
 const Login = () => {
   const { setUser, user } = useAuth();
@@ -59,14 +57,13 @@ const Login = () => {
       setUser(authenticatedUser);
       localStorage.setItem('becs_user', JSON.stringify(authenticatedUser));
       
-      toast.success(isRegistering ? 'Registration successful!' : 'Welcome back!');
       if (location.state?.from) {
         navigate(location.state.from, { state: { course: location.state.course } });
       } else {
         navigate('/dashboard');
       }
     } catch (err) {
-      toast.error(err.message || (isRegistering ? 'Registration failed' : 'Authentication failed'));
+      alert(err.message || (isRegistering ? 'Registration failed' : 'Authentication failed'));
     } finally {
       setIsLoading(false);
     }
@@ -133,8 +130,8 @@ const Login = () => {
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: '#1e293b', marginBottom: '8px' }}>Password</label>
               <div style={{ position: 'relative' }}>
                 <input type={showPassword ? "text" : "password"} required value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} placeholder="••••••••" style={{ width: '100%', padding: '14px', borderRadius: '10px', border: '1.5px solid #e2e8f0', background: '#f8fafc', fontSize: '0.95rem', outline: 'none', transition: 'border 0.3s', color: '#1e293b' }} onFocus={e => e.target.style.borderColor = 'var(--primary)'} onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', cursor: 'pointer', color: '#64748b', display: 'flex', alignItems: 'center', padding: 0 }}>
-                  {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.2rem', padding: 0 }}>
+                  {showPassword ? '👁️' : '🙈'}
                 </button>
               </div>
               {!isRegistering && (
@@ -149,22 +146,15 @@ const Login = () => {
                 <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: '#1e293b', marginBottom: '8px' }}>Confirm Password</label>
                 <div style={{ position: 'relative' }}>
                   <input type={showConfirmPassword ? "text" : "password"} required value={formData.confirmPassword} onChange={e => setFormData({...formData, confirmPassword: e.target.value})} placeholder="••••••••" style={{ width: '100%', padding: '14px', borderRadius: '10px', border: '1.5px solid #e2e8f0', background: '#f8fafc', fontSize: '0.95rem', outline: 'none', transition: 'border 0.3s', color: '#1e293b' }} onFocus={e => e.target.style.borderColor = 'var(--primary)'} onBlur={e => e.target.style.borderColor = '#e2e8f0'} />
-                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', cursor: 'pointer', color: '#64748b', display: 'flex', alignItems: 'center', padding: 0 }}>
-                    {showConfirmPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.2rem', padding: 0 }}>
+                    {showConfirmPassword ? '👁️' : '🙈'}
                   </button>
                 </div>
               </div>
             )}
 
-            <button type="submit" disabled={isLoading} className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%', marginTop: '16px' }}>
-              {isLoading ? (
-                <span style={{ width: '20px', height: '20px', border: '3px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 1s infinite linear' }} />
-              ) : (
-                <>
-                  <span>{isRegistering ? 'Create Account' : 'Secure Log In'}</span>
-                  <FiArrowRight className="btn-icon" />
-                </>
-              )}
+            <button type="submit" disabled={isLoading} className="btn-solid-lg" style={{ marginTop: '12px', padding: '14px', fontSize: '1.05rem', borderRadius: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: '0 10px 25px rgba(230, 34, 59, 0.3)', background: 'var(--primary)', color: 'white', border: 'none', cursor: 'pointer', transition: 'all 0.3s' }}>
+              {isLoading ? <span style={{ width: '20px', height: '20px', border: '3px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 1s infinite linear' }} /> : (isRegistering ? 'Create Account' : 'Secure Log In')}
             </button>
           </form>
 

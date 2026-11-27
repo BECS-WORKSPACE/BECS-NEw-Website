@@ -1,8 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShopProvider } from './context/ShopContext';
-import { ThemeProvider } from './context/ThemeContext';
-import { Toaster } from 'react-hot-toast';
+import { ShopProvider, ShopContext } from './context/ShopContext';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -26,57 +24,39 @@ import Notifications from './pages/Notifications';
 export default function App() {
   const routerBasename = '';
   return (
-    <ThemeProvider>
-      <ShopProvider>
-        <Router basename={routerBasename}>
-          <div className="shop-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            <Navbar />
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                duration: 3500,
-                style: {
-                  borderRadius: '12px',
-                  background: '#ffffff',
-                  color: '#17233c',
-                  border: '1px solid #e4eaf4',
-                  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)',
-                  fontFamily: "'Manrope', sans-serif",
-                  fontSize: '14px',
-                  padding: '12px 16px',
-                },
-                success: {
-                  style: { border: '1px solid #bbf7d0' },
-                  iconTheme: { primary: '#0f8f5d', secondary: '#f0fdf4' },
-                },
-                error: {
-                  style: { border: '1px solid #fecdd3' },
-                  iconTheme: { primary: '#e6223b', secondary: '#fff5f5' },
-                },
-              }}
-            />
-            <div style={{ flex: 1 }}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/wishlist" element={<Wishlist />} />
-                <Route path="/product/:id" element={<ProductDetail />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/orders" element={<Orders />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/notifications" element={<Notifications />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-                <Route path="/forgot-password" element={<ForgotPassword />} />
-                <Route path="/verify-otp" element={<VerifyOTP />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
-              </Routes>
-            </div>
-            <Footer />
+    <ShopProvider>
+      <Router basename={routerBasename}>
+        <div className="shop-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+          <Navbar />
+          <ShopContext.Consumer>
+            {({ message }) => message && (
+              <div className="toast-notification">
+                <div className="toast-icon">✓</div>
+                <div className="toast-content">{message}</div>
+              </div>
+            )}
+          </ShopContext.Consumer>
+          <div style={{ flex: 1 }}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/product/:id" element={<ProductDetail />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/orders" element={<Orders />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/notifications" element={<Notifications />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/verify-otp" element={<VerifyOTP />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+            </Routes>
           </div>
-        </Router>
-      </ShopProvider>
-    </ThemeProvider>
+          <Footer />
+        </div>
+      </Router>
+    </ShopProvider>
   );
 }

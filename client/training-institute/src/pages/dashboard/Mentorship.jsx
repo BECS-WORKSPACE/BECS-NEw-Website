@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api';
-import BorderedIcon from '../../components/common/BorderedIcon';
-import { FiAward } from 'react-icons/fi';
 
 const Mentorship = () => {
   const { user } = useAuth();
@@ -34,9 +32,7 @@ const Mentorship = () => {
 
       {success ? (
         <div style={{ background: 'white', padding: '40px', borderRadius: '16px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-            <BorderedIcon icon={FiAward} size="lg" variant="circle" color="success" />
-          </div>
+          <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🎉</div>
           <h3 style={{ fontSize: '1.5rem', color: '#1e293b', marginBottom: '8px' }}>Request Submitted</h3>
           <p style={{ color: '#64748b' }}>A mentor will be assigned to you shortly. You will receive an email notification.</p>
         </div>
@@ -58,7 +54,7 @@ const Mentorship = () => {
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>Additional Context (Optional)</label>
               <textarea rows="4" placeholder="What specific challenges are you facing?" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none' }}></textarea>
             </div>
-            <button type="submit" disabled={loading} className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%', opacity: loading ? 0.7 : 1 }}>
+            <button type="submit" disabled={loading} style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '14px', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.7 : 1 }}>
               {loading ? 'Submitting...' : 'Request Mentor'}
             </button>
           </form>

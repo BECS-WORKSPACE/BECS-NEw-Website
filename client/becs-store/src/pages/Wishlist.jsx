@@ -3,9 +3,6 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import { jsPDF } from "jspdf";
 import autoTable from 'jspdf-autotable';
-import toast from 'react-hot-toast';
-import BorderedIcon from '../components/common/BorderedIcon';
-import { FiHeart } from 'react-icons/fi';
 import API, { fetchProducts, fetchProduct, createOrder, fetchMyOrders, login as apiLogin, register as apiRegister } from '../api';
 
 function Wishlist() {
@@ -13,8 +10,8 @@ function Wishlist() {
 
   if (wishlistItems.length === 0) {
     return (
-      <div className="container app-shell" style={{ textAlign: 'center', paddingTop: '100px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={{ marginBottom: '20px' }}><BorderedIcon icon={FiHeart} size="lg" color="primary" variant="circle" /></div>
+      <div className="container app-shell" style={{ textAlign: 'center', paddingTop: '100px' }}>
+        <div style={{ fontSize: '4rem', marginBottom: '20px' }}>❤️</div>
         <h1>Your Wishlist is Empty</h1>
         <p style={{ color: 'var(--muted)', marginBottom: '30px' }}>Save items you love here to easily find them later.</p>
         <Link to="/" className="action-button action-button--solid" style={{ display: 'inline-block', padding: '12px 30px' }}>Continue Shopping</Link>
@@ -24,7 +21,7 @@ function Wishlist() {
 
   const handleShareWishlist = () => {
     navigator.clipboard.writeText(window.location.href);
-    toast.success('Wishlist link copied to clipboard!');
+    alert('Wishlist link copied to clipboard!');
   };
 
   return (

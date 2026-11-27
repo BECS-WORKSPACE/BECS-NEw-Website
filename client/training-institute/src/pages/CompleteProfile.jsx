@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { completeProfile } from '../api';
-import { FiCheck } from 'react-icons/fi';
 
 const CompleteProfile = () => {
   const { user, setUser } = useAuth();
@@ -29,7 +27,6 @@ const CompleteProfile = () => {
       setUser(updatedUser);
       localStorage.setItem('becs_user', JSON.stringify(updatedUser));
       
-      toast.success('Profile completed successfully!');
       // Redirect to enrollment if not enrolled, or dashboard
       if (updatedUser.enrollmentStatus === 'NOT_ENROLLED' || !updatedUser.enrollmentStatus) {
         navigate('/enrollment');
@@ -37,7 +34,7 @@ const CompleteProfile = () => {
         navigate('/dashboard');
       }
     } catch (err) {
-      toast.error(err.message || 'Failed to complete profile.');
+      alert(err.message || 'Failed to complete profile.');
     } finally {
       setIsLoading(false);
     }
@@ -88,9 +85,8 @@ const CompleteProfile = () => {
             <input type="text" required value={formData.state} onChange={e => setFormData({...formData, state: e.target.value})} style={{ width: '100%', padding: '14px', borderRadius: '10px', border: '1.5px solid #e2e8f0' }} />
           </div>
 
-          <button type="submit" disabled={isLoading} className="btn-tech btn-tech--solid btn-tech--lg" style={{ width: '100%', marginTop: '16px' }}>
-            <span>{isLoading ? 'Saving...' : 'Complete Profile'}</span>
-            {!isLoading && <FiCheck className="btn-icon" />}
+          <button type="submit" disabled={isLoading} className="btn-solid-lg" style={{ marginTop: '12px', padding: '14px', fontSize: '1.05rem', borderRadius: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', background: 'var(--primary)', color: 'white', border: 'none', cursor: 'pointer', transition: 'all 0.3s' }}>
+            {isLoading ? 'Saving...' : 'Complete Profile'}
           </button>
         </form>
       </div>

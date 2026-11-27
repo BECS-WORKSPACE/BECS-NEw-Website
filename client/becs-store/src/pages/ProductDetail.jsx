@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ShopContext, formatPrice } from '../context/ShopContext';
-import { useTheme } from '../context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import toast from 'react-hot-toast';
 
 function SkeletonProduct() {
   return (
@@ -33,7 +31,6 @@ function SkeletonProduct() {
 function ProductDetail() {
   const { id } = useParams();
   const { handleAddToCart, getInclusivePrice, wishlistItems, handleToggleWishlist, user } = React.useContext(ShopContext);
-  const { isDarkMode } = useTheme();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [affiliateLink, setAffiliateLink] = useState('');
@@ -85,7 +82,7 @@ function ProductDetail() {
       case 'email': shareUrl = `mailto:?subject=${text}&body=${url}`; break;
       case 'copy': 
         navigator.clipboard.writeText(window.location.href);
-        toast.success('Link copied to clipboard!');
+        alert('Link copied to clipboard!');
         return;
     }
     if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=400');
@@ -122,14 +119,14 @@ function ProductDetail() {
   const images = product.images?.length > 0 ? product.images : [product.image, product.image, product.image];
 
   return (
-    <div style={{ background: isDarkMode ? '#0b0f19' : '#f8fafc', minHeight: '100vh', paddingBottom: '120px' }}>
+    <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '120px' }}>
       
       {/* Breadcrumbs */}
-      <div style={{ background: isDarkMode ? '#131d31' : '#fff', borderBottom: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, padding: '16px 0' }}>
-        <div className="container" style={{ display: 'flex', gap: '8px', fontSize: '0.9rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>
-          <Link to="/" style={{ color: isDarkMode ? '#94a3b8' : '#64748b', textDecoration: 'none' }}>Home</Link> / 
-          <Link to={`/products?search=${product.category}`} style={{ color: isDarkMode ? '#94a3b8' : '#64748b', textDecoration: 'none' }}>{product.category}</Link> / 
-          <span style={{ color: isDarkMode ? '#ffffff' : '#0f172a', fontWeight: 500 }}>{product.name}</span>
+      <div style={{ background: '#fff', borderBottom: '1px solid #f1f5f9', padding: '16px 0' }}>
+        <div className="container" style={{ display: 'flex', gap: '8px', fontSize: '0.9rem', color: '#64748b' }}>
+          <Link to="/" style={{ color: '#64748b', textDecoration: 'none' }}>Home</Link> / 
+          <Link to={`/products?search=${product.category}`} style={{ color: '#64748b', textDecoration: 'none' }}>{product.category}</Link> / 
+          <span style={{ color: '#0f172a', fontWeight: 500 }}>{product.name}</span>
         </div>
       </div>
 
@@ -142,7 +139,7 @@ function ProductDetail() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}
-              style={{ background: isDarkMode ? '#131d31' : '#fff', borderRadius: '24px', padding: '40px', marginBottom: '24px', position: 'relative', overflow: 'hidden', cursor: isZoomed ? 'zoom-out' : 'zoom-in', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, boxShadow: isDarkMode ? '0 10px 30px -10px rgba(0,0,0,0.5)' : '0 10px 30px -10px rgba(0,0,0,0.05)' }}
+              style={{ background: '#fff', borderRadius: '24px', padding: '40px', marginBottom: '24px', position: 'relative', overflow: 'hidden', cursor: isZoomed ? 'zoom-out' : 'zoom-in', border: '1px solid #f1f5f9', boxShadow: '0 10px 30px -10px rgba(0,0,0,0.05)' }}
               onClick={() => setIsZoomed(!isZoomed)}
               onMouseMove={handleMouseMove}
               onMouseLeave={() => setIsZoomed(false)}
@@ -170,7 +167,7 @@ function ProductDetail() {
                 <div 
                   key={idx} 
                   onClick={() => setActiveImage(idx)}
-                  style={{ width: '80px', height: '80px', background: isDarkMode ? '#131d31' : '#fff', borderRadius: '16px', overflow: 'hidden', cursor: 'pointer', border: activeImage === idx ? '2px solid #6366f1' : `2px solid ${isDarkMode ? '#243556' : 'transparent'}`, opacity: activeImage === idx ? 1 : 0.6, transition: 'all 0.2s ease', flexShrink: 0, padding: '8px' }}
+                  style={{ width: '80px', height: '80px', background: '#fff', borderRadius: '16px', overflow: 'hidden', cursor: 'pointer', border: activeImage === idx ? '2px solid #6366f1' : '2px solid transparent', opacity: activeImage === idx ? 1 : 0.6, transition: 'all 0.2s ease', flexShrink: 0, padding: '8px' }}
                 >
                   <img src={img} alt={`Thumbnail ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'contain' }} onError={(e) => { e.target.onerror = null; e.target.src = '/electronic_placeholder.jpg'; }} />
                 </div>
@@ -181,51 +178,51 @@ function ProductDetail() {
           {/* Right Column: Product Info */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
             <span style={{ display: 'inline-block', color: '#6366f1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem', marginBottom: '12px' }}>{product.category}</span>
-            <h1 style={{ fontSize: '2.8rem', margin: '0 0 16px', color: isDarkMode ? '#ffffff' : '#0f172a', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.5px' }}>{product.name}</h1>
+            <h1 style={{ fontSize: '2.8rem', margin: '0 0 16px', color: '#0f172a', lineHeight: 1.1, fontWeight: 800, letterSpacing: '-0.5px' }}>{product.name}</h1>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', fontSize: '1rem', color: isDarkMode ? '#94a3b8' : '#64748b' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', fontSize: '1rem', color: '#64748b' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#fbbf24' }}>
                 {'★'.repeat(Math.floor(product.rating || 5))}{'☆'.repeat(5 - Math.floor(product.rating || 5))}
-                <span style={{ color: isDarkMode ? '#ffffff' : '#0f172a', fontWeight: 600, marginLeft: '4px' }}>{product.rating || 5.0}</span>
+                <span style={{ color: '#0f172a', fontWeight: 600, marginLeft: '4px' }}>{product.rating || 5.0}</span>
               </div>
-              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: isDarkMode ? '#334155' : '#cbd5e1' }}></span>
+              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#cbd5e1' }}></span>
               <span style={{ textDecoration: 'underline', cursor: 'pointer' }}>{(product.reviews || 0) + 124} Reviews</span>
-              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: isDarkMode ? '#334155' : '#cbd5e1' }}></span>
+              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#cbd5e1' }}></span>
               <span style={{ color: stock > 0 ? '#10b981' : '#ef4444', fontWeight: 700 }}>{stock > 0 ? '✓ In Stock' : 'Out of Stock'}</span>
             </div>
             
-            <div style={{ background: isDarkMode ? '#131d31' : '#fff', padding: '32px', borderRadius: '24px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, boxShadow: isDarkMode ? '0 4px 6px -1px rgba(0,0,0,0.3)' : '0 4px 6px -1px rgba(0,0,0,0.02)', marginBottom: '32px' }}>
+            <div style={{ background: '#fff', padding: '32px', borderRadius: '24px', border: '1px solid #f1f5f9', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)', marginBottom: '32px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px' }}>
-                  <strong style={{ fontSize: '3rem', color: isDarkMode ? '#ffffff' : '#0f172a', lineHeight: 1 }}>{formatPrice(inclusivePrice)}</strong>
+                  <strong style={{ fontSize: '3rem', color: '#0f172a', lineHeight: 1 }}>{formatPrice(inclusivePrice)}</strong>
                   {discountPercent > 0 && <span style={{ fontSize: '1.5rem', color: '#94a3b8', textDecoration: 'line-through' }}>{formatPrice(inclusiveOriginal)}</span>}
                 </div>
-                <small style={{ color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.9rem' }}>Inclusive of all taxes</small>
+                <small style={{ color: '#64748b', fontSize: '0.9rem' }}>Inclusive of all taxes</small>
               </div>
               
               {/* Actions */}
               <div style={{ gap: '16px', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', gap: '16px' }}>
                   <button 
-                    style={{ flex: 1, padding: '20px', fontSize: '1.1rem', background: stock === 0 ? (isDarkMode ? '#1e293b' : '#e2e8f0') : (isDarkMode ? '#1e293b' : '#f1f5f9'), color: stock === 0 ? '#94a3b8' : (isDarkMode ? '#ffffff' : '#0f172a'), borderRadius: '16px', border: isDarkMode ? '1px solid #334155' : 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }} 
+                    style={{ flex: 1, padding: '20px', fontSize: '1.1rem', background: stock === 0 ? '#e2e8f0' : '#f1f5f9', color: stock === 0 ? '#94a3b8' : '#0f172a', borderRadius: '16px', border: 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }} 
                     onClick={() => handleAddToCart(product)}
                     disabled={stock === 0}
-                    onMouseOver={e => !stock === 0 && (e.currentTarget.style.background = isDarkMode ? '#334155' : '#e2e8f0')}
-                    onMouseOut={e => !stock === 0 && (e.currentTarget.style.background = isDarkMode ? '#1e293b' : '#f1f5f9')}
+                    onMouseOver={e => !stock === 0 && (e.currentTarget.style.background = '#e2e8f0')}
+                    onMouseOut={e => !stock === 0 && (e.currentTarget.style.background = '#f1f5f9')}
                   >
                     Add to Cart
                   </button>
                   <button 
-                    style={{ width: '64px', height: '64px', borderRadius: '16px', border: `1px solid ${isDarkMode ? '#334155' : '#e2e8f0'}`, background: isDarkMode ? '#1e293b' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', cursor: 'pointer', transition: 'all 0.2s' }}
+                    style={{ width: '64px', height: '64px', borderRadius: '16px', border: '1px solid #e2e8f0', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', cursor: 'pointer', transition: 'all 0.2s' }}
                     onClick={() => handleToggleWishlist(product)}
-                    onMouseOver={e => e.currentTarget.style.border = `1px solid ${isDarkMode ? '#6366f1' : '#cbd5e1'}`}
-                    onMouseOut={e => e.currentTarget.style.border = `1px solid ${isDarkMode ? '#334155' : '#e2e8f0'}`}
+                    onMouseOver={e => e.currentTarget.style.border = '1px solid #cbd5e1'}
+                    onMouseOut={e => e.currentTarget.style.border = '1px solid #e2e8f0'}
                   >
                     {isWishlisted ? <span style={{ color: '#ef4444' }}>❤️</span> : <span style={{ color: '#94a3b8' }}>♡</span>}
                   </button>
                 </div>
                 <button 
-                  style={{ width: '100%', padding: '20px', fontSize: '1.1rem', background: stock === 0 ? (isDarkMode ? '#1e293b' : '#e2e8f0') : (isDarkMode ? '#4f46e5' : '#0f172a'), color: stock === 0 ? '#94a3b8' : '#fff', borderRadius: '16px', border: 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s', boxShadow: '0 10px 15px -3px rgba(15,23,42,0.2)' }} 
+                  style={{ width: '100%', padding: '20px', fontSize: '1.1rem', background: stock === 0 ? '#e2e8f0' : '#0f172a', color: stock === 0 ? '#94a3b8' : '#fff', borderRadius: '16px', border: 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s', boxShadow: '0 10px 15px -3px rgba(15,23,42,0.2)' }} 
                   onClick={() => { handleAddToCart(product); navigate('/cart'); }}
                   disabled={stock === 0}
                   onMouseOver={e => !stock === 0 && (e.currentTarget.style.transform = 'translateY(-2px)')}
@@ -238,30 +235,30 @@ function ProductDetail() {
 
             {/* Delivery & Assurance */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '40px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: isDarkMode ? '#131d31' : '#fff', padding: '16px', borderRadius: '12px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#fff', padding: '16px', borderRadius: '12px', border: '1px solid #f1f5f9' }}>
                 <span style={{ fontSize: '1.5rem' }}>🚚</span>
                 <div>
-                  <div style={{ fontWeight: 600, color: isDarkMode ? '#ffffff' : '#0f172a', fontSize: '0.9rem' }}>Fast Delivery</div>
-                  <div style={{ color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.8rem' }}>{product.delivery || 'Usually within 3-5 days'}</div>
+                  <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '0.9rem' }}>Fast Delivery</div>
+                  <div style={{ color: '#64748b', fontSize: '0.8rem' }}>{product.delivery || 'Usually within 3-5 days'}</div>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: isDarkMode ? '#131d31' : '#fff', padding: '16px', borderRadius: '12px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#fff', padding: '16px', borderRadius: '12px', border: '1px solid #f1f5f9' }}>
                 <span style={{ fontSize: '1.5rem' }}>🛡️</span>
                 <div>
-                  <div style={{ fontWeight: 600, color: isDarkMode ? '#ffffff' : '#0f172a', fontSize: '0.9rem' }}>Secure Payment</div>
-                  <div style={{ color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.8rem' }}>SSL Encrypted Checkout</div>
+                  <div style={{ fontWeight: 600, color: '#0f172a', fontSize: '0.9rem' }}>Secure Payment</div>
+                  <div style={{ color: '#64748b', fontSize: '0.8rem' }}>SSL Encrypted Checkout</div>
                 </div>
               </div>
             </div>
 
             {/* Tabs for Details */}
             <div>
-              <div style={{ display: 'flex', gap: '32px', borderBottom: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}`, marginBottom: '24px' }}>
+              <div style={{ display: 'flex', gap: '32px', borderBottom: '1px solid #e2e8f0', marginBottom: '24px' }}>
                 {['description', 'specifications'].map(tab => (
                   <button 
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    style={{ background: 'none', border: 'none', padding: '0 0 12px', fontSize: '1.1rem', fontWeight: 600, color: activeTab === tab ? (isDarkMode ? '#ffffff' : '#0f172a') : '#94a3b8', borderBottom: activeTab === tab ? `2px solid ${isDarkMode ? '#6366f1' : '#0f172a'}` : '2px solid transparent', cursor: 'pointer', textTransform: 'capitalize', transition: 'all 0.2s' }}
+                    style={{ background: 'none', border: 'none', padding: '0 0 12px', fontSize: '1.1rem', fontWeight: 600, color: activeTab === tab ? '#0f172a' : '#94a3b8', borderBottom: activeTab === tab ? '2px solid #0f172a' : '2px solid transparent', cursor: 'pointer', textTransform: 'capitalize', transition: 'all 0.2s' }}
                   >
                     {tab}
                   </button>
@@ -271,12 +268,12 @@ function ProductDetail() {
               <AnimatePresence mode="wait">
                 <motion.div key={activeTab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                   {activeTab === 'description' && (
-                    <p style={{ fontSize: '1.1rem', color: isDarkMode ? '#cbd5e1' : '#475569', lineHeight: 1.8 }}>
+                    <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: 1.8 }}>
                       {product.description}
                     </p>
                   )}
                   {activeTab === 'specifications' && (
-                    <ul style={{ paddingLeft: '20px', color: isDarkMode ? '#cbd5e1' : '#475569', fontSize: '1.1rem', lineHeight: 2 }}>
+                    <ul style={{ paddingLeft: '20px', color: '#475569', fontSize: '1.1rem', lineHeight: 2 }}>
                       {product.specs?.length > 0 ? product.specs.map((spec, i) => (
                         <li key={i} style={{ marginBottom: '8px' }}>{spec}</li>
                       )) : (
@@ -294,25 +291,25 @@ function ProductDetail() {
             </div>
 
             {/* Share & Affiliate Section */}
-            <div style={{ marginTop: '60px', paddingTop: '40px', borderTop: `1px solid ${isDarkMode ? '#243556' : '#e2e8f0'}` }}>
-              <h4 style={{ marginBottom: '16px', fontSize: '1.1rem', color: isDarkMode ? '#ffffff' : '#0f172a', fontWeight: 700 }}>Share & Earn</h4>
+            <div style={{ marginTop: '60px', paddingTop: '40px', borderTop: '1px solid #e2e8f0' }}>
+              <h4 style={{ marginBottom: '16px', fontSize: '1.1rem', color: '#0f172a', fontWeight: 700 }}>Share & Earn</h4>
               
               <div style={{ display: 'flex', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
-                <button onClick={() => handleShare('copy')} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: isDarkMode ? '#1e293b' : '#fff', border: `1px solid ${isDarkMode ? '#334155' : '#cbd5e1'}`, borderRadius: '8px', cursor: 'pointer', fontWeight: 600, color: isDarkMode ? '#e2e8f0' : '#334155' }}>🔗 Copy Link</button>
+                <button onClick={() => handleShare('copy')} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: '#fff', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, color: '#334155' }}>🔗 Copy Link</button>
                 <button onClick={() => handleShare('whatsapp')} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: '#25D366', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>WhatsApp</button>
                 <button onClick={() => handleShare('facebook')} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: '#1877F2', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>Facebook</button>
               </div>
               
-              <div style={{ background: isDarkMode ? '#131d31' : '#f1f5f9', padding: '24px', borderRadius: '16px', border: `1px solid ${isDarkMode ? '#243556' : 'transparent'}` }}>
-                <h5 style={{ margin: '0 0 12px', fontSize: '1rem', color: isDarkMode ? '#ffffff' : '#0f172a' }}>BECS Affiliate Program</h5>
-                <p style={{ color: isDarkMode ? '#94a3b8' : '#64748b', fontSize: '0.9rem', marginBottom: '16px' }}>Generate a unique link and earn 5% commission on every sale made through your link.</p>
+              <div style={{ background: '#f1f5f9', padding: '24px', borderRadius: '16px' }}>
+                <h5 style={{ margin: '0 0 12px', fontSize: '1rem', color: '#0f172a' }}>BECS Affiliate Program</h5>
+                <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '16px' }}>Generate a unique link and earn 5% commission on every sale made through your link.</p>
                 {affiliateLink ? (
                   <div style={{ display: 'flex', gap: '8px' }}>
-                    <input type="text" readOnly value={affiliateLink} style={{ flex: 1, padding: '12px 16px', borderRadius: '8px', border: `1px solid ${isDarkMode ? '#243556' : '#cbd5e1'}`, background: isDarkMode ? '#0b0f19' : '#fff', outline: 'none', color: isDarkMode ? '#f1f5f9' : '#334155' }} />
-                    <button onClick={() => { navigator.clipboard.writeText(affiliateLink); toast.success('Affiliate link copied to clipboard!'); }} style={{ padding: '0 24px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}>Copy</button>
+                    <input type="text" readOnly value={affiliateLink} style={{ flex: 1, padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fff', outline: 'none', color: '#334155' }} />
+                    <button onClick={() => { navigator.clipboard.writeText(affiliateLink); alert('Copied!'); }} style={{ padding: '0 24px', background: '#0f172a', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}>Copy</button>
                   </div>
                 ) : (
-                  <button onClick={handleGenerateAffiliate} style={{ padding: '12px 24px', background: isDarkMode ? '#1e293b' : '#fff', border: `1px solid ${isDarkMode ? '#334155' : '#cbd5e1'}`, borderRadius: '8px', fontWeight: 600, cursor: 'pointer', color: isDarkMode ? '#ffffff' : '#0f172a' }}>Generate My Link</button>
+                  <button onClick={handleGenerateAffiliate} style={{ padding: '12px 24px', background: '#fff', border: '1px solid #cbd5e1', borderRadius: '8px', fontWeight: 600, cursor: 'pointer', color: '#0f172a' }}>Generate My Link</button>
                 )}
               </div>
             </div>

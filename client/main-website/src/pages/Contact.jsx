@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import BorderedIcon from '../components/common/BorderedIcon';
-import { FiMapPin, FiMail, FiPhone, FiArrowUpRight, FiArrowLeft, FiSend } from 'react-icons/fi';
-import becsLogo from '../assets/logo-2.png';
 
 const Contact = () => {
   const [name, setName] = useState('');
@@ -46,22 +43,11 @@ const Contact = () => {
       </style>
 
       <header className="topbar topbar--scrolled">
-        <div className="container topbar-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="container topbar-inner">
           <Link to="/" className="brand" style={{ textDecoration: 'none' }}>
-            <img src={becsLogo} alt="BECS Logo" style={{ width: '56px', height: '56px', objectFit: 'contain', borderRadius: '50%' }} />
+            <img src="/logo.png" alt="BECS Logo" style={{ width: '60px', height: '50px', objectFit: 'contain' }} />
             <span className="brand-name">BECS</span>
           </Link>
-          <div className="topbar-actions">
-            <Link to="/login" className="btn-tech btn-tech--portal">
-              <span>Client Portal</span>
-              <FiArrowUpRight className="btn-icon" />
-            </Link>
-            <a href="https://vidyapeeth.becsofficial.com" className="btn-tech btn-tech--eduverse">
-              <span className="pulse-indicator" aria-hidden="true" />
-              <span>BECS Eduverse</span>
-              <FiArrowUpRight className="btn-icon" style={{ opacity: 0.8 }} />
-            </a>
-          </div>
         </div>
       </header>
 
@@ -71,11 +57,10 @@ const Contact = () => {
         <div className="container" style={{ position: 'relative', marginBottom: '20px' }}>
           <Link 
             to="/" 
-            className="btn-tech btn-tech--ghost" 
-            style={{ position: 'absolute', top: 0, left: '15px', zIndex: 10, textDecoration: 'none' }}
+            className="pill-button pill-button--ghost" 
+            style={{ position: 'absolute', top: 0, left: '15px', padding: '8px 16px', zIndex: 10, background: '#fff', border: '1px solid var(--line)', textDecoration: 'none' }}
           >
-            <FiArrowLeft className="btn-icon" />
-            <span>Back to Home</span>
+            ← Back to Home
           </Link>
         </div>
 
@@ -144,11 +129,10 @@ const Contact = () => {
               <button 
                 type="submit" 
                 disabled={loading}
-                className="btn-tech btn-tech--solid btn-tech--lg"
-                style={{ marginTop: '10px', width: '100%', fontSize: '1.05rem', minHeight: '52px' }}
+                className="pill-button"
+                style={{ marginTop: '10px', padding: '18px', fontSize: '1.2rem', width: '100%', background: 'linear-gradient(135deg, var(--accent), var(--teal))', color: '#fff', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.8 : 1 }}
               >
-                <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
-                <FiSend className="btn-icon" />
+                {loading ? 'Sending Message...' : 'Send Message'}
               </button>
             </form>
           </div>
@@ -162,11 +146,7 @@ const Contact = () => {
           {/* Brand Column */}
           <div className="footer-col">
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
-              <img 
-                src={becsLogo} 
-                alt="BECS Logo" 
-                style={{ width: '50px', height: '50px', objectFit: 'contain', background: '#ffffff', borderRadius: '12px', padding: '4px', boxShadow: '0 0 16px rgba(255, 255, 255, 0.4)' }} 
-              />
+              <img src="/logo.png" alt="BECS Logo" style={{ width: '50px', height: '50px', objectFit: 'contain' }} />
               <h2 style={{ margin: 0, color: 'var(--accent)', fontSize: '1.8rem' }}>BECS.</h2>
             </div>
             <p style={{ color: '#475569', lineHeight: 1.6 }}>
@@ -190,16 +170,16 @@ const Contact = () => {
           <div className="footer-col">
             <h3 style={{ fontSize: '1.2rem', color: 'var(--navy)', marginBottom: '20px' }}>Contact Us</h3>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#475569', lineHeight: 1.5 }}>
-                <BorderedIcon icon={FiMapPin} size="sm" color="primary" variant="rounded" />
-                <span>70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061</span>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: '#475569', lineHeight: 1.5 }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px', color: 'var(--accent)' }}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                70/5, Banerjee Para Rd, Kamala Park, Sarsuna, Kolkata, West Bengal 700061
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#475569' }}>
-                <BorderedIcon icon={FiMail} size="sm" color="primary" variant="rounded" />
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#475569' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--accent)' }}><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                 <a href="mailto:admin@becsofficial.com" style={{ color: '#475569', textDecoration: 'none' }}>admin@becsofficial.com</a>
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#475569' }}>
-                <BorderedIcon icon={FiPhone} size="sm" color="primary" variant="rounded" />
+              <li style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#475569' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--accent)' }}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 <a href="tel:+919830640683" style={{ color: '#475569', textDecoration: 'none' }}>+91 9830640683</a>
               </li>
             </ul>

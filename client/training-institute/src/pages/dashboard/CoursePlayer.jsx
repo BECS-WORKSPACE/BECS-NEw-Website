@@ -7,8 +7,6 @@ import { DEFAULT_COURSES } from '../../data/courses';
 
 import EnterpriseVideoPlayer from '../../components/player/EnterpriseVideoPlayer';
 import TimestampNotesPanel from '../../components/player/TimestampNotesPanel';
-import BorderedIcon from '../../components/common/BorderedIcon';
-import { FiLock, FiCheck, FiPlay } from 'react-icons/fi';
 
 const CoursePlayer = () => {
   const { courseId } = useParams();
@@ -266,14 +264,8 @@ const CoursePlayer = () => {
                                           opacity: isLocked ? 0.6 : 1
                                         }}
                                       >
-                                        <div style={{ width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                          {isLocked ? (
-                                            <BorderedIcon icon={FiLock} size="xs" variant="circle" color="ghost" />
-                                          ) : isCompleted ? (
-                                            <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
-                                          ) : (
-                                            <BorderedIcon icon={FiPlay} size="xs" variant="circle" color="primary" />
-                                          )}
+                                        <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: isLocked ? '#e2e8f0' : (isCompleted ? '#10b981' : (isActive ? '#3b82f6' : '#cbd5e1')), color: isLocked ? '#94a3b8' : 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 700 }}>
+                                          {isLocked ? '🔒' : (isCompleted ? '✓' : '▶')}
                                         </div>
                                         <span style={{ fontSize: '0.85rem', fontWeight: isActive ? 600 : 500 }}>{les.title}</span>
                                       </div>
@@ -308,24 +300,18 @@ const CoursePlayer = () => {
                       }}
                     >
                       <div style={{ 
-                        width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                        width: '24px', height: '24px', borderRadius: '50%', 
+                        background: isLocked ? '#e2e8f0' : (isCompleted ? '#10b981' : (isActive ? '#3b82f6' : '#e2e8f0')),
+                        color: isLocked ? '#94a3b8' : 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: '0.8rem', fontWeight: 700, flexShrink: 0
                       }}>
-                        {isLocked ? (
-                          <BorderedIcon icon={FiLock} size="xs" variant="circle" color="ghost" />
-                        ) : isCompleted ? (
-                          <BorderedIcon icon={FiCheck} size="xs" variant="circle" color="success" />
-                        ) : (
-                          <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: isActive ? '#3b82f6' : '#e2e8f0', color: isActive ? 'white' : '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700 }}>{idx + 1}</span>
-                        )}
+                        {isLocked ? '🔒' : (isCompleted ? '✓' : (idx + 1))}
                       </div>
                       <div>
                         <h4 style={{ margin: '0 0 6px 0', fontSize: '0.95rem', color: isLocked ? '#94a3b8' : (isActive ? '#1e40af' : 'var(--navy)'), fontWeight: isActive ? 700 : 500 }}>
                           {lesson} {isLocked && <span style={{fontSize: '0.7rem', color: '#ef4444', marginLeft: '4px'}}>(Premium)</span>}
                         </h4>
-                        <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                          <FiPlay size={12} />
-                          <span>Video</span>
-                        </p>
+                        <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>▶ Video</p>
                       </div>
                     </div>
                   );

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import toast from 'react-hot-toast';
 import api from '../api';
 
 const LibraryManager = () => {
@@ -58,11 +57,11 @@ const LibraryManager = () => {
       };
       
       await api.post('/library', payload);
-      toast.success('Resource Published Successfully!');
+      alert('Resource Published Successfully!');
       setFormData({ ...formData, title: '', description: '', topicTags: '', fileUrl: '' });
       // Refresh list in real app
     } catch (err) {
-      toast.error('Failed to publish resource.');
+      alert('Failed to publish resource.');
       console.error(err);
     } finally {
       setIsUploading(false);

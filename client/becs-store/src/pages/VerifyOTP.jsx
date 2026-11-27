@@ -100,7 +100,7 @@ function VerifyOTP() {
           <div style={{ width: '100%', maxWidth: '480px' }}>
             
             <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-              <img src="/logo-2.png" alt="BECS" style={{ width: '64px', height: 'auto', marginBottom: '24px' }} />
+              <img src="/logo.png" alt="BECS" style={{ width: '64px', height: 'auto', marginBottom: '24px' }} />
               <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px', marginBottom: '12px' }}>Check Your Email</h2>
               <p style={{ color: '#64748b', fontSize: '1.05rem', fontWeight: 500, lineHeight: 1.5 }}>
                 We've sent a 6-digit verification code to<br/>

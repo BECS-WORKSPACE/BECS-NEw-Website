@@ -1,37 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShopContext, formatPrice } from '../context/ShopContext';
-import { useTheme } from '../context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import BorderedIcon from '../components/common/BorderedIcon';
-import { 
-  FiZap, 
-  FiActivity, 
-  FiSettings, 
-  FiBatteryCharging, 
-  FiTv, 
-  FiTool, 
-  FiTruck, 
-  FiAward, 
-  FiBookOpen, 
-  FiShield, 
-  FiHeadphones 
-} from 'react-icons/fi';
 
-function SkeletonCard({ isDarkMode }) {
+function SkeletonCard() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', padding: '16px', background: isDarkMode ? '#131d31' : '#fff', borderRadius: '16px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}>
-      <div className="shimmer" style={{ height: '220px', borderRadius: '12px', background: isDarkMode ? '#1e293b' : '#f1f5f9', marginBottom: '16px' }}></div>
-      <div className="shimmer" style={{ height: '16px', width: '40%', borderRadius: '4px', background: isDarkMode ? '#1e293b' : '#f1f5f9', marginBottom: '12px' }}></div>
-      <div className="shimmer" style={{ height: '24px', width: '80%', borderRadius: '4px', background: isDarkMode ? '#1e293b' : '#f1f5f9', marginBottom: '12px' }}></div>
-      <div className="shimmer" style={{ height: '36px', width: '100%', borderRadius: '8px', background: isDarkMode ? '#1e293b' : '#f1f5f9', marginTop: 'auto' }}></div>
+    <div style={{ display: 'flex', flexDirection: 'column', padding: '16px', background: '#fff', borderRadius: '16px', border: '1px solid #f1f5f9', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}>
+      <div className="shimmer" style={{ height: '220px', borderRadius: '12px', background: '#f1f5f9', marginBottom: '16px' }}></div>
+      <div className="shimmer" style={{ height: '16px', width: '40%', borderRadius: '4px', background: '#f1f5f9', marginBottom: '12px' }}></div>
+      <div className="shimmer" style={{ height: '24px', width: '80%', borderRadius: '4px', background: '#f1f5f9', marginBottom: '12px' }}></div>
+      <div className="shimmer" style={{ height: '36px', width: '100%', borderRadius: '8px', background: '#f1f5f9', marginTop: 'auto' }}></div>
     </div>
   );
 }
 
 function Home() {
   const { products, loading, handleAddToCart, getInclusivePrice, cartItems, wishlistItems, handleToggleWishlist } = React.useContext(ShopContext);
-  const { isDarkMode } = useTheme();
   const navigate = useNavigate();
 
   // 1. Premium Hero Slider Data
@@ -78,12 +62,12 @@ function Home() {
   }, [banners.length]);
 
   const categories = [
-    { name: 'Arduino', icon: FiZap, img: '/images/iot_starter_kit.png' },
-    { name: 'Sensors', icon: FiActivity, img: '/images/circuit_tools_kit.png' },
-    { name: 'Automation', icon: FiSettings, img: '/images/automation_controller.png' },
-    { name: 'Power', icon: FiBatteryCharging, img: '/images/power_backup_module.png' },
-    { name: 'Displays', icon: FiTv, img: '/images/pcb_design_console.png' },
-    { name: 'Tools', icon: FiTool, img: '/images/security_camera_set.png' }
+    { name: 'Arduino', icon: '⚡', img: '/images/iot_starter_kit.png' },
+    { name: 'Sensors', icon: '🌡️', img: '/images/circuit_tools_kit.png' },
+    { name: 'Automation', icon: '⚙️', img: '/images/automation_controller.png' },
+    { name: 'Power', icon: '🔋', img: '/images/power_backup_module.png' },
+    { name: 'Displays', icon: '📺', img: '/images/pcb_design_console.png' },
+    { name: 'Tools', icon: '🔧', img: '/images/security_camera_set.png' }
   ];
 
   const featuredProducts = useMemo(() => [...products].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 4), [products]);
@@ -102,13 +86,13 @@ function Home() {
       <div
         key={product._id}
         className="premium-product-card"
-        style={{ display: 'flex', flexDirection: 'column', position: 'relative', background: isDarkMode ? '#131d31' : '#fff', borderRadius: '16px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, overflow: 'hidden', transition: 'all 0.3s ease' }}
+        style={{ display: 'flex', flexDirection: 'column', position: 'relative', background: '#fff', borderRadius: '16px', border: '1px solid #f1f5f9', overflow: 'hidden', transition: 'all 0.3s ease' }}
       >
         {/* Floating Actions on Hover (CSS handled) */}
         <div style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <button
             onClick={(e) => { e.preventDefault(); handleToggleWishlist(product); }}
-            style={{ background: isDarkMode ? '#1e293b' : '#fff', border: `1px solid ${isDarkMode ? '#334155' : '#e2e8f0'}`, borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', cursor: 'pointer', fontSize: '1.2rem', color: isWishlisted ? '#ef4444' : '#94a3b8', transition: 'all 0.2s' }}
+            style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', cursor: 'pointer', fontSize: '1.2rem', color: isWishlisted ? '#ef4444' : '#94a3b8', transition: 'all 0.2s' }}
             onMouseOver={e => e.currentTarget.style.color = '#ef4444'}
             onMouseOut={e => e.currentTarget.style.color = isWishlisted ? '#ef4444' : '#94a3b8'}
           >
@@ -118,30 +102,30 @@ function Home() {
 
         {discountPercent > 0 && <span style={{ position: 'absolute', top: '16px', left: '16px', background: '#ef4444', color: '#fff', padding: '4px 12px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700, zIndex: 10, letterSpacing: '0.5px' }}>-{discountPercent}%</span>}
 
-        <Link to={`/product/${product._id}`} style={{ position: 'relative', overflow: 'hidden', padding: '30px', background: isDarkMode ? '#0d1527' : '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '240px' }}>
+        <Link to={`/product/${product._id}`} style={{ position: 'relative', overflow: 'hidden', padding: '30px', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '240px' }}>
           <img src={product.image} alt={product.name} style={{ width: '100%', height: '180px', objectFit: 'contain', padding: '20px', transition: 'transform 0.4s ease' }} className="product-img-zoom" onError={(e) => { e.target.onerror = null; e.target.src = '/electronic_placeholder.jpg'; }} />
         </Link>
 
         <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: isDarkMode ? '#94a3b8' : '#64748b', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#64748b', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>
             <span>{product.category}</span>
           </div>
           <Link to={`/product/${product._id}`} style={{ textDecoration: 'none' }}>
-            <h3 style={{ fontSize: '1.05rem', color: isDarkMode ? '#ffffff' : '#0f172a', margin: '0 0 8px 0', lineHeight: 1.4, fontWeight: 700, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{product.name}</h3>
+            <h3 style={{ fontSize: '1.05rem', color: '#0f172a', margin: '0 0 8px 0', lineHeight: 1.4, fontWeight: 700, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{product.name}</h3>
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '16px', fontSize: '0.85rem', color: '#fbbf24' }}>
             {'★'.repeat(Math.floor(product.rating || 5))}{'☆'.repeat(5 - Math.floor(product.rating || 5))}
-            <span style={{ color: isDarkMode ? '#94a3b8' : '#64748b', marginLeft: '4px' }}>({product.reviews || 12})</span>
+            <span style={{ color: '#64748b', marginLeft: '4px' }}>({product.reviews || 12})</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: 'auto', marginBottom: '20px' }}>
-            <strong style={{ fontSize: '1.3rem', color: isDarkMode ? '#ffffff' : '#0f172a', fontWeight: 800 }}>{formatPrice(inclusivePrice)}</strong>
+            <strong style={{ fontSize: '1.3rem', color: '#0f172a', fontWeight: 800 }}>{formatPrice(inclusivePrice)}</strong>
             {discountPercent > 0 && <span style={{ fontSize: '0.9rem', color: '#94a3b8', textDecoration: 'line-through' }}>{formatPrice(inclusiveOriginal)}</span>}
           </div>
 
           <button
-            style={{ width: '100%', padding: '12px', fontSize: '0.95rem', background: stock === 0 ? (isDarkMode ? '#1e293b' : '#f1f5f9') : (cartItem ? '#6366f1' : (isDarkMode ? '#4f46e5' : '#0f172a')), color: stock === 0 ? '#94a3b8' : '#fff', borderRadius: '8px', border: 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }}
+            style={{ width: '100%', padding: '12px', fontSize: '0.95rem', background: stock === 0 ? '#f1f5f9' : (cartItem ? '#6366f1' : '#0f172a'), color: stock === 0 ? '#94a3b8' : '#fff', borderRadius: '8px', border: 'none', fontWeight: 700, cursor: stock === 0 ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }}
             onClick={(e) => { e.preventDefault(); handleAddToCart(product); }}
             disabled={stock === 0}
             onMouseOver={e => !stock === 0 && (e.currentTarget.style.transform = 'translateY(-2px)')}
@@ -152,7 +136,7 @@ function Home() {
         </div>
         <style dangerouslySetInnerHTML={{
           __html: `
-          .premium-product-card:hover { border-color: ${isDarkMode ? '#3b82f6' : '#cbd5e1'}; box-shadow: ${isDarkMode ? '0 20px 40px -10px rgba(0,0,0,0.5)' : '0 20px 40px -10px rgba(0,0,0,0.1)'}; }
+          .premium-product-card:hover { border-color: #cbd5e1; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); }
           .premium-product-card:hover .product-img-zoom { transform: scale(1.08); }
         `}} />
       </div>
@@ -160,19 +144,10 @@ function Home() {
   };
 
   return (
-    <div style={{ background: isDarkMode ? 'var(--bg)' : '#fff', minHeight: '100vh', paddingBottom: '0' }}>
+    <div style={{ background: '#fff', minHeight: '100vh', paddingBottom: '0' }}>
 
       {/* 1. Premium Apple/Nike Style Hero Slider */}
-      <section style={{ 
-        position: 'relative', 
-        height: '620px', 
-        background: isDarkMode ? 'linear-gradient(135deg, #131d31 0%, #1a2744 100%)' : banners[currentBanner].bg, 
-        border: isDarkMode ? '1px solid #243556' : 'none',
-        transition: 'background 0.8s ease', 
-        marginTop: '32px', 
-        borderRadius: '24px', 
-        overflow: 'hidden' 
-      }} className="container">
+      <section style={{ position: 'relative', height: '620px', background: banners[currentBanner].bg, transition: 'background 0.8s ease', marginTop: '32px', borderRadius: '24px', overflow: 'hidden' }} className="container">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentBanner}
@@ -186,34 +161,22 @@ function Home() {
               <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="hero-badge" style={{ color: banners[currentBanner].accent }}>
                 {banners[currentBanner].tag}
               </motion.div>
-              <motion.h1 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="hero-title" style={{ color: isDarkMode ? '#ffffff' : banners[currentBanner].color }}>
+              <motion.h1 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="hero-title" style={{ color: banners[currentBanner].color }}>
                 {banners[currentBanner].title}
               </motion.h1>
-              <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="hero-subtitle" style={{ color: isDarkMode ? '#94a3b8' : banners[currentBanner].color, opacity: 0.9 }}>
+              <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="hero-subtitle" style={{ color: banners[currentBanner].color, opacity: 0.8 }}>
                 {banners[currentBanner].subtitle}
               </motion.p>
               <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="hero-actions" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                 <button className="action-button action-button--solid" onClick={() => navigate('/products?search=all')} style={{ padding: '18px 40px', fontSize: '1.1rem' }}>Shop Now</button>
-                <button 
-                  className="action-button action-button--ghost" 
-                  onClick={() => navigate('/products?search=all')} 
-                  style={{ 
-                    padding: '18px 40px', 
-                    fontSize: '1.1rem',
-                    background: isDarkMode ? '#1e293b' : '#fff',
-                    color: isDarkMode ? '#f1f5f9' : '#0f172a',
-                    border: `1px solid ${isDarkMode ? '#334155' : '#cbd5e1'}`
-                  }}
-                >
-                  Explore Collection
-                </button>
+                <button className="action-button action-button--ghost" onClick={() => navigate('/products?search=all')} style={{ padding: '18px 40px', fontSize: '1.1rem' }}>Explore Collection</button>
               </motion.div>
             </div>
 
             <div className="desktop-only" style={{ flex: 1, height: '100%', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }} style={{ position: 'relative', width: '80%', height: '80%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <img src={banners[currentBanner].img} alt="Product" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', mixBlendMode: isDarkMode ? 'normal' : 'multiply', filter: 'contrast(1.1)' }} />
+                  <img src={banners[currentBanner].img} alt="Product" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', mixBlendMode: 'multiply', filter: 'contrast(1.1)' }} />
                   <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.8, type: "spring" }} style={{ position: 'absolute', top: '10%', right: '0', background: banners[currentBanner].accent, color: '#fff', padding: '12px 24px', borderRadius: '50px', fontWeight: 800, fontSize: '1rem', boxShadow: '0 10px 20px rgba(0,0,0,0.15)', zIndex: 10 }}>
                     {banners[currentBanner].badge}
                   </motion.div>
@@ -226,7 +189,7 @@ function Home() {
         {/* Slider Controls */}
         <div style={{ position: 'absolute', bottom: '40px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '16px', zIndex: 10 }}>
           {banners.map((_, i) => (
-            <button key={i} onClick={() => setCurrentBanner(i)} style={{ width: currentBanner === i ? '40px' : '12px', height: '12px', borderRadius: '6px', background: isDarkMode ? '#ffffff' : '#0f172a', opacity: currentBanner === i ? 1 : 0.25, border: 'none', cursor: 'pointer', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}></button>
+            <button key={i} onClick={() => setCurrentBanner(i)} style={{ width: currentBanner === i ? '40px' : '12px', height: '12px', borderRadius: '6px', background: '#0f172a', opacity: currentBanner === i ? 1 : 0.2, border: 'none', cursor: 'pointer', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}></button>
           ))}
         </div>
       </section>
@@ -235,33 +198,16 @@ function Home() {
       <section className="container" style={{ padding: '60px 24px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
           {[
-            { title: 'Free Shipping', desc: 'On orders above ₹499', icon: FiTruck, bg: '#fef3c7', route: '/products?search=all' },
-            { title: 'Arduino Kits', desc: 'Starting from ₹999', icon: FiZap, bg: '#e0e7ff', route: '/products?search=Arduino' },
-            { title: 'Best Sellers', desc: 'Shop top rated items', icon: FiAward, bg: '#fee2e2', route: '/products?search=all' },
-            { title: 'Educational Kits', desc: 'Learn electronics', icon: FiBookOpen, bg: '#dcfce7', route: '/products?search=Educational' }
+            { title: 'Free Shipping', desc: 'On orders above ₹499', icon: '🚚', bg: '#fef3c7', route: '/products?search=all' },
+            { title: 'Arduino Kits', desc: 'Starting from ₹999', icon: '⚡', bg: '#e0e7ff', route: '/products?search=Arduino' },
+            { title: 'Best Sellers', desc: 'Shop top rated items', icon: '🔥', bg: '#fee2e2', route: '/products?search=all' },
+            { title: 'Educational Kits', desc: 'Learn electronics', icon: '📚', bg: '#dcfce7', route: '/products?search=Educational' }
           ].map(promo => (
-            <div 
-              key={promo.title} 
-              onClick={() => navigate(promo.route)} 
-              style={{ 
-                background: isDarkMode ? '#131d31' : promo.bg, 
-                border: isDarkMode ? '1px solid #243556' : '1px solid transparent',
-                padding: '28px 24px', 
-                borderRadius: '16px', 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: '18px', 
-                cursor: 'pointer', 
-                transition: 'transform 0.2s, background 0.2s',
-                boxShadow: isDarkMode ? '0 10px 30px rgba(0,0,0,0.3)' : 'none'
-              }} 
-              onMouseOver={e => e.currentTarget.style.transform = 'translateY(-4px)'} 
-              onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
-            >
-              <BorderedIcon icon={promo.icon} size="lg" variant="circle" />
+            <div key={promo.title} onClick={() => navigate(promo.route)} style={{ background: promo.bg, padding: '30px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '20px', cursor: 'pointer', transition: 'transform 0.2s' }} onMouseOver={e => e.currentTarget.style.transform = 'translateY(-4px)'} onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}>
+              <div style={{ fontSize: '2.5rem', background: '#fff', width: '60px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>{promo.icon}</div>
               <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', color: isDarkMode ? '#ffffff' : '#0f172a', fontWeight: 800 }}>{promo.title}</h4>
-                <p style={{ margin: 0, color: isDarkMode ? '#94a3b8' : '#475569', fontSize: '0.9rem', fontWeight: 500 }}>{promo.desc}</p>
+                <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', color: '#0f172a', fontWeight: 800 }}>{promo.title}</h4>
+                <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem', fontWeight: 500 }}>{promo.desc}</p>
               </div>
             </div>
           ))}
@@ -271,7 +217,7 @@ function Home() {
       {/* 3. Shop By Category */}
       <section className="container" style={{ padding: '40px 24px 80px' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '2.5rem', margin: '0 0 8px', fontWeight: 800, color: isDarkMode ? '#ffffff' : '#0f172a', letterSpacing: '-0.5px' }}>Shop by Category</h2>
+          <h2 style={{ fontSize: '2.5rem', margin: '0 0 8px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px' }}>Shop by Category</h2>
           <p style={{ color: '#64748b', fontSize: '1.1rem' }}>Discover our wide range of electronic components</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '24px' }}>
@@ -279,18 +225,16 @@ function Home() {
             <Link key={cat.name} to={`/products?search=${cat.name}`} style={{ textDecoration: 'none' }}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ background: isDarkMode ? '#131d31' : '#f8fafc', borderRadius: '16px', overflow: 'hidden', textAlign: 'center', paddingBottom: '20px', border: `1px solid ${isDarkMode ? '#243556' : '#f1f5f9'}`, transition: 'all 0.3s' }}
-                onMouseOver={e => { e.currentTarget.style.boxShadow = isDarkMode ? '0 20px 40px -10px rgba(0,0,0,0.5)' : '0 20px 40px -10px rgba(0,0,0,0.1)'; e.currentTarget.style.borderColor = isDarkMode ? '#3b82f6' : '#cbd5e1'; }}
-                onMouseOut={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = isDarkMode ? '#243556' : '#f1f5f9'; }}
+                style={{ background: '#f8fafc', borderRadius: '16px', overflow: 'hidden', textAlign: 'center', paddingBottom: '20px', border: '1px solid #f1f5f9', transition: 'all 0.3s' }}
+                onMouseOver={e => { e.currentTarget.style.boxShadow = '0 20px 40px -10px rgba(0,0,0,0.1)'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
+                onMouseOut={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = '#f1f5f9'; }}
               >
-                <div style={{ height: '140px', background: isDarkMode ? '#0d1527' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px', position: 'relative' }}>
+                <div style={{ height: '140px', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px', position: 'relative' }}>
                   <img src={cat.img} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
-                  <div style={{ position: 'absolute', inset: 0, background: isDarkMode ? 'linear-gradient(0deg, rgba(19,29,49,1) 0%, rgba(19,29,49,0) 100%)' : 'linear-gradient(0deg, rgba(248,250,252,1) 0%, rgba(248,250,252,0) 100%)' }}></div>
-                  <div style={{ position: 'absolute', bottom: '10px' }}>
-                    <BorderedIcon icon={cat.icon} size="md" variant="rounded" color="primary" />
-                  </div>
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(248,250,252,1) 0%, rgba(248,250,252,0) 100%)' }}></div>
+                  <div style={{ position: 'absolute', fontSize: '3rem', bottom: '10px' }}>{cat.icon}</div>
                 </div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: isDarkMode ? '#ffffff' : '#0f172a' }}>{cat.name}</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>{cat.name}</div>
               </motion.div>
             </Link>
           ))}
@@ -301,12 +245,12 @@ function Home() {
       <section className="container" style={{ padding: '0 24px 80px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '40px' }}>
           <div>
-            <h2 style={{ fontSize: '2.5rem', margin: '0', fontWeight: 800, color: isDarkMode ? '#ffffff' : '#0f172a', letterSpacing: '-0.5px' }}>Trending Now</h2>
+            <h2 style={{ fontSize: '2.5rem', margin: '0', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px' }}>Trending Now</h2>
           </div>
           <Link to="/products?search=all" style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>View All →</Link>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-          {loading ? Array(4).fill().map((_, i) => <SkeletonCard key={i} isDarkMode={isDarkMode} />) : featuredProducts.map(product => renderProductCard(product))}
+          {loading ? Array(4).fill().map((_, i) => <SkeletonCard key={i} />) : featuredProducts.map(product => renderProductCard(product))}
         </div>
       </section>
 
@@ -348,16 +292,14 @@ function Home() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '40px', textAlign: 'center' }}>
           {[
-            { title: 'Quality Assured', desc: 'Every product is tested for strict quality control before shipping.', icon: FiShield },
-            { title: 'Fast Delivery', desc: 'Express shipping across India with reliable courier partners.', icon: FiZap },
-            { title: 'Expert Support', desc: 'Technical guidance from engineers to help you build better.', icon: FiHeadphones }
+            { title: 'Quality Assured', desc: 'Every product is tested for strict quality control before shipping.', icon: '🛡️' },
+            { title: 'Fast Delivery', desc: 'Express shipping across India with reliable courier partners.', icon: '⚡' },
+            { title: 'Expert Support', desc: 'Technical guidance from engineers to help you build better.', icon: '👨‍💻' }
           ].map(feature => (
-            <div key={feature.title} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ marginBottom: '20px' }}>
-                <BorderedIcon icon={feature.icon} size="lg" variant="rounded" color="primary" />
-              </div>
+            <div key={feature.title}>
+              <div style={{ fontSize: '3rem', marginBottom: '20px' }}>{feature.icon}</div>
               <h4 style={{ fontSize: '1.2rem', color: '#0f172a', fontWeight: 800, marginBottom: '12px' }}>{feature.title}</h4>
-              <p style={{ color: '#64748b', lineHeight: 1.6, maxWidth: '280px', margin: '0 auto' }}>{feature.desc}</p>
+              <p style={{ color: '#64748b', lineHeight: 1.6 }}>{feature.desc}</p>
             </div>
           ))}
         </div>

@@ -1,7 +1,6 @@
 const User = require('../models/User');
 const Session = require('../models/Session');
 const { generateAccessToken, generateRefreshToken, hashPassword, comparePassword, isPasswordStrong } = require('../utils/security');
-const EmailProvider = require('../services/providers/EmailProvider');
 const crypto = require('crypto');
 
 const MAX_LOGIN_ATTEMPTS = 5;
@@ -19,34 +18,31 @@ exports.register = async (req, res) => {
   const { name, email, phone, password, confirmPassword } = req.body;
 
   try {
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: 'Name, email, and password are required.' });
+    if (!name || !email || !phone || !password || !confirmPassword) {
+      return res.status(400).json({ message: 'All fields are required.' });
     }
 
-    if (confirmPassword && password !== confirmPassword) {
+    if (password !== confirmPassword) {
       return res.status(400).json({ message: 'Passwords do not match.' });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-    const userExists = await User.findOne({ email: normalizedEmail });
+    const userExists = await User.findOne({ email });
     if (userExists) {
-      return res.status(400).json({ message: 'An account already exists with this email address.' });
+      return res.status(400).json({ message: 'User already exists with this email' });
     }
 
     if (!isPasswordStrong(password)) {
-      return res.status(400).json({ 
-        message: 'Password must be at least 8 characters long and contain uppercase, lowercase, numbers, and a special character.' 
-      });
+      return res.status(400).json({ message: 'Password must be at least 8 characters long and contain uppercase, lowercase, numbers, and special characters.' });
     }
 
     const hashedPassword = await hashPassword(password);
 
     const user = await User.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      phone: phone ? phone.trim() : '',
+      name,
+      email,
+      phone,
       password: hashedPassword,
-      legacyRole: 'student', // Default user role
+      legacyRole: 'student', // Enforce student role
     });
 
     if (user) {
@@ -65,7 +61,7 @@ exports.register = async (req, res) => {
       res.cookie('jwt', refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        sameSite: 'strict',
         maxAge: 7 * 24 * 60 * 60 * 1000
       });
 
@@ -73,10 +69,9 @@ exports.register = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
-        phone: user.phone || '',
         isAdmin: user.isAdmin,
         isPremium: user.isPremium,
-        role: user.legacyRole,
+        role: user.legacyRole, // Map back to old response field
         legacyRole: user.legacyRole,
         age: user.age,
         education: user.education,
@@ -84,13 +79,12 @@ exports.register = async (req, res) => {
         profileCompleted: user.profileCompleted,
         enrollmentStatus: user.enrollmentStatus,
         subscriptionValidUntil: user.subscriptionValidUntil,
-        token: accessToken,
-        refreshToken: refreshToken,
+        token: accessToken, // Backward compatible token field
       });
     }
   } catch (error) {
     console.error('Register error', error);
-    res.status(500).json({ message: 'Server error during registration. Please try again.' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
@@ -98,12 +92,7 @@ exports.login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    if (!email || !password) {
-      return res.status(400).json({ message: 'Email and password are required' });
-    }
-
-    const normalizedEmail = email.toLowerCase().trim();
-    const user = await User.findOne({ email: normalizedEmail });
+    const user = await User.findOne({ email });
 
     if (!user) {
       return res.status(401).json({ message: 'Invalid email or password' });
@@ -111,13 +100,13 @@ exports.login = async (req, res) => {
 
     // Check if account is locked
     if (user.isLocked) {
-      return res.status(403).json({ message: 'Account is temporarily locked due to too many failed attempts. Try again later.' });
+      return res.status(403).json({ message: 'Account is temporarily locked. Try again later.' });
     }
 
     const isMatch = await comparePassword(password, user.password);
 
     if (!isMatch) {
-      user.loginAttempts = (user.loginAttempts || 0) + 1;
+      user.loginAttempts += 1;
       if (user.loginAttempts >= MAX_LOGIN_ATTEMPTS) {
         user.lockUntil = Date.now() + LOCK_TIME;
       }
@@ -152,7 +141,7 @@ exports.login = async (req, res) => {
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      sameSite: 'strict',
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
@@ -160,7 +149,6 @@ exports.login = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
-      phone: user.phone || '',
       isAdmin: user.isAdmin,
       isPremium: user.isPremium,
       role: user.legacyRole,
@@ -172,235 +160,129 @@ exports.login = async (req, res) => {
       enrollmentStatus: user.enrollmentStatus,
       subscriptionValidUntil: user.subscriptionValidUntil,
       token: accessToken,
-      refreshToken: refreshToken,
     });
   } catch (error) {
     console.error('Login error', error);
-    res.status(500).json({ message: 'Server error during login' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
 exports.refresh = async (req, res) => {
-  const refreshToken = req.body?.refreshToken || req.cookies?.jwt;
-  if (!refreshToken) {
-    return res.status(401).json({ message: 'Unauthorized: No refresh token provided' });
-  }
+  const cookies = req.cookies;
+  if (!cookies?.jwt) return res.status(401).json({ message: 'Unauthorized' });
+
+  const refreshToken = cookies.jwt;
 
   try {
     const session = await Session.findOne({ refreshToken, isValid: true }).populate('user');
-    if (!session || !session.user) {
-      return res.status(403).json({ message: 'Forbidden: Invalid session' });
-    }
+    if (!session) return res.status(403).json({ message: 'Forbidden' });
 
     const jwt = require('jsonwebtoken');
     jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET || 'fallback_refresh_secret', (err, decoded) => {
       if (err || session.user._id.toString() !== decoded.id) {
-        return res.status(403).json({ message: 'Forbidden: Token expired or invalid' });
+        return res.status(403).json({ message: 'Forbidden' });
       }
 
       const accessToken = generateAccessToken(session.user._id);
       res.json({ token: accessToken });
     });
   } catch (error) {
-    console.error('Refresh token error:', error);
-    res.status(500).json({ message: 'Server error refreshing token' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
 exports.logout = async (req, res) => {
-  const refreshToken = req.body?.refreshToken || req.cookies?.jwt;
+  const cookies = req.cookies;
+  if (!cookies?.jwt) return res.sendStatus(204); // No content
+
+  const refreshToken = cookies.jwt;
 
   try {
-    if (refreshToken) {
-      await Session.findOneAndDelete({ refreshToken });
-    }
+    // Invalidate session
+    await Session.findOneAndDelete({ refreshToken });
     
-    res.clearCookie('jwt', { 
-      httpOnly: true, 
-      secure: process.env.NODE_ENV === 'production', 
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax' 
-    });
+    res.clearCookie('jwt', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
     res.json({ message: 'Logged out successfully' });
   } catch (error) {
-    res.status(500).json({ message: 'Server error during logout' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
 exports.logoutAll = async (req, res) => {
-  const refreshToken = req.body?.refreshToken || req.cookies?.jwt;
+  const cookies = req.cookies;
+  if (!cookies?.jwt) return res.sendStatus(204); 
+  
+  const refreshToken = cookies.jwt;
   
   try {
-    if (refreshToken) {
-      const session = await Session.findOne({ refreshToken });
-      if (session) {
-        await Session.deleteMany({ user: session.user });
-      }
+    const session = await Session.findOne({ refreshToken });
+    if(session) {
+      await Session.deleteMany({ user: session.user });
     }
-    res.clearCookie('jwt', { 
-      httpOnly: true, 
-      secure: process.env.NODE_ENV === 'production', 
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax' 
-    });
+    res.clearCookie('jwt', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
     res.json({ message: 'Logged out from all devices' });
-  } catch (error) {
-    res.status(500).json({ message: 'Server error during logout' });
+  } catch(error) {
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
 exports.forgotPassword = async (req, res) => {
   const { email } = req.body;
   try {
-    if (!email) {
-      return res.status(400).json({ message: 'Email address is required' });
-    }
-
-    const normalizedEmail = email.toLowerCase().trim();
-    const user = await User.findOne({ email: normalizedEmail });
+    const user = await User.findOne({ email });
     if (!user) {
-      return res.status(404).json({ message: 'No account found with this email address' });
+      return res.status(404).json({ message: 'No user found with this email' });
     }
 
-    // Generate a 6-digit OTP code for instant user-friendly verification
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    
-    // Store hashed OTP
-    user.resetPasswordToken = crypto.createHash('sha256').update(otp).digest('hex');
-    user.resetPasswordExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+    const resetToken = crypto.randomBytes(20).toString('hex');
+    user.resetPasswordToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+    user.resetPasswordExpire = Date.now() + 10 * 60 * 1000; // 10 minutes
 
     await user.save();
 
-    console.log(`\n======================================================`);
-    console.log(`[PASSWORD RESET OTP] For ${normalizedEmail}: ${otp}`);
-    console.log(`======================================================\n`);
+    // In a production app, send this via email using Nodemailer
+    // const resetUrl = `${req.protocol}://${req.get('host')}/reset-password/${resetToken}`;
+    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    console.log(`[Email Simulation] Password reset token for ${email}: ${resetUrl}`);
 
-    // Try sending email via EmailProvider
-    try {
-      await EmailProvider.send({
-        to: normalizedEmail,
-        subject: 'BECS - Your Password Reset Verification Code',
-        text: `Your BECS password reset code is: ${otp}\n\nThis code will expire in 15 minutes. If you did not request this, please ignore this email.`,
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <h2 style="color: #0f172a; margin-bottom: 16px;">Password Reset Request</h2>
-            <p style="color: #475569; font-size: 15px; line-height: 1.5;">You requested to reset your password for your BECS account. Use the 6-digit verification code below to proceed:</p>
-            <div style="margin: 24px 0; padding: 16px; background: #f1f5f9; border-radius: 8px; text-align: center; font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #2563eb;">
-              ${otp}
-            </div>
-            <p style="color: #64748b; font-size: 13px;">This code expires in 15 minutes. If you did not request a password reset, you can safely ignore this email.</p>
-            <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-            <p style="color: #94a3b8; font-size: 12px;">Banerjee Electronics Consultancy Services (BECS) Official</p>
-          </div>
-        `
-      });
-    } catch (mailErr) {
-      console.warn('Could not send reset email via SMTP, logged OTP to console:', mailErr.message);
-    }
-
-    res.status(200).json({ 
-      success: true, 
-      message: 'Verification code sent to your email address.',
-      otpSent: true,
-      email: normalizedEmail,
-      devOtp: process.env.NODE_ENV !== 'production' ? otp : undefined
-    });
+    res.status(200).json({ message: 'Email sent (simulated - check console)' });
   } catch (error) {
-    console.error('Forgot password error:', error);
-    res.status(500).json({ message: 'Server error processing password reset request' });
-  }
-};
-
-exports.verifyOtp = async (req, res) => {
-  const { email, otp } = req.body;
-  try {
-    if (!email || !otp) {
-      return res.status(400).json({ message: 'Email and 6-digit OTP code are required' });
-    }
-
-    const normalizedEmail = email.toLowerCase().trim();
-    const cleanOtp = String(otp).trim();
-    const hashedOtp = crypto.createHash('sha256').update(cleanOtp).digest('hex');
-
-    const user = await User.findOne({
-      email: normalizedEmail,
-      resetPasswordToken: hashedOtp,
-      resetPasswordExpire: { $gt: Date.now() }
-    });
-
-    if (!user) {
-      return res.status(400).json({ message: 'Invalid or expired verification code' });
-    }
-
-    res.status(200).json({ 
-      success: true, 
-      valid: true,
-      message: 'Verification code confirmed. You may now enter your new password.' 
-    });
-  } catch (error) {
-    console.error('Verify OTP error:', error);
-    res.status(500).json({ message: 'Server error verifying code' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
 exports.resetPassword = async (req, res) => {
-  const tokenFromParams = req.params?.token;
-  const { email, otp, token, password, confirmPassword } = req.body;
+  const { token } = req.params;
+  const { password, confirmPassword } = req.body;
 
   try {
-    if (!password) {
-      return res.status(400).json({ message: 'New password is required' });
-    }
-
-    if (confirmPassword && password !== confirmPassword) {
+    if (password !== confirmPassword) {
       return res.status(400).json({ message: 'Passwords do not match' });
     }
 
     if (!isPasswordStrong(password)) {
-      return res.status(400).json({ 
-        message: 'Password must be at least 8 characters long and contain uppercase, lowercase, numbers, and a special character.' 
-      });
+      return res.status(400).json({ message: 'Password must be at least 8 characters long and contain uppercase, lowercase, numbers, and special characters.' });
     }
 
-    let user;
+    const resetPasswordToken = crypto.createHash('sha256').update(token).digest('hex');
 
-    // Mode A: verification by email + OTP code
-    if (email && otp) {
-      const normalizedEmail = email.toLowerCase().trim();
-      const cleanOtp = String(otp).trim();
-      const hashedOtp = crypto.createHash('sha256').update(cleanOtp).digest('hex');
-      user = await User.findOne({
-        email: normalizedEmail,
-        resetPasswordToken: hashedOtp,
-        resetPasswordExpire: { $gt: Date.now() }
-      });
-    } 
-    // Mode B: verification by token in URL params or body
-    else if (tokenFromParams || token) {
-      const activeToken = tokenFromParams || token;
-      const hashedToken = crypto.createHash('sha256').update(activeToken).digest('hex');
-      user = await User.findOne({
-        resetPasswordToken: hashedToken,
-        resetPasswordExpire: { $gt: Date.now() }
-      });
-    }
+    const user = await User.findOne({
+      resetPasswordToken,
+      resetPasswordExpire: { $gt: Date.now() }
+    });
 
     if (!user) {
-      return res.status(400).json({ message: 'Invalid or expired reset token or verification code.' });
+      return res.status(400).json({ message: 'Invalid or expired reset token' });
     }
 
     user.password = await hashPassword(password);
     user.resetPasswordToken = undefined;
     user.resetPasswordExpire = undefined;
-    user.loginAttempts = 0;
-    user.lockUntil = undefined;
     await user.save();
 
-    res.status(200).json({ 
-      success: true, 
-      message: 'Password reset successfully. You can now log in with your new password.' 
-    });
+    res.status(200).json({ message: 'Password reset successfully' });
   } catch (error) {
-    console.error('Reset password error:', error);
-    res.status(500).json({ message: 'Server error resetting password' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
@@ -410,28 +292,22 @@ const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID || 'dummy-cli
 exports.googleAuth = async (req, res) => {
   const { credential } = req.body;
   try {
-    if (!credential) {
-      return res.status(400).json({ message: 'Google credential is required' });
-    }
-
     const ticket = await googleClient.verifyIdToken({
       idToken: credential,
       audience: process.env.GOOGLE_CLIENT_ID || 'dummy-client-id',
     });
     const payload = ticket.getPayload();
-    const { email, name, picture } = payload;
+    const { email, name } = payload;
 
-    const normalizedEmail = email.toLowerCase().trim();
-    let user = await User.findOne({ email: normalizedEmail });
+    let user = await User.findOne({ email });
     if (!user) {
       // Register them
-      const randomPassword = crypto.randomBytes(16).toString('hex') + 'A1!';
+      const randomPassword = require('crypto').randomBytes(16).toString('hex') + 'A1!'; // meets requirements
       const hashedPassword = await hashPassword(randomPassword);
       user = await User.create({
-        name: name || 'Google User',
-        email: normalizedEmail,
-        phone: '',
-        profilePicture: picture || '',
+        name,
+        email,
+        phone: '0000000000', // Dummy phone for OAuth
         password: hashedPassword,
         legacyRole: 'student',
       });
@@ -452,7 +328,7 @@ exports.googleAuth = async (req, res) => {
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      sameSite: 'strict',
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
@@ -460,14 +336,11 @@ exports.googleAuth = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
-      phone: user.phone || '',
-      profilePicture: user.profilePicture || picture || '',
       isAdmin: user.isAdmin,
       isPremium: user.isPremium,
       role: user.legacyRole,
       legacyRole: user.legacyRole,
       token: accessToken,
-      refreshToken: refreshToken,
     });
   } catch (error) {
     console.error('Google Auth error', error);
