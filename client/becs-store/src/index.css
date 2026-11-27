@@ -1641,3 +1641,91 @@ body.theme-dark .store-nav-link {
   color: var(--accent) !important;
 }
 
+/* ========================================================
+   UNIVERSAL ADVANCED MOBILE RESPONSIVENESS ENHANCEMENTS (STORE)
+   ======================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .container {
+    padding: 0 16px !important;
+    width: 100% !important;
+  }
+
+  /* Bottom bar spacer so contents never hide behind mobile bottom bar */
+  body {
+    padding-bottom: 64px !important;
+  }
+
+  .hero-banner {
+    padding: 24px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .hero-title {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 24px !important;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .product-card {
+    border-radius: 14px !important;
+    padding: 10px !important;
+  }
+
+  .product-card-img-wrap {
+    height: 150px !important;
+  }
+
+  .product-detail-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 16px !important;
+  }
+
+  .checkout-shell {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .addresses-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-dialog,
+  .auth-modal {
+    width: 92% !important;
+    max-width: 420px !important;
+    padding: 24px 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-title {
+    font-size: 1.6rem !important;
+  }
+}
+

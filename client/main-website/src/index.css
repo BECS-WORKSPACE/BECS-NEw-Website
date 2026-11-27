@@ -4140,3 +4140,140 @@ body.theme-dark .footer h2,
 body.theme-dark .footer h3 {
   color: #ffffff !important;
 }
+
+/* ========================================================
+   UNIVERSAL ADVANCED MOBILE RESPONSIVENESS ENHANCEMENTS
+   ======================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .container {
+    padding: 0 16px !important;
+    width: 100% !important;
+  }
+
+  .topbar, .topbar--scrolled {
+    height: 72px !important;
+  }
+
+  .brand img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .brand-name {
+    font-size: 1.5rem !important;
+  }
+
+  .hero-section {
+    padding: 36px 0 32px !important;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.85rem, 6.5vw, 2.6rem) !important;
+    line-height: 1.2 !important;
+    margin: 14px 0 14px !important;
+  }
+
+  .hero-copy p {
+    font-size: 0.98rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 22px !important;
+    padding: 0 4px;
+  }
+
+  .hero-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .hero-actions .btn-tech,
+  .hero-actions .pill-button {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .hero-capability-strip {
+    gap: 8px !important;
+    margin: 8px 0 16px !important;
+  }
+
+  .capability-tag {
+    font-size: 0.78rem !important;
+    padding: 5px 10px 5px 6px !important;
+    gap: 6px !important;
+  }
+
+  .hero-telemetry-strip {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px 18px !important;
+    border-radius: 18px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  .telemetry-divider {
+    display: none !important;
+  }
+
+  .quote-ceo-section {
+    padding: 60px 16px !important;
+  }
+
+  .ceo-quote-card h2 {
+    font-size: 1.15rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 24px !important;
+  }
+
+  .store-showcase-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .store-showcase-content h2 {
+    font-size: 2.2rem !important;
+  }
+
+  .store-highlight-text {
+    font-size: 1.45rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .project-portfolio-card {
+    min-width: 280px !important;
+    max-width: 300px !important;
+  }
+
+  .section-white,
+  .section-cream {
+    padding: 50px 0 !important;
+  }
+
+  .section-heading h2 {
+    font-size: 2rem !important;
+  }
+
+  .client-card {
+    min-width: 180px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-copy h1 {
+    font-size: 1.7rem !important;
+  }
+
+  .capability-tag {
+    font-size: 0.74rem !important;
+    padding: 4px 8px !important;
+  }
+}
