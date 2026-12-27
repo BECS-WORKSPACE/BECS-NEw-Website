@@ -824,18 +824,30 @@ const Landing = () => {
             </div>
 
             <div className="hero-visual fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <div className="hero-collage">
-                <div className="collage-img collage-img-1">
-                  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="PCB Design" />
+              <div className="hero-3d-stage">
+                <div className="hero-3d-glow" />
+                <div className="hero-showcase-frame">
+                  <img
+                    src="/hero-3d.jpg"
+                    alt="BECS 3D Software, Cloud & Hardware IoT Platform"
+                    className="hero-showcase-img"
+                  />
                 </div>
-                <div className="collage-img collage-img-2">
-                  <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Industrial Automation" />
+
+                <div className="hero-float-card hero-float-top">
+                  <span className="float-icon">⚡</span>
+                  <div>
+                    <strong>Enterprise SaaS</strong>
+                    <small>Cloud-Native Architecture</small>
+                  </div>
                 </div>
-                <div className="collage-img collage-img-3">
-                  <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=600&q=80" alt="Electronics Component" />
-                </div>
-                <div className="collage-img collage-img-4">
-                  <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="IoT Device" />
+
+                <div className="hero-float-card hero-float-bottom">
+                  <span className="float-icon">🔌</span>
+                  <div>
+                    <strong>Smart IoT &amp; PCB</strong>
+                    <small>End-to-End Automation</small>
+                  </div>
                 </div>
               </div>
             </div>
